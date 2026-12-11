@@ -4952,3 +4952,72 @@ body > .about-back-nav {
         animation: none;
     }
 }
+
+/* =========================================
+   01 — ENTRADA EM CENA
+   O slogan aparece palavra a palavra, o
+   destaque entra ao carregar e os cartões
+   surgem suavemente ao descer a página.
+   Só com código; parado com reduzir movimento.
+   ========================================= */
+/* Slogan palavra a palavra (só quando o JS divide o texto) */
+.tagline .palavra {
+    display: inline-block;
+    opacity: 0;
+    animation: palavra-entrada 0.45s ease both;
+    animation-delay: calc(var(--i, 0) * 0.16s);
+}
+@keyframes palavra-entrada {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* Entrada do destaque ao carregar */
+.hero-main {
+    animation: entrada-suave 0.6s ease both;
+}
+.hero-text-panel > * {
+    animation: entrada-subir 0.6s ease both;
+}
+.hero-text-panel > *:nth-child(1) { animation-delay: 0.05s; }
+.hero-text-panel > *:nth-child(2) { animation-delay: 0.12s; }
+.hero-text-panel > *:nth-child(3) { animation-delay: 0.19s; }
+.hero-text-panel > *:nth-child(4) { animation-delay: 0.26s; }
+.hero-text-panel > *:nth-child(5) { animation-delay: 0.33s; }
+.hero-image-wrapper {
+    animation: entrada-subir 0.7s ease 0.2s both;
+}
+.sidebar-card {
+    animation: entrada-subir 0.7s ease 0.3s both;
+}
+@keyframes entrada-subir {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes entrada-suave {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+/* Revelar ao descer (só quando o JS está ativo) */
+.js .revelar {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease var(--atraso, 0s), transform 0.6s ease var(--atraso, 0s);
+}
+.js .revelar.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+    .tagline .palavra,
+    .hero-main,
+    .hero-text-panel > *,
+    .hero-image-wrapper,
+    .sidebar-card {
+        animation: none !important;
+    }
+    .js .revelar {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none;
+    }
+}
