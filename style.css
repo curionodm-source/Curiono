@@ -5214,3 +5214,14 @@ body > .about-back-nav {
         opacity: 0;
     }
 }
+
+/* ============================================================
+   03 — TEXTO VIVO
+   Os títulos descodificam-se (letras aleatórias que se fixam
+   uma a uma, da esquerda para a direita) quando aparecem no
+   ecrã ao fazer scroll. O efeito vive em js/texto-vivo.js e
+   só mexe no texto dos títulos (.section-title, .card-title),
+   por isso não precisa de regras visuais aqui nem mexe no
+   tamanho dos cartões. Desligado para quem prefere menos
+   movimento (o JS sai logo); sem JS o texto fica como está.
+   ============================================================ */
