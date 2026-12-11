@@ -4872,3 +4872,84 @@ a.nav-filter[href="about/"]:hover::after {
         width: 88px;
     }
 }
+
+/* =========================================
+   CÉU CÓSMICO — estrelas e poeira no hero
+   Só com código (CSS + JS): 48 estrelinhas
+   a piscar e 12 poeiras cósmicas a flutuar
+   sobre o hero da home. O fundo do hero
+   passa a um gradiente de céu noturno no
+   modo escuro; o texto fica por cima das
+   estrelas e a foto fica por baixo delas.
+   Parado para quem prefere reduzir movimento.
+   ========================================= */
+.hero-main {
+    position: relative;
+    overflow: hidden;
+}
+
+.ceu-cosmico {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+[data-theme="dark"] .ceu-cosmico {
+    display: block;
+}
+
+[data-theme="dark"] .hero-main {
+    background: linear-gradient(180deg, #04101f 0%, #071b2d 55%, #0a2033 100%);
+}
+
+.hero-text-panel {
+    position: relative;
+    z-index: 2;
+}
+
+.ceu-cosmico .estrela {
+    position: absolute;
+    border-radius: 50%;
+    background: #ffffff;
+    opacity: 0.4;
+    animation: ceu-piscar 3s ease-in-out infinite;
+}
+
+.ceu-cosmico .estrela:nth-child(3n) {
+    background: #bcd8ff;
+}
+
+.ceu-cosmico .estrela:nth-child(5n) {
+    background: #d9c8ff;
+}
+
+.ceu-cosmico .poeira {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(120, 180, 255, 0.5) 0%, rgba(150, 120, 255, 0.25) 45%, transparent 70%);
+    filter: blur(1px);
+    opacity: 0.5;
+    animation: ceu-flutuar 14s ease-in-out infinite alternate;
+}
+
+@keyframes ceu-piscar {
+    0%, 100% { opacity: 0.15; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes ceu-flutuar {
+    0% { transform: translate(0, 0); opacity: 0.3; }
+    50% { opacity: 0.6; }
+    100% { transform: translate(10px, -18px); opacity: 0.3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ceu-cosmico .estrela,
+    .ceu-cosmico .poeira {
+        animation: none;
+    }
+}
