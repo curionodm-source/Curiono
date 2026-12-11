@@ -4873,83 +4873,284 @@ a.nav-filter[href="about/"]:hover::after {
     }
 }
 
+
 /* =========================================
-   CÉU CÓSMICO — estrelas e poeira no hero
-   Só com código (CSS + JS): 48 estrelinhas
-   a piscar e 12 poeiras cósmicas a flutuar
-   sobre o hero da home. O fundo do hero
-   passa a um gradiente de céu noturno no
-   modo escuro; o texto fica por cima das
-   estrelas e a foto fica por baixo delas.
-   Parado para quem prefere reduzir movimento.
+   CÉU PROFISSIONAL — céu estrelado do site
+   Só CSS, sem JavaScript, sem imagens:
+   duas camadas de estrelas com profundidade
+   (distante: 130 estrelas de 1px; próxima:
+   42 estrelas de 2px com brilho suave) e
+   uma nebulosa muito ténue. As estrelas
+   ficam ATRÁS do conteúdo — nunca por cima
+   do texto ou das fotos — e aparecem em
+   todas as páginas, no modo escuro.
+   Sem manchas: a versão anterior parecia
+   sujidade. Parado para quem prefere
+   reduzir movimento.
    ========================================= */
-.hero-main {
+body > header,
+body > main,
+body > footer,
+body > .about-back-nav {
     position: relative;
-    overflow: hidden;
-}
-
-.ceu-cosmico {
-    display: none;
-    position: absolute;
-    inset: 0;
     z-index: 1;
+}
+
+[data-theme="dark"] body::before,
+[data-theme="dark"] body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
     pointer-events: none;
-    overflow: hidden;
-    border-radius: 16px;
 }
 
-[data-theme="dark"] .ceu-cosmico {
-    display: block;
+[data-theme="dark"] body::before {
+    background-image:
+        radial-gradient(ellipse 640px 420px at 18% 8%, rgba(124, 92, 255, 0.10), transparent 70%),
+        radial-gradient(ellipse 720px 480px at 86% 28%, rgba(56, 189, 248, 0.08), transparent 70%),
+        radial-gradient(ellipse 560px 420px at 62% 92%, rgba(150, 120, 255, 0.07), transparent 70%);
+    box-shadow:
+        1980px 301px 0 #ffffff,
+        1185px 597px 0 #e6d9ff,
+        1684px 258px 0 #ffffff,
+        1767px 1234px 0 #ffffff,
+        1979px 440px 0 #cfe4ff,
+        583px 1012px 0 #cfe4ff,
+        585px 1337px 0 #ffffff,
+        1240px 540px 0 #cfe4ff,
+        1193px 97px 0 #cfe4ff,
+        1065px 1544px 0 #cfe4ff,
+        712px 1442px 0 #ffffff,
+        846px 1308px 0 #ffe9c9,
+        663px 603px 0 #e6d9ff,
+        1944px 1522px 0 #cfe4ff,
+        1789px 782px 0 #e6d9ff,
+        861px 824px 0 #cfe4ff,
+        318px 1085px 0 #cfe4ff,
+        1970px 487px 0 #ffffff,
+        1972px 686px 0 #cfe4ff,
+        377px 577px 0 #cfe4ff,
+        835px 16px 0 #ffffff,
+        2366px 1265px 0 #e6d9ff,
+        1263px 811px 0 #cfe4ff,
+        1675px 1358px 0 #ffffff,
+        1852px 1557px 0 #ffffff,
+        1742px 1161px 0 #ffffff,
+        2528px 339px 0 #ffffff,
+        1150px 611px 0 #cfe4ff,
+        1907px 1433px 0 #ffffff,
+        1037px 499px 0 #ffffff,
+        2130px 62px 0 #ffffff,
+        2124px 839px 0 #e6d9ff,
+        2483px 1137px 0 #ffffff,
+        893px 1418px 0 #cfe4ff,
+        21px 460px 0 #ffe9c9,
+        1093px 455px 0 #ffe9c9,
+        261px 741px 0 #e6d9ff,
+        1033px 1523px 0 #cfe4ff,
+        1669px 1436px 0 #cfe4ff,
+        1243px 1407px 0 #cfe4ff,
+        332px 1371px 0 #ffffff,
+        2360px 816px 0 #cfe4ff,
+        1629px 156px 0 #ffffff,
+        1618px 1265px 0 #ffe9c9,
+        1525px 999px 0 #ffffff,
+        874px 449px 0 #ffffff,
+        799px 230px 0 #ffffff,
+        54px 1076px 0 #cfe4ff,
+        1083px 41px 0 #ffffff,
+        745px 1460px 0 #ffe9c9,
+        1013px 987px 0 #ffe9c9,
+        1901px 488px 0 #ffffff,
+        47px 721px 0 #ffffff,
+        1362px 1196px 0 #ffffff,
+        548px 1156px 0 #ffe9c9,
+        2457px 1424px 0 #e6d9ff,
+        2042px 579px 0 #ffffff,
+        109px 449px 0 #ffe9c9,
+        1154px 1112px 0 #e6d9ff,
+        975px 1251px 0 #cfe4ff,
+        1456px 343px 0 #cfe4ff,
+        615px 1341px 0 #ffffff,
+        2087px 846px 0 #e6d9ff,
+        1922px 1483px 0 #ffffff,
+        1333px 1453px 0 #ffe9c9,
+        2430px 274px 0 #ffffff,
+        398px 1284px 0 #cfe4ff,
+        2429px 1051px 0 #ffffff,
+        2354px 295px 0 #ffffff,
+        1909px 772px 0 #e6d9ff,
+        996px 669px 0 #cfe4ff,
+        2489px 425px 0 #ffffff,
+        981px 987px 0 #ffe9c9,
+        2540px 765px 0 #ffffff,
+        1140px 715px 0 #e6d9ff,
+        179px 49px 0 #ffe9c9,
+        2267px 316px 0 #ffe9c9,
+        778px 747px 0 #cfe4ff,
+        1376px 1089px 0 #ffffff,
+        15px 1146px 0 #ffe9c9,
+        41px 343px 0 #ffe9c9,
+        2271px 985px 0 #ffffff,
+        1376px 1370px 0 #ffffff,
+        505px 1311px 0 #ffffff,
+        2342px 814px 0 #ffffff,
+        1880px 515px 0 #ffe9c9,
+        1658px 20px 0 #e6d9ff,
+        2377px 508px 0 #ffffff,
+        544px 875px 0 #ffffff,
+        1391px 192px 0 #ffffff,
+        913px 414px 0 #cfe4ff,
+        529px 740px 0 #e6d9ff,
+        438px 1256px 0 #e6d9ff,
+        1731px 611px 0 #ffffff,
+        1329px 932px 0 #cfe4ff,
+        2097px 1030px 0 #ffffff,
+        2406px 1483px 0 #ffffff,
+        1206px 248px 0 #ffffff,
+        688px 1222px 0 #cfe4ff,
+        1895px 64px 0 #ffffff,
+        108px 1378px 0 #ffffff,
+        650px 79px 0 #ffe9c9,
+        2122px 718px 0 #e6d9ff,
+        1745px 547px 0 #cfe4ff,
+        1039px 372px 0 #e6d9ff,
+        1041px 1466px 0 #cfe4ff,
+        1783px 202px 0 #ffffff,
+        2109px 256px 0 #ffffff,
+        2158px 987px 0 #ffffff,
+        2165px 96px 0 #ffffff,
+        298px 1229px 0 #ffffff,
+        1395px 795px 0 #ffffff,
+        1870px 105px 0 #ffffff,
+        225px 322px 0 #ffffff,
+        2194px 885px 0 #ffe9c9,
+        372px 963px 0 #cfe4ff,
+        2407px 265px 0 #e6d9ff,
+        1232px 743px 0 #ffffff,
+        1396px 854px 0 #ffffff,
+        615px 4px 0 #e6d9ff,
+        219px 1184px 0 #ffffff,
+        2429px 1319px 0 #cfe4ff,
+        1167px 306px 0 #ffffff,
+        519px 796px 0 #ffffff,
+        734px 903px 0 #cfe4ff,
+        1218px 1571px 0 #cfe4ff,
+        2055px 471px 0 #cfe4ff,
+        1357px 911px 0 #ffe9c9,
+        324px 83px 0 #ffffff,
+        583px 1033px 0 #ffe9c9;
+    animation: ceu-cintilar 5s ease-in-out infinite, ceu-deriva 90s ease-in-out infinite alternate;
 }
 
-[data-theme="dark"] .hero-main {
-    background: linear-gradient(180deg, #04101f 0%, #071b2d 55%, #0a2033 100%);
+[data-theme="dark"] body::after {
+    box-shadow:
+        2289px 976px 0 0 #ffffff,
+        2289px 976px 6px 0 rgba(190,210,255,0.35),
+        1562px 214px 0 0 #cfe4ff,
+        1562px 214px 6px 0 rgba(190,210,255,0.35),
+        2541px 1163px 0 0 #ffffff,
+        2541px 1163px 6px 0 rgba(190,210,255,0.35),
+        1349px 360px 0 0 #e6d9ff,
+        1349px 360px 6px 0 rgba(190,210,255,0.35),
+        401px 352px 0 0 #ffffff,
+        401px 352px 6px 0 rgba(190,210,255,0.35),
+        165px 191px 0 0 #cfe4ff,
+        165px 191px 6px 0 rgba(190,210,255,0.35),
+        1054px 417px 0 0 #cfe4ff,
+        1054px 417px 6px 0 rgba(190,210,255,0.35),
+        1382px 1499px 0 0 #ffffff,
+        1382px 1499px 6px 0 rgba(190,210,255,0.35),
+        2044px 437px 0 0 #ffffff,
+        2044px 437px 6px 0 rgba(190,210,255,0.35),
+        705px 676px 0 0 #ffffff,
+        705px 676px 6px 0 rgba(190,210,255,0.35),
+        727px 1359px 0 0 #ffffff,
+        727px 1359px 6px 0 rgba(190,210,255,0.35),
+        170px 312px 0 0 #ffffff,
+        170px 312px 6px 0 rgba(190,210,255,0.35),
+        91px 773px 0 0 #cfe4ff,
+        91px 773px 6px 0 rgba(190,210,255,0.35),
+        1716px 967px 0 0 #e6d9ff,
+        1716px 967px 6px 0 rgba(190,210,255,0.35),
+        722px 1418px 0 0 #ffffff,
+        722px 1418px 6px 0 rgba(190,210,255,0.35),
+        1519px 884px 0 0 #e6d9ff,
+        1519px 884px 6px 0 rgba(190,210,255,0.35),
+        114px 510px 0 0 #ffffff,
+        114px 510px 6px 0 rgba(190,210,255,0.35),
+        2560px 776px 0 0 #ffffff,
+        2560px 776px 6px 0 rgba(190,210,255,0.35),
+        1284px 258px 0 0 #cfe4ff,
+        1284px 258px 6px 0 rgba(190,210,255,0.35),
+        2209px 1524px 0 0 #ffffff,
+        2209px 1524px 6px 0 rgba(190,210,255,0.35),
+        210px 1145px 0 0 #ffffff,
+        210px 1145px 6px 0 rgba(190,210,255,0.35),
+        2420px 322px 0 0 #ffffff,
+        2420px 322px 6px 0 rgba(190,210,255,0.35),
+        649px 1547px 0 0 #cfe4ff,
+        649px 1547px 6px 0 rgba(190,210,255,0.35),
+        1739px 1045px 0 0 #cfe4ff,
+        1739px 1045px 6px 0 rgba(190,210,255,0.35),
+        2547px 1364px 0 0 #e6d9ff,
+        2547px 1364px 6px 0 rgba(190,210,255,0.35),
+        426px 833px 0 0 #cfe4ff,
+        426px 833px 6px 0 rgba(190,210,255,0.35),
+        1332px 827px 0 0 #e6d9ff,
+        1332px 827px 6px 0 rgba(190,210,255,0.35),
+        1312px 702px 0 0 #ffffff,
+        1312px 702px 6px 0 rgba(190,210,255,0.35),
+        1064px 921px 0 0 #e6d9ff,
+        1064px 921px 6px 0 rgba(190,210,255,0.35),
+        1989px 208px 0 0 #cfe4ff,
+        1989px 208px 6px 0 rgba(190,210,255,0.35),
+        1701px 809px 0 0 #e6d9ff,
+        1701px 809px 6px 0 rgba(190,210,255,0.35),
+        1479px 1278px 0 0 #ffffff,
+        1479px 1278px 6px 0 rgba(190,210,255,0.35),
+        668px 958px 0 0 #ffffff,
+        668px 958px 6px 0 rgba(190,210,255,0.35),
+        891px 1061px 0 0 #ffffff,
+        891px 1061px 6px 0 rgba(190,210,255,0.35),
+        1063px 362px 0 0 #ffffff,
+        1063px 362px 6px 0 rgba(190,210,255,0.35),
+        1790px 1436px 0 0 #ffffff,
+        1790px 1436px 6px 0 rgba(190,210,255,0.35),
+        114px 272px 0 0 #e6d9ff,
+        114px 272px 6px 0 rgba(190,210,255,0.35),
+        851px 1183px 0 0 #ffffff,
+        851px 1183px 6px 0 rgba(190,210,255,0.35),
+        1287px 1381px 0 0 #cfe4ff,
+        1287px 1381px 6px 0 rgba(190,210,255,0.35),
+        182px 89px 0 0 #ffffff,
+        182px 89px 6px 0 rgba(190,210,255,0.35),
+        1135px 561px 0 0 #cfe4ff,
+        1135px 561px 6px 0 rgba(190,210,255,0.35),
+        918px 828px 0 0 #cfe4ff,
+        918px 828px 6px 0 rgba(190,210,255,0.35);
+    animation: ceu-cintilar 7.5s ease-in-out infinite, ceu-deriva-inversa 120s ease-in-out infinite alternate;
 }
 
-.hero-text-panel {
-    position: relative;
-    z-index: 2;
+@keyframes ceu-cintilar {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
 }
 
-.ceu-cosmico .estrela {
-    position: absolute;
-    border-radius: 50%;
-    background: #ffffff;
-    opacity: 0.4;
-    animation: ceu-piscar 3s ease-in-out infinite;
+@keyframes ceu-deriva {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-14px); }
 }
 
-.ceu-cosmico .estrela:nth-child(3n) {
-    background: #bcd8ff;
-}
-
-.ceu-cosmico .estrela:nth-child(5n) {
-    background: #d9c8ff;
-}
-
-.ceu-cosmico .poeira {
-    position: absolute;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(120, 180, 255, 0.5) 0%, rgba(150, 120, 255, 0.25) 45%, transparent 70%);
-    filter: blur(1px);
-    opacity: 0.5;
-    animation: ceu-flutuar 14s ease-in-out infinite alternate;
-}
-
-@keyframes ceu-piscar {
-    0%, 100% { opacity: 0.15; transform: scale(0.8); }
-    50% { opacity: 1; transform: scale(1.15); }
-}
-
-@keyframes ceu-flutuar {
-    0% { transform: translate(0, 0); opacity: 0.3; }
-    50% { opacity: 0.6; }
-    100% { transform: translate(10px, -18px); opacity: 0.3; }
+@keyframes ceu-deriva-inversa {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(10px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ceu-cosmico .estrela,
-    .ceu-cosmico .poeira {
+    [data-theme="dark"] body::before,
+    [data-theme="dark"] body::after {
         animation: none;
     }
 }
