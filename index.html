@@ -19,44 +19,75 @@
     <meta name="description" content="CurOLO explores history, science, nature, culture and mysteries in clear, simple language, with complex words explained and pronounced as you read.">
     <link rel="stylesheet" href="style.css">
     <style>
-    /* Cortina de abertura — este CSS fica dentro da página para a cortina
+    /* Cortina de abertura v2 — este CSS fica dentro da página para a cortina
        nunca ficar sem os seus estilos (a página e os estilos chegam juntos). */
-    #cortina {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        z-index: 100000;
-        background: #03040f;
-        display: grid;
-        place-items: center;
-        animation: cortina-subir 0.65s cubic-bezier(0.76, 0, 0.24, 1) 0.45s forwards;
-    }
-    .cortina-palavra {
-        overflow: hidden;
-        font-family: var(--font-serif);
-        font-weight: 700;
-        font-size: clamp(32px, 8vw, 56px);
-        letter-spacing: 0.02em;
-        color: #f2f4ff;
-        white-space: nowrap;
-    }
-    .cortina-palavra span {
-        display: inline-block;
-        transform: translateY(110%);
-        animation: letra-subir 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        animation-delay: calc(var(--i, 0) * 55ms);
-    }
-    @keyframes letra-subir {
-        to { transform: translateY(0); }
-    }
-    @keyframes cortina-subir {
-        to { transform: translateY(-101%); visibility: hidden; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-        #cortina { display: none; }
-    }
+#cortina {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100000;
+    background: radial-gradient(ellipse at 50% 42%, #0a1a33 0%, #03040f 68%);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    animation: cortina-subir 0.8s cubic-bezier(0.76, 0, 0.24, 1) 2.2s forwards;
+}
+.cortina-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+}
+.cortina-polvo {
+    width: 110px;
+    height: auto;
+    filter: brightness(0) sepia(1) hue-rotate(190deg) saturate(5) brightness(1.2) drop-shadow(0 0 22px rgba(60, 201, 214, 0.55));
+    animation: polvo-aparecer 0.9s ease 0.1s both;
+}
+.cortina-palavra {
+    overflow: hidden;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: clamp(32px, 8vw, 56px);
+    letter-spacing: 0.02em;
+    color: #f2f4ff;
+    white-space: nowrap;
+}
+.cortina-palavra span {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: letra-subir 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(0.35s + var(--i, 0) * 60ms);
+}
+.cortina-slogan {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #9db8d6;
+    opacity: 0;
+    animation: slogan-aparecer 0.8s ease 1.3s forwards;
+}
+@keyframes polvo-aparecer {
+    from { opacity: 0; transform: translateY(14px) scale(0.94); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes letra-subir {
+    to { transform: translateY(0); }
+}
+@keyframes slogan-aparecer {
+    to { opacity: 1; }
+}
+@keyframes cortina-subir {
+    to { transform: translateY(-101%); visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #cortina { display: none; }
+}
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,7 +106,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="category-layout.css">
 <body>
-    <div id="cortina" aria-hidden="true"><div class="cortina-palavra" id="cortinaPalavra">CurOLO ✦</div></div>
+    <div id="cortina" aria-hidden="true"><div class="cortina-conteudo"><img class="cortina-polvo" src="logo/logo.png" alt=""><div class="cortina-palavra" id="cortinaPalavra">CurOLO ✦</div><div class="cortina-slogan">Explore. Discover. Understand.</div></div></div>
     <script>
     (function () {
         var el = document.getElementById('cortinaPalavra');
