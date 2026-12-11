@@ -145,6 +145,22 @@
             </div>
         </section>
 
+        <!-- ===== ESTATÍSTICAS ===== -->
+        <section class="stats-strip revelar" aria-label="CurOLO in numbers">
+            <div class="stat-item">
+                <span class="stat-number" data-contar="21">21</span>
+                <span class="stat-label">Articles</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-contar="6">6</span>
+                <span class="stat-label">Categories</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-contar="1">1</span>
+                <span class="stat-label">Daily curiosity</span>
+            </div>
+        </section>
+
         <!-- ===== ÚLTIMOS ARTIGOS ===== -->
         <section class="latest-articles" id="latest-articles">
             <h2 class="section-title revelar">Latest Articles</h2>
@@ -870,6 +886,7 @@
                 if (dadoModal) dadoModal.classList.remove('girar-dado');
                 mostrarArtigo(sortearArtigo());
                 modal.classList.remove('modal-escondido');
+                if (typeof lancarConfete === 'function') lancarConfete();
             }, 800);
         }
 
@@ -904,5 +921,6 @@
     </script>
 
     <script src="js/entrada-em-cena.js" defer></script>
+    <script src="js/confete.js" defer></script>
   </body>
 </html>
