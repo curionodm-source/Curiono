@@ -35,6 +35,21 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="category-layout.css">
 <body>
+    <div id="cortina" aria-hidden="true"><div class="cortina-palavra" id="cortinaPalavra">CurOLO ✦</div></div>
+    <script>
+    (function () {
+        var el = document.getElementById('cortinaPalavra');
+        if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var texto = el.textContent;
+        el.innerHTML = '';
+        Array.prototype.forEach.call(texto, function (ch, i) {
+            var s = document.createElement('span');
+            s.style.setProperty('--i', i);
+            s.textContent = ch === ' ' ? '\u00A0' : ch;
+            el.appendChild(s);
+        });
+    })();
+    </script>
     <!-- ===== CABEÇALHO E LOGO ===== -->
     <header class="header header-non-sticky">
         <div class="header-content">
