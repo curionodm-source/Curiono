@@ -5322,7 +5322,7 @@ body > .about-back-nav {
     margin: 0 0 16px;
     max-width: 560px;
 }
-.theme-stage {
+.dia-noite-stage {
     position: relative;
     height: 360px;
     border-radius: 28px;
@@ -5331,7 +5331,7 @@ body > .about-back-nav {
     background: linear-gradient(180deg, #050816, #101a4a 60%, #1d2a6b);
     transition: background 1.1s ease;
 }
-.theme-stage.light {
+.dia-noite-stage.light {
     background: linear-gradient(180deg, #7ec8f7, #bfe6ff 55%, #ffe9c4);
 }
 .t-stars {
@@ -5339,7 +5339,7 @@ body > .about-back-nav {
     inset: 0;
     transition: opacity 1s;
 }
-.theme-stage.light .t-stars {
+.dia-noite-stage.light .t-stars {
     opacity: 0;
 }
 .t-star {
@@ -5377,11 +5377,11 @@ body > .about-back-nav {
     opacity: 1;
     transition: opacity 0.9s;
 }
-.theme-stage.light .orb-sky {
+.dia-noite-stage.light .orb-sky {
     transform: translateY(-14px) scale(1.12);
     box-shadow: 0 0 80px 30px rgba(255, 205, 90, 0.55);
 }
-.theme-stage.light .orb-sky::after {
+.dia-noite-stage.light .orb-sky::after {
     opacity: 0;
 }
 .t-hills {
@@ -5398,13 +5398,13 @@ body > .about-back-nav {
 .t-hills path {
     transition: fill 1.1s ease;
 }
-.theme-stage.light .hill-back {
+.dia-noite-stage.light .hill-back {
     fill: #5aa873 !important;
 }
-.theme-stage.light .hill-front {
+.dia-noite-stage.light .hill-front {
     fill: #2e7d4f !important;
 }
-.theme-toggle {
+.dia-noite-toggle {
     position: absolute;
     left: 50%;
     bottom: 26px;
@@ -5426,21 +5426,21 @@ body > .about-back-nav {
     cursor: pointer;
     transition: background 0.4s, color 0.4s;
 }
-.theme-stage.light .theme-toggle {
+.dia-noite-stage.light .dia-noite-toggle {
     background: rgba(255, 255, 255, 0.75);
     color: #123a5c;
 }
-.theme-toggle .track {
+.dia-noite-toggle .track {
     position: relative;
     width: 52px;
     height: 28px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.18);
 }
-.theme-stage.light .theme-toggle .track {
+.dia-noite-stage.light .dia-noite-toggle .track {
     background: rgba(18, 58, 92, 0.18);
 }
-.theme-toggle .knob {
+.dia-noite-toggle .knob {
     position: absolute;
     top: 3px;
     left: 3px;
@@ -5450,11 +5450,11 @@ body > .about-back-nav {
     background: linear-gradient(140deg, #ffc46b, #ff7a90);
     transition: transform 0.6s cubic-bezier(0.34, 1.6, 0.5, 1);
 }
-.theme-stage.light .theme-toggle .knob {
+.dia-noite-stage.light .dia-noite-toggle .knob {
     transform: translateX(24px);
 }
 @media (max-width: 560px) {
-    .theme-stage {
+    .dia-noite-stage {
         height: 320px;
     }
     .orb-sky {
