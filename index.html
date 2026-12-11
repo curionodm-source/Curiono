@@ -249,6 +249,21 @@
 
         
 
+
+        <!-- ===== DIA E NOITE — 14 DIA/NOITE ===== -->
+        <section class="dia-noite revelar" aria-label="Dia e noite">
+            <h2 class="section-title">O interruptor que muda o céu</h2>
+            <p class="dia-noite-texto">A lua transforma-se em sol, as estrelas apagam-se e as colinas ganham verde. Carrega no interruptor.</p>
+            <div class="theme-stage" id="themeStage">
+                <div class="t-stars" id="themeStars"></div>
+                <div class="orb-sky"></div>
+                <div class="t-hills">
+                    <svg viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><path class="hill-back" d="M0 110 Q 260 30 560 88 T 1200 76 V190 H0 Z" fill="#241457" /><path class="hill-front" d="M0 150 Q 320 82 680 128 T 1200 118 V190 H0 Z" fill="#0d0a2e" /></svg>
+                </div>
+                <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"><span id="themeLabel">Modo dia</span><span class="track"><span class="knob"></span></span></button>
+            </div>
+        </section>
+
         <!-- ===== ÚLTIMOS ARTIGOS ===== -->
         <section class="latest-articles" id="latest-articles">
             <h2 class="section-title revelar">Latest Articles</h2>
@@ -1011,5 +1026,6 @@
     <script src="js/entrada-em-cena.js" defer></script>
     <script src="js/confete.js" defer></script>
     <script src="js/cartoes-3d.js" defer></script>
+    <script src="js/dia-noite.js" defer></script>
   </body>
 </html>
