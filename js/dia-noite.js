@@ -1,11 +1,11 @@
 /* ============================================================
    14 — DIA E NOITE
-   Copiado da demonstração (secção 14). Cria 70 estrelas no
-   palco e, a cada clique no botão, alterna .light no palco:
-   a lua revela-se como sol, as estrelas apagam-se e as
-   colinas ficam verdes. Toda a animação é CSS; o JS só
-   troca a classe e o rótulo. Funciona com rato, toque e
-   teclado (botão nativo).
+   Copied from the demo (section 14). Creates 70 stars on
+   the stage and, on each button click, toggles .light on the stage:
+   the crescent moon reveals itself as the sun, the stars fade away and the
+   hills turn green. All animation is CSS; the JS only
+   switches the class and the label. Works with mouse, touch and
+   keyboard (native button).
    ============================================================ */
 (function () {
     var palco = document.getElementById('diaNoiteStage');
@@ -27,6 +27,6 @@
     botao.addEventListener('click', function () {
         var dia = palco.classList.toggle('light');
         botao.setAttribute('aria-pressed', dia ? 'true' : 'false');
-        rotulo.textContent = dia ? 'Modo noite' : 'Modo dia';
+        rotulo.textContent = dia ? 'Night mode' : 'Day mode';
     });
 })();
