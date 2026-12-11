@@ -51,7 +51,49 @@ const curOLODictionary = {
             extendedText: "Os tardígrados conseguem sobreviver a condições extremas, incluindo o vácuo gélido do espaço e temperaturas de ebulição, entrando em um estado de animação suspensa.",
             audioSrc: ""
         }
-    }
+    },
+
+    // ==========================================
+    // 3. RADIOCARBONO
+    // ==========================================
+    "radiocarbon": {
+        aliases: ["radiocarbono", "carbon-14", "carbono-14"],
+        en: {
+            phonetic: "/ˌreɪ.di.oʊˈkɑːr.bən/",
+            pos: "NOUN • radiocarbon",
+            definition: "A radioactive form of carbon (carbon-14) used to estimate the age of once-living materials.",
+            extendedText: "Radiocarbon dating measures how much carbon-14 remains in organic material, such as bone or charcoal. Because carbon-14 decays at a known rate, scientists can use it to estimate when the organism died, usually for objects up to about 50,000 years old.",
+            audioSrc: ""
+        },
+        pt: {
+            phonetic: "/ˌreɪ.di.oʊˈkɑːr.bən/",
+            pos: "SUBSTANTIVO • radiocarbono",
+            definition: "Forma radioativa do carbono (carbono-14) usada para estimar a idade de materiais que já foram vivos.",
+            extendedText: "A datação por radiocarbono mede quanto carbono-14 resta num material orgânico, como osso ou carvão. Como o carbono-14 diminui a um ritmo conhecido, os cientistas conseguem estimar quando o organismo morreu, geralmente para objetos com até cerca de 50.000 anos.",
+            audioSrc: ""
+        }
+    },
+
+    // ==========================================
+    // 4. ESTRATIGRAFIA
+    // ==========================================
+    "stratigraphy": {
+        aliases: ["estratigrafia"],
+        en: {
+            phonetic: "/strəˈtɪɡ.rə.fi/",
+            pos: "NOUN • stratigraphy",
+            definition: "The study of layers of rock and soil, used to understand the order and age of what is buried in them.",
+            extendedText: "In archaeology, stratigraphy looks at the sequence of layers in the ground. Deeper layers are usually older than the ones above them, so the position of an object in a layer helps scientists work out when it was made or left behind.",
+            audioSrc: ""
+        },
+        pt: {
+            phonetic: "/strəˈtɪɡ.rə.fi/",
+            pos: "SUBSTANTIVO • estratigrafia",
+            definition: "O estudo das camadas de rocha e solo, usado para perceber a ordem e a idade do que está enterrado nelas.",
+            extendedText: "Na arqueologia, a estratigrafia observa a sequência de camadas no solo. As camadas mais profundas são geralmente mais antigas do que as de cima, por isso a posição de um objeto numa camada ajuda os cientistas a perceber quando ele foi feito ou deixado ali.",
+            audioSrc: ""
+        }
+    },
 
     // COPIE E COLE A PRÓXIMA PALAVRA AQUI EMBAIXO:
 
