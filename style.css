@@ -4793,3 +4793,82 @@ a.nav-filter[href="about/"]:hover::after {
 .cartao-sorteado p {
     font-size: 14px;
 }
+
+/* =========================================
+   DICE MODAL — cartão horizontal fixo
+   Como na referência da utilizadora: imagem
+   pequena à esquerda, texto à direita.
+   O cartão tem altura fixa (128px) e o texto
+   é limitado a 2 linhas (título e descrição)
+   — nenhum artigo faz o quadro crescer ou
+   quebrar. Igual no mobile e no desktop.
+   ========================================= */
+.cartao-sorteado {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+    text-align: left;
+    height: 128px;
+    overflow: hidden;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+.cartao-sorteado img {
+    width: 100px;
+    height: 100%;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 0;
+}
+
+.cartao-sorteado-texto {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.cartao-sorteado-categoria {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-primary);
+}
+
+.cartao-sorteado h4 {
+    font-size: 17px;
+    line-height: 1.25;
+    margin: 2px 0 4px 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cartao-sorteado p {
+    font-size: 13px;
+    line-height: 1.45;
+    margin: 0 0 6px 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cartao-sorteado-ler {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+@media (max-width: 480px) {
+    .cartao-sorteado {
+        height: 120px;
+    }
+    .cartao-sorteado img {
+        width: 88px;
+    }
+}
