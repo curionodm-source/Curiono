@@ -5162,3 +5162,49 @@ body > .about-back-nav {
 @media (prefers-reduced-motion: reduce) {
     #cortina { display: none; }
 }
+
+/* ============================================================
+   02 — CARTÕES 3D
+   Os cartões de artigo inclinam-se em 3D a seguir ao rato ou ao
+   dedo, com um brilho que acompanha o ponteiro.
+   O JS (js/cartoes-3d.js) define --rx/--ry/--mx/--my e a classe
+   .a-inclinar. Sem JS, o cartão fica como antes (só o subir
+   normal do hover). Desligado para quem prefere menos movimento.
+   A inclinação aplica-se ao .article-card (dentro do link); o
+   .revelar da #01 aplica-se ao link, por isso não se chocam.
+   ============================================================ */
+.article-card-link {
+    perspective: 900px;
+}
+.article-card {
+    position: relative;
+    transform-style: preserve-3d;
+}
+.article-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.14), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+.article-card-link.a-inclinar .article-card {
+    transform: translateY(-4px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.12s ease-out, box-shadow 0.3s ease, background-color 0.22s ease, border-color 0.22s ease;
+    box-shadow: var(--shadow-md);
+    will-change: transform;
+}
+.article-card-link.a-inclinar .article-card::after {
+    opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+    .article-card-link.a-inclinar .article-card {
+        transform: none;
+    }
+    .article-card-link.a-inclinar .article-card::after {
+        opacity: 0;
+    }
+}
