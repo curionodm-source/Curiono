@@ -4754,3 +4754,42 @@ a.nav-filter[href="about/"]:hover::after {
 .modal-conteudo h3 {
     font-size: 24px;
 }
+
+/* =========================================
+   DICE MODAL — mais pequeno e centrado
+   O modal ocupava quase o ecrã todo no
+   telemóvel. Agora é mais compacto, com
+   margem à volta em todos os ecrãs, o mesmo
+   tamanho para todos os artigos, sem cortar
+   nenhum texto.
+   ========================================= */
+.modal-conteudo {
+    width: 86%;
+    max-width: 360px;
+    max-height: 82vh;
+    max-height: 82dvh;
+    padding: 18px 18px 16px;
+}
+
+.modal-conteudo h3 {
+    font-size: 21px;
+}
+
+.modal-conteudo p {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.cartao-sorteado {
+    padding: 14px;
+    margin-top: 10px;
+}
+
+.cartao-sorteado h4 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.cartao-sorteado p {
+    font-size: 14px;
+}
