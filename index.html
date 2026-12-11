@@ -885,11 +885,13 @@
         function mostrarArtigo(artigo) {
             containerResultado.innerHTML = `
                 <a href="${artigo.link}" class="cartao-sorteado">
-                    <img src="${artigo.imagem}" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background-color: var(--color-surface-2); border-radius: 10px; margin-bottom: 12px; display: block;">
-                    <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--color-primary);">${artigo.categoria}</span>
-                    <h4>${artigo.titulo}</h4>
-                    <p>${artigo.descricao}</p>
-                    <div style="margin-top: 15px; font-weight: bold; color: var(--color-primary);">Read Article &rarr;</div>
+                    <img src="${artigo.imagem}" alt="">
+                    <div class="cartao-sorteado-texto">
+                        <span class="cartao-sorteado-categoria">${artigo.categoria}</span>
+                        <h4>${artigo.titulo}</h4>
+                        <p>${artigo.descricao}</p>
+                        <span class="cartao-sorteado-ler">Read Article &rarr;</span>
+                    </div>
                 </a>
                 <button id="btn-sortear-outra-vez" type="button" style="margin-top: 12px; width: 100%; padding: 10px; border-radius: 999px; border: none; background-color: #168C9C; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;">🎲 Roll again</button>
             `;
