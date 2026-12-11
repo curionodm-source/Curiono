@@ -131,7 +131,6 @@
                 <div class="hero-image-wrapper">
                     <img src="articles/history/the-lost-library-of-alexandria/cover.png" alt="The Lost Library of Alexandria" class="hero-image">
                 </div>
-                <div class="ceu-cosmico" aria-hidden="true"></div>
             </div>
             
             <!-- ===== CURIOSIDADE DO DIA ===== -->
@@ -904,37 +903,5 @@
     });
     </script>
 
-    <!-- CÉU CÓSMICO: estrelinhas e poeira no hero, só com código -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            var ceu = document.querySelector('.ceu-cosmico');
-            if (!ceu) return;
-            var i, s;
-            for (i = 0; i < 48; i++) {
-                s = document.createElement('span');
-                s.className = 'estrela';
-                var tamanho = (Math.random() < 0.7 ? 1 : 2) + (Math.random() < 0.15 ? 1 : 0);
-                s.style.width = tamanho + 'px';
-                s.style.height = tamanho + 'px';
-                s.style.left = (Math.random() * 100).toFixed(2) + '%';
-                s.style.top = (Math.random() * 100).toFixed(2) + '%';
-                s.style.animationDuration = (2 + Math.random() * 3).toFixed(2) + 's';
-                s.style.animationDelay = (Math.random() * 4).toFixed(2) + 's';
-                ceu.appendChild(s);
-            }
-            for (i = 0; i < 12; i++) {
-                s = document.createElement('span');
-                s.className = 'poeira';
-                var p = 8 + Math.random() * 12;
-                s.style.width = p.toFixed(0) + 'px';
-                s.style.height = p.toFixed(0) + 'px';
-                s.style.left = (Math.random() * 100).toFixed(2) + '%';
-                s.style.top = (Math.random() * 100).toFixed(2) + '%';
-                s.style.animationDuration = (10 + Math.random() * 10).toFixed(2) + 's';
-                s.style.animationDelay = (Math.random() * 6).toFixed(2) + 's';
-                ceu.appendChild(s);
-            }
-        });
-    </script>
 </body>
 </html>
