@@ -240,6 +240,26 @@
             </div>
         </section>
 
+        <!-- ===== QUIZ RELÂMPAGO — 15 QUIZ RELÂMPAGO ===== -->
+        <section class="quiz-relampago revelar" aria-label="Quick quiz">
+            <h2 class="section-title">Test your curiosity</h2>
+            <p class="quiz-descricao">Three quick questions from the world of CurOLO. Answer and watch the progress ring fill.</p>
+            <div class="quiz-top">
+                <p class="quiz-q" id="quizQuestion">How many hearts does an octopus have?</p>
+                <div class="ring-wrap" aria-hidden="true">
+                    <svg width="92" height="92" viewBox="0 0 92 92">
+                        <circle class="ring-bg" cx="46" cy="46" r="40" />
+                        <circle class="ring-fg" id="quizRingFg" cx="46" cy="46" r="40" />
+                    </svg>
+                    <span class="ring-label"><b id="quizScore">0/3</b>correct</span>
+                </div>
+            </div>
+            <p class="quiz-progresso" id="quizProgress">Question 1 of 3 — pick an answer.</p>
+            <div class="quiz-opts" id="quizOptions"></div>
+            <p class="quiz-feed" id="quizFeed" aria-live="polite"></p>
+            <noscript><p class="quiz-feed">Enable JavaScript to play the quiz.</p></noscript>
+        </section>
+
         <!-- ===== ÚLTIMOS ARTIGOS ===== -->
         <section class="latest-articles" id="latest-articles">
             <h2 class="section-title revelar">Latest Articles</h2>
@@ -970,5 +990,6 @@
     <script src="js/confete.js" defer></script>
     <script src="js/cartoes-3d.js" defer></script>
     <script src="js/dia-noite.js" defer></script>
+    <script src="js/quiz-relampago.js" defer></script>
   </body>
 </html>
