@@ -13,6 +13,14 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('curOLO-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     <title>CRISPR: The Gene Revolution - CurOLO</title>
     <link rel="stylesheet" href="../../../style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -166,40 +174,7 @@
     </footer>
 
     <!-- ===== JAVASCRIPT DO ARTIGO ===== -->
-    <script>
-        (function() {
-            const themeToggle = document.getElementById('themeToggle');
-            const moonIcon = themeToggle.querySelector('.moon-icon');
-            const sunIcon = themeToggle.querySelector('.sun-icon');
-            
-            function updateThemeIcon(theme) {
-                if (theme === 'dark') {
-                    moonIcon.style.display = 'block';
-                    sunIcon.style.display = 'none';
-                    themeToggle.setAttribute('aria-label', 'Switch to light mode');
-                    themeToggle.setAttribute('title', 'Switch to light mode');
-                } else {
-                    moonIcon.style.display = 'none';
-                    sunIcon.style.display = 'block';
-                    themeToggle.setAttribute('aria-label', 'Switch to dark mode');
-                    themeToggle.setAttribute('title', 'Switch to dark mode');
-                }
-            }
-            
-            const currentTheme = document.documentElement.getAttribute('data-theme');
-            updateThemeIcon(currentTheme);
-            
-            themeToggle.addEventListener('click', function() {
-                const html = document.documentElement;
-                const currentTheme = html.getAttribute('data-theme');
-                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-                
-                html.setAttribute('data-theme', newTheme);
-                localStorage.setItem('curOLO-theme', newTheme);
-                updateThemeIcon(newTheme);
-            });
-        })();
-    </script>
+    
 
     <!-- ===== ATIVAÇÃO DO DICIONÁRIO ===== -->
     <script src="../../../js/dictionary-data.js"></script>

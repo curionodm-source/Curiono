@@ -12,6 +12,14 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('curOLO-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     
     <title>The Fish With No Red Blood: How Antarctic Icefish Survive Without Hemoglobin - CurOLO</title>
     <meta name="description" content="Antarctic icefish are the only known vertebrates that completely lack hemoglobin. Discover how these remarkable fish transport oxygen and survive in the freezing Southern Ocean.">
