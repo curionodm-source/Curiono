@@ -4965,7 +4965,7 @@ body > .about-back-nav {
     display: inline-block;
     opacity: 0;
     animation: palavra-entrada 0.45s ease both;
-    animation-delay: calc(var(--i, 0) * 0.16s);
+    animation-delay: calc(1s + var(--i, 0) * 0.16s);
 }
 @keyframes palavra-entrada {
     from { opacity: 0; transform: translateY(4px); }
@@ -4973,21 +4973,21 @@ body > .about-back-nav {
 }
 /* Entrada do destaque ao carregar */
 .hero-main {
-    animation: entrada-suave 0.6s ease both;
+    animation: entrada-suave 0.6s ease 1s both;
 }
 .hero-text-panel > * {
     animation: entrada-subir 0.6s ease both;
 }
-.hero-text-panel > *:nth-child(1) { animation-delay: 0.05s; }
-.hero-text-panel > *:nth-child(2) { animation-delay: 0.12s; }
-.hero-text-panel > *:nth-child(3) { animation-delay: 0.19s; }
-.hero-text-panel > *:nth-child(4) { animation-delay: 0.26s; }
-.hero-text-panel > *:nth-child(5) { animation-delay: 0.33s; }
+.hero-text-panel > *:nth-child(1) { animation-delay: 1.05s; }
+.hero-text-panel > *:nth-child(2) { animation-delay: 1.12s; }
+.hero-text-panel > *:nth-child(3) { animation-delay: 1.19s; }
+.hero-text-panel > *:nth-child(4) { animation-delay: 1.26s; }
+.hero-text-panel > *:nth-child(5) { animation-delay: 1.33s; }
 .hero-image-wrapper {
-    animation: entrada-subir 0.7s ease 0.2s both;
+    animation: entrada-subir 0.7s ease 1.2s both;
 }
 .sidebar-card {
-    animation: entrada-subir 0.7s ease 0.3s both;
+    animation: entrada-subir 0.7s ease 1.3s both;
 }
 @keyframes entrada-subir {
     from { opacity: 0; transform: translateY(16px); }
@@ -5082,4 +5082,47 @@ body > .about-back-nav {
 }
 @media (prefers-reduced-motion: reduce) {
     .confete { display: none; }
+}
+
+/* =========================================
+   CORTINA DE ABERTURA (da demonstração)
+   Tela quase preta com "CurOLO ✦": as letras
+   sobem uma a uma e a cortina sai para cima,
+   revelando a página. Dura ~1,1 s. A saída é
+   só CSS, por isso a página nunca fica tapada
+   se o JavaScript falhar. Sem cortina com
+   reduzir movimento.
+   ========================================= */
+#cortina {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    background: #03040f;
+    display: grid;
+    place-items: center;
+    animation: cortina-subir 0.65s cubic-bezier(0.76, 0, 0.24, 1) 0.45s forwards;
+}
+.cortina-palavra {
+    overflow: hidden;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: clamp(32px, 8vw, 56px);
+    letter-spacing: 0.02em;
+    color: #f2f4ff;
+    white-space: nowrap;
+}
+.cortina-palavra span {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: letra-subir 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(var(--i, 0) * 55ms);
+}
+@keyframes letra-subir {
+    to { transform: translateY(0); }
+}
+@keyframes cortina-subir {
+    to { transform: translateY(-101%); visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #cortina { display: none; }
 }
