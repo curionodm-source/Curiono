@@ -8,10 +8,10 @@
    teclado (botão nativo).
    ============================================================ */
 (function () {
-    var palco = document.getElementById('themeStage');
-    var botao = document.getElementById('themeToggle');
-    var rotulo = document.getElementById('themeLabel');
-    var estrelas = document.getElementById('themeStars');
+    var palco = document.getElementById('diaNoiteStage');
+    var botao = document.getElementById('diaNoiteToggle');
+    var rotulo = document.getElementById('diaNoiteLabel');
+    var estrelas = document.getElementById('diaNoiteStars');
     if (!palco || !botao || !rotulo || !estrelas) return;
     for (var i = 0; i < 70; i++) {
         var estrela = document.createElement('span');
