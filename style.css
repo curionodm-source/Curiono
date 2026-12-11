@@ -5172,9 +5172,15 @@ body > .about-back-nav {
    normal do hover). Desligado para quem prefere menos movimento.
    A inclinação aplica-se ao .article-card (dentro do link); o
    .revelar da #01 aplica-se ao link, por isso não se chocam.
+   CORREÇÃO v2 (2026-12-11): o efeito era demasiado subtil e no
+   telemóvel quase não se via, porque o toque navega logo. Por
+   isso: inclinação máxima 7° -> 11°, perspetiva 900 -> 800px,
+   brilho 0.14 -> 0.30, subir -4px -> -6px, e cada cartão inclina-se
+   brevemente quando aparece no ecrã (ao fazer scroll), para o
+   efeito se ver também no telemóvel sem ser preciso tocar.
    ============================================================ */
 .article-card-link {
-    perspective: 900px;
+    perspective: 800px;
 }
 .article-card {
     position: relative;
@@ -5185,14 +5191,14 @@ body > .about-back-nav {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.14), transparent 65%);
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.30), transparent 65%);
     opacity: 0;
     transition: opacity 0.25s ease;
     pointer-events: none;
     z-index: 2;
 }
 .article-card-link.a-inclinar .article-card {
-    transform: translateY(-4px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform: translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     transition: transform 0.12s ease-out, box-shadow 0.3s ease, background-color 0.22s ease, border-color 0.22s ease;
     box-shadow: var(--shadow-md);
     will-change: transform;
