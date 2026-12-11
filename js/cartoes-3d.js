@@ -3,16 +3,22 @@
    dedo, com um brilho que acompanha o ponteiro.
    Com rato: a inclinação segue o ponteiro. Em ecrãs de toque:
    um toque breve inclina o cartão. Desligado para quem prefere
-   menos movimento. */
+   menos movimento.
+   CORREÇÃO v2 (2026-12-11): inclinação máxima 7° -> 11° e, para o
+   efeito se ver também no telemóvel (onde o toque navega logo e
+   não dá tempo de ver a inclinação), cada cartão inclina-se
+   brevemente quando aparece no ecrã ao fazer scroll. Só uma vez
+   por cartão. */
 (function () {
     var reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduzir) return;
-    var MAX = 7; /* graus máximos de inclinação */
+    var MAX = 11; /* graus máximos de inclinação */
     var cartoes = document.querySelectorAll('.article-card-link');
     if (!cartoes.length) return;
     var ratoFino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     function inclinar(link, x, y) {
+        if (link._tempoEntrada) { clearTimeout(link._tempoEntrada); link._tempoEntrada = null; }
         var r = link.getBoundingClientRect();
         var px = (x - r.left) / r.width;
         var py = (y - r.top) / r.height;
@@ -28,6 +34,35 @@
     }
     function endireitar(link) {
         link.classList.remove('a-inclinar');
+    }
+
+    /* O cartão inclina-se brevemente quando aparece no ecrã, para
+       o efeito 3D se ver sem ser preciso passar o rato ou tocar. */
+    function mostrarEntrada(link) {
+        if (link.dataset.entrada3d) return;
+        link.dataset.entrada3d = '1';
+        var cartao = link.querySelector('.article-card');
+        if (!cartao) return;
+        cartao.style.setProperty('--rx', '-6deg');
+        cartao.style.setProperty('--ry', '7deg');
+        cartao.style.setProperty('--mx', '70%');
+        cartao.style.setProperty('--my', '30%');
+        link.classList.add('a-inclinar');
+        link._tempoEntrada = setTimeout(function () {
+            link._tempoEntrada = null;
+            link.classList.remove('a-inclinar');
+        }, 750);
+    }
+    if ('IntersectionObserver' in window) {
+        var observador = new IntersectionObserver(function (entradas) {
+            entradas.forEach(function (entrada) {
+                if (entrada.isIntersecting) {
+                    mostrarEntrada(entrada.target);
+                    observador.unobserve(entrada.target);
+                }
+            });
+        }, { threshold: 0.4 });
+        cartoes.forEach(function (link) { observador.observe(link); });
     }
 
     cartoes.forEach(function (link) {
