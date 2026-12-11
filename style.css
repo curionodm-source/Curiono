@@ -4730,3 +4730,27 @@ a.nav-filter[href="about/"]:hover::after {
         justify-content: center;
     }
 }
+
+/* =========================================
+   DICE MODAL — nunca maior que o ecrã
+   O modal não tinha altura máxima e no portátil
+   ficava esticado para fora do ecrã (cima e o
+   botão "Roll again" cortados). Agora cabe
+   sempre no ecrã e rola por dentro se preciso.
+   ========================================= */
+#modal-surpresa {
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.modal-conteudo {
+    max-height: 88vh;
+    max-height: 88dvh;
+    overflow-y: auto;
+    padding: 24px 24px 20px;
+    scrollbar-width: thin;
+}
+
+.modal-conteudo h3 {
+    font-size: 24px;
+}
