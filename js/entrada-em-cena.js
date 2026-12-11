@@ -37,4 +37,27 @@
         });
     }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
     itens.forEach(function (el) { obs.observe(el); });
+
+    /* Números a contar (faixa de estatísticas) */
+    var numeros = document.querySelectorAll('.stat-number[data-contar]');
+    numeros.forEach(function (el) {
+        var alvo = parseInt(el.getAttribute('data-contar'), 10);
+        if (reduzir || !('IntersectionObserver' in window)) { el.textContent = alvo; return; }
+        var obsNum = new IntersectionObserver(function (ents) {
+            ents.forEach(function (en) {
+                if (!en.isIntersecting) return;
+                obsNum.unobserve(el);
+                var inicio = null, duracao = 1200;
+                function passo(ts) {
+                    if (!inicio) inicio = ts;
+                    var p = Math.min((ts - inicio) / duracao, 1);
+                    var suave = 1 - Math.pow(1 - p, 3);
+                    el.textContent = Math.round(alvo * suave);
+                    if (p < 1) requestAnimationFrame(passo);
+                }
+                requestAnimationFrame(passo);
+            });
+        }, { threshold: 0.4 });
+        obsNum.observe(el);
+    });
 })();
