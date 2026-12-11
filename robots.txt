@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /test-reading-progress.html
+Disallow: /article-template.html
+Disallow: /COMPONENTS_GUIDE.md
+
+Sitemap: https://cur-olo.xyz/sitemap.xml
