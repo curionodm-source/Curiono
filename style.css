@@ -5467,3 +5467,38 @@ body > .about-back-nav {
         height: 140px;
     }
 }
+
+/* =========================================
+   BOTÃO DE LUZ DA PÁGINA INICIAL
+   Só a inicial usa este botão (id homeThemeToggle,
+   classe .home-theme-toggle). Os artigos têm o
+   seu próprio botão (article-header.js, id
+   themeToggle, classe .theme-toggle) e nunca
+   partilham ids/classes com este.
+   ========================================= */
+.home-theme-toggle {
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: color 0.22s ease, background-color 0.22s ease, transform 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+.home-theme-toggle:hover {
+    color: var(--color-text);
+    background-color: var(--color-surface-2);
+}
+.home-theme-toggle:active {
+    transform: scale(0.95);
+    background-color: var(--color-surface-2);
+}
+.home-theme-toggle:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
