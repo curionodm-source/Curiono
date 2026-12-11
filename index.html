@@ -667,7 +667,7 @@
     <div id="modal-surpresa" class="modal-escondido">
         <div class="modal-conteudo">
             <button id="fechar-modal" class="btn-fechar">&times;</button>
-            <h3>The dice have rolled... 🎲</h3>
+            <h3>The dice have rolled...</h3><div id="dado-modal" style="font-size: 56px; line-height: 1; margin: 10px 0 4px; display: inline-block;">🎲</div>
             <p style="margin-bottom: 15px;">Here is a surprise read for you:</p>
             
             <div id="resultado-artigo"></div>
@@ -832,6 +832,7 @@
         const modal = document.getElementById('modal-surpresa');
         const btnFechar = document.getElementById('fechar-modal');
         const containerResultado = document.getElementById('resultado-artigo');
+        const dadoModal = document.getElementById('dado-modal');
         let ultimoIndice = -1;
 
         if (btnDado && modal) {
@@ -854,10 +855,19 @@
             });
         }
 
+        function girarDado(el) {
+            if (!el) return;
+            el.classList.remove('girar-dado');
+            void el.offsetWidth;
+            el.classList.add('girar-dado');
+        }
+
         function rolarDado() {
-            if (iconeDado) iconeDado.classList.add('girar-dado');
+            girarDado(iconeDado);
+            girarDado(dadoModal);
             setTimeout(() => {
                 if (iconeDado) iconeDado.classList.remove('girar-dado');
+                if (dadoModal) dadoModal.classList.remove('girar-dado');
                 mostrarArtigo(sortearArtigo());
                 modal.classList.remove('modal-escondido');
             }, 800);
@@ -875,7 +885,7 @@
         function mostrarArtigo(artigo) {
             containerResultado.innerHTML = `
                 <a href="${artigo.link}" class="cartao-sorteado">
-                    <img src="${artigo.imagem}" alt="" style="width: 100%; border-radius: 10px; margin-bottom: 12px; display: block;">
+                    <img src="${artigo.imagem}" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background-color: var(--color-surface-2); border-radius: 10px; margin-bottom: 12px; display: block;">
                     <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--color-primary);">${artigo.categoria}</span>
                     <h4>${artigo.titulo}</h4>
                     <p>${artigo.descricao}</p>
