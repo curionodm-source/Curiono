@@ -1,3 +1,6 @@
+/* Lora — opção 5 da demonstração de fontes ("Livro confortável"): títulos e texto */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
 /* ===== RESET E ESTILOS BÁSICOS ===== */
 * {
     margin: 0;
@@ -28,7 +31,7 @@ html {
     --shadow-sm: 0 8px 20px rgba(20, 33, 43, 0.08);
     --shadow-md: 0 12px 30px rgba(20, 33, 43, 0.12);
     
-    --font-serif: 'Cormorant Garamond', serif;
+    --font-serif: 'Lora', serif;
     --font-sans: 'Inter', sans-serif;
 }
 
@@ -603,10 +606,10 @@ a.nav-filter[href="about/"]:hover::after {
 
 .card-title {
     font-family: var(--font-serif);
-    font-size: 18px;
-    font-weight: 600;
+    font-size: 19px;
+    font-weight: 700;
     color: var(--color-text);
-    line-height: 1.25;
+    line-height: 1.3;
     margin-bottom: 10px;
     letter-spacing: -0.01em;
     transition: color 0.22s ease;
@@ -762,18 +765,19 @@ a.nav-filter[href="about/"]:hover::after {
 
 .article-title {
     font-family: var(--font-serif);
-    font-size: 64px;
+    font-size: 48px;
     font-weight: 700;
     color: var(--color-text);
-    line-height: 1.05;
+    line-height: 1.12;
     margin: 0 0 20px 0;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.015em;
     transition: color 0.22s ease;
     max-width: 900px;
 }
 
 .article-subtitle {
-    font-family: var(--font-sans);
+    font-family: var(--font-serif);
+    font-style: italic;
     font-size: 18px;
     color: var(--color-text-muted);
     line-height: 1.6;
@@ -846,8 +850,8 @@ a.nav-filter[href="about/"]:hover::after {
 
 .article-body {
     font-family: var(--font-serif);
-    font-size: 20px;
-    line-height: 1.8;
+    font-size: 18px;
+    line-height: 1.75;
     color: var(--color-text);
     transition: color 0.22s ease;
 }
@@ -879,9 +883,10 @@ a.nav-filter[href="about/"]:hover::after {
 }
 
 .article-section-heading {
-    font-family: var(--font-sans);
-    font-size: 22px;
-    font-weight: 600;
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
     color: var(--color-text);
     margin-bottom: 24px;
     letter-spacing: -0.01em;
@@ -890,12 +895,12 @@ a.nav-filter[href="about/"]:hover::after {
 
 .article-quote {
     font-family: var(--font-serif);
-    font-size: 26px;
+    font-size: 20px;
     font-style: italic;
     color: var(--color-text);
     line-height: 1.5;
     margin: 40px 0;
-    padding: 40px 32px;
+    padding: 32px 24px;
     border-left: 3px solid var(--color-primary);
     background-color: var(--color-surface-2);
     border-radius: 0 8px 8px 0;
@@ -2047,7 +2052,7 @@ a.nav-filter[href="about/"]:hover::after {
     }
     
     .article-quote {
-        font-size: 22px;
+        font-size: 20px;
         padding: 24px;
     }
     
@@ -2422,18 +2427,19 @@ a.nav-filter[href="about/"]:hover::after {
 
 .article-title {
     font-family: var(--font-serif);
-    font-size: 64px;
+    font-size: 48px;
     font-weight: 700;
     color: var(--color-text);
-    line-height: 1.05;
+    line-height: 1.12;
     margin: 0 0 20px 0;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.015em;
     transition: color 0.22s ease;
     max-width: 900px;
 }
 
 .article-subtitle {
-    font-family: var(--font-sans);
+    font-family: var(--font-serif);
+    font-style: italic;
     font-size: 18px;
     color: var(--color-text-muted);
     line-height: 1.6;
@@ -2506,8 +2512,8 @@ a.nav-filter[href="about/"]:hover::after {
 
 .article-body {
     font-family: var(--font-serif);
-    font-size: 20px;
-    line-height: 1.8;
+    font-size: 18px;
+    line-height: 1.75;
     color: var(--color-text);
     transition: color 0.22s ease;
 }
@@ -2539,9 +2545,10 @@ a.nav-filter[href="about/"]:hover::after {
 }
 
 .article-section-heading {
-    font-family: var(--font-sans);
-    font-size: 22px;
-    font-weight: 600;
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
     color: var(--color-text);
     margin-bottom: 24px;
     letter-spacing: -0.01em;
@@ -2550,12 +2557,12 @@ a.nav-filter[href="about/"]:hover::after {
 
 .article-quote {
     font-family: var(--font-serif);
-    font-size: 26px;
+    font-size: 20px;
     font-style: italic;
     color: var(--color-text);
     line-height: 1.5;
     margin: 40px 0;
-    padding: 40px 32px;
+    padding: 32px 24px;
     border-left: 3px solid var(--color-primary);
     background-color: var(--color-surface-2);
     border-radius: 0 8px 8px 0;
@@ -3015,7 +3022,7 @@ a.nav-filter[href="about/"]:hover::after {
     }
     
     .article-quote {
-        font-size: 22px;
+        font-size: 20px;
         padding: 24px;
     }
     
@@ -4172,7 +4179,7 @@ a.nav-filter[href="about/"]:hover::after {
 [data-theme="light"] .article-title, 
 [data-theme="light"] .article-section-heading {
     color: #020617 !important;
-    font-weight: 600 !important;
+    font-weight: 700 !important;
 }
 
 /* 3. Ajusta o texto e os títulos da barra lateral (Related Reads) no modo claro */
