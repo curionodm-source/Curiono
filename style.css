@@ -4798,7 +4798,7 @@ a.nav-filter[href="about/"]:hover::after {
    DICE MODAL — cartão horizontal fixo
    Como na referência da utilizadora: imagem
    pequena à esquerda, texto à direita.
-   O cartão tem altura fixa (128px) e o texto
+   O cartão tem altura mínima (128px) e o texto
    é limitado a 2 linhas (título e descrição)
    — nenhum artigo faz o quadro crescer ou
    quebrar. Igual no mobile e no desktop.
@@ -4808,7 +4808,7 @@ a.nav-filter[href="about/"]:hover::after {
     gap: 12px;
     align-items: stretch;
     text-align: left;
-    height: 128px;
+    min-height: 128px;
     overflow: hidden;
     padding: 12px;
     margin-top: 10px;
@@ -4846,6 +4846,7 @@ a.nav-filter[href="about/"]:hover::after {
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .cartao-sorteado p {
@@ -4856,6 +4857,7 @@ a.nav-filter[href="about/"]:hover::after {
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .cartao-sorteado-ler {
@@ -4866,7 +4868,7 @@ a.nav-filter[href="about/"]:hover::after {
 
 @media (max-width: 480px) {
     .cartao-sorteado {
-        height: 120px;
+        min-height: 120px;
     }
     .cartao-sorteado img {
         width: 88px;
