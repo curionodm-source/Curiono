@@ -6,6 +6,10 @@
    hills turn green. All animation is CSS; the JS only
    switches the class and the label. Works with mouse, touch and
    keyboard (native button).
+   The stage button is also the homepage light button: it
+   switches the whole page theme together with the stage
+   (day = light theme, night = dark theme), and it starts
+   in step with the page theme.
    ============================================================ */
 (function () {
     var palco = document.getElementById('diaNoiteStage');
@@ -24,9 +28,23 @@
         estrela.style.animationDelay = (Math.random() * 3).toFixed(1) + 's';
         estrelas.appendChild(estrela);
     }
-    botao.addEventListener('click', function () {
-        var dia = palco.classList.toggle('light');
+    function mostrarDia(dia) {
+        palco.classList.toggle('light', dia);
         botao.setAttribute('aria-pressed', dia ? 'true' : 'false');
         rotulo.textContent = dia ? 'Night mode' : 'Day mode';
+    }
+    // Start in step with the page theme (set in <head> from the saved theme or the system).
+    mostrarDia(document.documentElement.getAttribute('data-theme') === 'light');
+    botao.addEventListener('click', function () {
+        var dia = !palco.classList.contains('light');
+        mostrarDia(dia);
+        document.documentElement.setAttribute('data-theme', dia ? 'light' : 'dark');
+        try { localStorage.setItem('curOLO-theme', dia ? 'light' : 'dark'); } catch (e) {}
+    });
+    // Follow system theme changes together with the page, while no theme is saved.
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        if (!localStorage.getItem('curOLO-theme')) {
+            mostrarDia(!e.matches);
+        }
     });
 })();
