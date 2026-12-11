@@ -4967,7 +4967,7 @@ body > .about-back-nav {
     display: inline-block;
     opacity: 0;
     animation: palavra-entrada 0.45s ease both;
-    animation-delay: calc(1s + var(--i, 0) * 0.16s);
+    animation-delay: calc(3s + var(--i, 0) * 0.16s);
 }
 @keyframes palavra-entrada {
     from { opacity: 0; transform: translateY(4px); }
@@ -4975,21 +4975,21 @@ body > .about-back-nav {
 }
 /* Entrada do destaque ao carregar */
 .hero-main {
-    animation: entrada-suave 0.6s ease 1s both;
+    animation: entrada-suave 0.6s ease 3s both;
 }
 .hero-text-panel > * {
     animation: entrada-subir 0.6s ease both;
 }
-.hero-text-panel > *:nth-child(1) { animation-delay: 1.05s; }
-.hero-text-panel > *:nth-child(2) { animation-delay: 1.12s; }
-.hero-text-panel > *:nth-child(3) { animation-delay: 1.19s; }
-.hero-text-panel > *:nth-child(4) { animation-delay: 1.26s; }
-.hero-text-panel > *:nth-child(5) { animation-delay: 1.33s; }
+.hero-text-panel > *:nth-child(1) { animation-delay: 3.05s; }
+.hero-text-panel > *:nth-child(2) { animation-delay: 3.12s; }
+.hero-text-panel > *:nth-child(3) { animation-delay: 3.19s; }
+.hero-text-panel > *:nth-child(4) { animation-delay: 3.26s; }
+.hero-text-panel > *:nth-child(5) { animation-delay: 3.33s; }
 .hero-image-wrapper {
-    animation: entrada-subir 0.7s ease 1.2s both;
+    animation: entrada-subir 0.7s ease 3.2s both;
 }
 .sidebar-card {
-    animation: entrada-subir 0.7s ease 1.3s both;
+    animation: entrada-subir 0.7s ease 3.3s both;
 }
 @keyframes entrada-subir {
     from { opacity: 0; transform: translateY(16px); }
@@ -5087,11 +5087,11 @@ body > .about-back-nav {
 }
 
 /* =========================================
-   CORTINA DE ABERTURA (da demonstração)
-   Tela quase preta com "CurOLO ✦": as letras
-   sobem uma a uma e a cortina sai para cima,
-   revelando a página. Dura ~1,1 s. A saída é
-   só CSS, por isso a página nunca fica tapada
+   CORTINA DE ABERTURA v2 (da demonstração)
+   Polvo em sombra azul, "CurOLO ✦" com as
+   letras a subir e o slogan por baixo.
+   Dura ~3 s e sai para cima. A saída é só
+   CSS, por isso a página nunca fica tapada
    se o JavaScript falhar. Sem cortina com
    reduzir movimento.
    ========================================= */
@@ -5102,10 +5102,24 @@ body > .about-back-nav {
     width: 100%;
     height: 100%;
     z-index: 100000;
-    background: #03040f;
+    background: radial-gradient(ellipse at 50% 42%, #0a1a33 0%, #03040f 68%);
     display: grid;
     place-items: center;
-    animation: cortina-subir 0.65s cubic-bezier(0.76, 0, 0.24, 1) 0.45s forwards;
+    overflow: hidden;
+    animation: cortina-subir 0.8s cubic-bezier(0.76, 0, 0.24, 1) 2.2s forwards;
+}
+.cortina-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+}
+.cortina-polvo {
+    width: 110px;
+    height: auto;
+    filter: brightness(0) sepia(1) hue-rotate(190deg) saturate(5) brightness(1.2) drop-shadow(0 0 22px rgba(60, 201, 214, 0.55));
+    animation: polvo-aparecer 0.9s ease 0.1s both;
 }
 .cortina-palavra {
     overflow: hidden;
@@ -5120,10 +5134,27 @@ body > .about-back-nav {
     display: inline-block;
     transform: translateY(110%);
     animation: letra-subir 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    animation-delay: calc(var(--i, 0) * 55ms);
+    animation-delay: calc(0.35s + var(--i, 0) * 60ms);
+}
+.cortina-slogan {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #9db8d6;
+    opacity: 0;
+    animation: slogan-aparecer 0.8s ease 1.3s forwards;
+}
+@keyframes polvo-aparecer {
+    from { opacity: 0; transform: translateY(14px) scale(0.94); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 @keyframes letra-subir {
     to { transform: translateY(0); }
+}
+@keyframes slogan-aparecer {
+    to { opacity: 1; }
 }
 @keyframes cortina-subir {
     to { transform: translateY(-101%); visibility: hidden; }
