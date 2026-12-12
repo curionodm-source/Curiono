@@ -6142,3 +6142,18 @@ body > .about-back-nav {
     .game-suggestion { flex-wrap: wrap; }
     .game-suggestion .game-btn { width: 100%; }
 }
+
+/* Mini Games no menu hambúrguer (mobile): centrado como os outros
+   itens, com um separador por cima por ser um destino e não um filtro. */
+@media (max-width: 768px) {
+    .nav .nav-games-link {
+        justify-content: center;
+        text-align: center;
+        margin-top: 6px;
+        padding-top: 14px;
+        border-top: 1px solid var(--color-border);
+        border-radius: 0 0 8px 8px;
+        color: var(--color-primary);
+        font-weight: 600;
+    }
+}
