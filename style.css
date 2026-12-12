@@ -5969,13 +5969,16 @@ body > .about-back-nav {
     flex-direction: column;
 }
 .game-thumb {
-    height: 150px;
+    aspect-ratio: 16 / 9;
     position: relative;
+    background: #03150d;
 }
-.game-thumb svg {
+.game-thumb svg,
+.game-thumb img {
     width: 100%;
     height: 100%;
     display: block;
+    object-fit: cover;
 }
 .game-badge {
     position: absolute;
