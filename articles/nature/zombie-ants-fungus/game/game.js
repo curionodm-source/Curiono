@@ -137,7 +137,7 @@ function loadPlayerSprite() {
         up: 'assets/player/ant_walk_up.png',
         down: 'assets/player/ant_walk_down.png',
         left: 'assets/player/ant_walk_left.png',
-        right: 'assets/player/ant_walk_right..png'
+        right: 'assets/player/ant_walk_right.png'
     };
 
     Object.keys(spritePaths).forEach(direction => {

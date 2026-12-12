@@ -72,8 +72,8 @@
         'Ants use scent trails to guide nestmates to food.',
         'Some ants can carry many times their own body weight.',
         'Forest fungi help recycle dead wood and leaves.',
-        'Spores travel through air, water and contact with surfaces.',
-        'The real fungus does not control the ant brain like a puppet master.'
+        'Spores travel through air, water, and contact with surfaces.',
+        'The real fungus does not control the ant’s brain like a puppet master.'
     ];
     var bestTimes = {};
     try { bestTimes = JSON.parse(localStorage.getItem('forager-best-times') || '{}'); } catch (e) { bestTimes = {}; }
@@ -1064,7 +1064,7 @@
             score += points + comboBonus;
             sfx('food');
             burst(nest.x, nest.y, '#86efac', 18, 120);
-            floater(nest.x + 18, nest.y - 46, '+' + points + (comboBonus ? ' · Combo x' + combo : ''), '#bbf7d0');
+            floater(nest.x + 18, nest.y - 46, '+' + points + (comboBonus ? ' · Combo ×' + combo : ''), '#bbf7d0');
             saveAll();
             if (foods.every(function (o) { return o.taken; })) {
                 var bonus = 100 + Math.round(timeLeft) * 5;
@@ -1675,7 +1675,7 @@
     }
 
     function shareScore() {
-        var text = '🐜 I scored ' + score + ' in Zombie Ant — The Forager on CurOLO! ⭐ ' + totalStars() + '/30. Can you beat Lina’s harvest?';
+        var text = '🐜 I scored ' + score + ' in Zombie Ant — The Forager on CurOLO! ⭐ ' + totalStars() + '/30 stars. Can you beat Lina’s harvest?';
         track('forager_share', { level: level, score: score });
         function copyScore() {
             try {
@@ -1978,7 +1978,7 @@
             addButton(W / 2 - 220, 426, 200, 48, '🗑️ Reset progress', function () { state = 'confirmreset'; }, false);
             addButton(W / 2 + 20, 426, 210, 48, settingsFrom === 'pause' ? '←  Back' : '←  Menu', function () { state = settingsFrom === 'pause' ? 'paused' : 'menu'; }, true);
         } else if (state === 'confirmreset') {
-            panel('Reset progress?', ['', 'Levels, stars, stats and achievements', 'will be erased. This cannot be undone.']);
+            panel('Reset progress?', ['', 'Levels, stars, stats, and achievements', 'will be erased. This cannot be undone.']);
             addButton(W / 2 - 220, 360, 200, 52, 'Yes, erase', function () {
                 unlocked = 1; best = 0; stars = {}; achievements = {}; bestTimes = {};
                 score = 0; scoreAtLevelStart = 0; level = 1; runStartLevel = 1;
@@ -2024,11 +2024,11 @@
                 'and the little ones are hungry.',
                 '',
                 'Carry each piece of food back to the nest.',
-                'Heavy fruit is worth more — but it slows Lina down.',
+                'Heavy fruit is worth more, but it slows Lina down.',
                 '',
-                '🖱️ Drag to walk · Arrow keys or WASD also work',
-                '🍓 Deliver all the food · ❤️ 3 hearts per level',
-                '☠️ Never touch the glowing infected zones'
+                '🖱️ Drag to walk · Arrow keys or WASD also work.',
+                '🍓 Deliver all the food · ❤️ 3 hearts per level.',
+                '☠️ Never touch the glowing infected zones.'
             ], 452, 54);
             addButton(W / 2 - 130, 392, 260, 50, '▶  Start the story', function () { startRun(1); }, true);
             if (unlocked > 1) {
@@ -2063,8 +2063,8 @@
                 5: 'Rocks and logs can break a zombie’s chase.',
                 6: '🟣 New: a guardian circles its infected zone.',
                 7: '☠️ In the Fungus Garden, infected zones breathe in and out.',
-                8: '🌙 Night forage: stay in Lina’s light and follow the food sparks.',
-                9: 'The infected heart is crowded — plan your route home.',
+                8: '🌙 Night Forage: stay in Lina’s light and follow the food sparks.',
+                9: 'The Infected Heart is crowded — plan your route home.',
                 10: '👑 The Queen grows angrier as the harvest reaches the nest.'
             };
             ctx.fillStyle = '#bae6fd';
@@ -2103,7 +2103,7 @@
         } else if (state === 'paused') {
             panel('Paused', ['Take a breath, little forager.'], 452, 54, 440);
             addButton(W / 2 - 140, 230, 280, 54, '▶  Keep playing', startCountdown, true);
-            addButton(W / 2 - 140, 296, 280, 48, muted ? '🔇 Sound: off' : '🔊 Sound: on', function () {
+            addButton(W / 2 - 140, 296, 280, 48, muted ? '🔇 Sound: Off' : '🔊 Sound: On', function () {
                 muted = !muted;
                 settings.sound = !muted;
                 saveAll();
@@ -2161,7 +2161,7 @@
             panel('The colony is saved! 🏆', [
                 '',
                 'Ten levels, one brave forager.',
-                'Lina returns home a legend of the rainforest.',
+                'Lina returns home as a legend of the rainforest.',
                 '',
                 'Final score: ' + score + '   ·   Best: ' + best,
                 '⭐ ' + totalStars() + '/30 stars'

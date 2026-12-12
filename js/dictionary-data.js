@@ -1,5 +1,5 @@
 // =========================================================================
-// BANCO DE DADOS DO DICIONÁRIO MULTILÍNGUE (CurOLO) hjhjhjhj
+// BANCO DE DADOS DO DICIONÁRIO MULTILÍNGUE (CurOLO)
 // =========================================================================
 //
 // COMO ADICIONAR UMA NOVA PALAVRA:

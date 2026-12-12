@@ -33,7 +33,7 @@
     var ZONES = [
         { max: 20, t: 'Shallow waters', n: 'Sunlight, corals, and most marine life.', note: 'At the surface, light is everywhere.' },
         { max: 45, t: 'The twilight zone', n: 'The blue light fades. Glowing animals appear.', note: 'At 200 m, photosynthesis ends.' },
-        { max: 72, t: 'The midnight zone', n: 'Total darkness. Fish carry their own lanterns.', note: 'At 1,000 m, pressure is 100\u00D7 the surface.' },
+        { max: 72, t: 'The midnight zone', n: 'Total darkness. Fish carry their own lanterns.', note: 'At 1,000 m, pressure is 100\u00D7 the surface pressure.' },
         { max: 101, t: 'The abyss', n: 'Cold, dark, silent \u2014 and full of strange life.', note: 'The Mariana Trench falls to almost 11,000 m.' }
     ];
 
