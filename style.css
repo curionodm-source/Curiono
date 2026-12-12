@@ -6680,3 +6680,12 @@ body:has(.game-page-wrap.expandido) > main {
         margin: 0;
     }
 }
+/* Botão de luz das páginas Mini Games: à direita, oposto ao voltar */
+.games-theme-toggle {
+    margin-left: auto;
+    border-radius: 50%;
+    background-color: var(--color-surface-2);
+}
+.games-theme-toggle:hover {
+    background-color: var(--color-surface);
+}
