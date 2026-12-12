@@ -17,8 +17,7 @@
     <script>
         (function() {
             const savedTheme = localStorage.getItem('curOLO-theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            const theme = savedTheme || 'dark'; // CurOLO opens dark by default; a saved choice wins
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
@@ -31,7 +30,7 @@
     <meta property="og:url" content="https://cur-olo.xyz/articles/curiosity-of-the-day/">
     <meta property="og:image" content="https://cur-olo.xyz/articles/curiosity-of-the-day/cover.png">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="../../style.css?v=20261212-luz">
+    <link rel="stylesheet" href="../../style.css?v=20261212-noite">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -181,7 +180,7 @@
     <script src="../../js/dictionary-engine.js"></script>
 
     <!-- ===== ATIVAÇÃO DO NOVO METODO DE ATUALIZAÇÃO CABEÇALHO DO ARTIGOS ===== -->
-    <script src="../../js/article-header.js?v=20261212-luz"></script>
+    <script src="../../js/article-header.js?v=20261212-noite"></script>
 
     <script src="../../js/reading-progress.js"></script>
 </body>

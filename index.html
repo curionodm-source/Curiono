@@ -17,7 +17,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>CurOLO - Explore. Discover. Understand.</title>
     <meta name="description" content="CurOLO explores history, science, nature, culture, and mysteries in clear, simple language, with complex words explained and pronounced as you read.">
-    <link rel="stylesheet" href="style.css?v=20261212-luz2">
+    <link rel="stylesheet" href="style.css?v=20261212-noite">
     <style>
     /* Cortina de abertura v2 — este CSS fica dentro da página para a cortina
        nunca ficar sem os seus estilos (a página e os estilos chegam juntos). */
@@ -85,6 +85,17 @@
 @keyframes cortina-subir {
     to { transform: translateY(-101%); visibility: hidden; }
 }
+/* Cortina clara: creme quente como a página, polvo em sombra teal, letras escuras */
+[data-theme="light"] #cortina {
+    background: radial-gradient(ellipse at 50% 42%, #FFFDF7 0%, #F2EBDD 55%, #E9DEC9 100%);
+}
+[data-theme="light"] .cortina-polvo {
+    filter: brightness(0) sepia(1) hue-rotate(140deg) saturate(3) brightness(0.75) drop-shadow(0 0 18px rgba(13, 110, 126, 0.35));
+}
+[data-theme="light"] .cortina-palavra { color: #17242E; }
+[data-theme="light"] .cortina-slogan { color: #0D6E7E; }
+/* Já viu a cortina hoje: entra direto, sem esperar */
+html.sem-cortina #cortina { display: none; }
 @media (prefers-reduced-motion: reduce) {
     #cortina { display: none; }
 }
@@ -95,15 +106,24 @@
     <script>
         (function() {
             const savedTheme = localStorage.getItem('curOLO-theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            const theme = savedTheme || 'dark'; // CurOLO opens dark by default; a saved choice wins
             document.documentElement.setAttribute('data-theme', theme);
+            // Curtain once a day: only on the first homepage entry of the day.
+            try {
+                const hoje = new Date();
+                const dia = hoje.getFullYear() + '-' + (hoje.getMonth() + 1) + '-' + hoje.getDate();
+                if (localStorage.getItem('curOLO-cortina-dia') === dia) {
+                    document.documentElement.classList.add('sem-cortina');
+                } else {
+                    localStorage.setItem('curOLO-cortina-dia', dia);
+                }
+            } catch (e) {}
         })();
     </script>
     <link rel="icon" href="logo/logo.png" type="image/png">
     <link rel="apple-touch-icon" href="logo/logo.png">
 </head>
-<link rel="stylesheet" href="style.css?v=20261212-luz2">
+<link rel="stylesheet" href="style.css?v=20261212-noite">
 <link rel="stylesheet" href="category-layout.css">
 <body>
     <div id="cortina" aria-hidden="true"><div class="cortina-conteudo"><img class="cortina-polvo" src="logo/logo.png" alt=""><div class="cortina-palavra" id="cortinaPalavra">CurOLO ✦</div><div class="cortina-slogan">Explore. Discover. Understand.</div></div></div>
@@ -181,14 +201,6 @@
                     document.documentElement.setAttribute('data-theme', next);
                     try { localStorage.setItem('curOLO-theme', next); } catch (e) {}
                     paint(next);
-                });
-                // Follow system theme changes while no theme is saved.
-                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-                    if (!localStorage.getItem('curOLO-theme')) {
-                        var tema = e.matches ? 'dark' : 'light';
-                        document.documentElement.setAttribute('data-theme', tema);
-                        paint(tema);
-                    }
                 });
             })();
             </script>
@@ -648,121 +660,6 @@
     </footer>
 
     <!-- ===== JAVASCRIPT ===== -->
-    <script>
-        // ===== TEMA ESCURO E CLARO (sem botão na página inicial) =====
-        (function() {
-            // O tema inicial já é aplicado no <head> (tema guardado ou do sistema).
-            // Sem botão nesta página, só acompanhamos mudanças do tema do sistema.
-            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-                if (!localStorage.getItem('curOLO-theme')) {
-                    document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
-                }
-            });
-        })();
-
-    
-            // ===== FILTRO DE CATEGORIAS =====
-(function () {
-    const navFilters = document.querySelectorAll('.nav-filter');
-    const cardLinks = document.querySelectorAll('.articles-grid > .article-card-link');
-    const articlesGrid = document.querySelector('.articles-grid');
-    const sectionTitle = document.querySelector('.section-title');
-    const categoryEmptyState = document.getElementById('categoryEmptyState');
-    const searchEmptyState = document.getElementById('searchEmptyState');
-
-    const sectionTitleMap = {
-        all: 'Latest Articles',
-        history: 'History Articles',
-        science: 'Science Articles',
-        culture: 'Culture Articles',
-        nature: 'Nature Articles',
-        technology: 'Technology Articles',
-        mysteries: 'Mystery Articles',
-        more: 'More Articles'
-    };
-
-    function filterByCategory(category) {
-        let visibleCount = 0;
-
-        cardLinks.forEach((link) => {
-            const cardCategory = link.dataset.category;
-            const shouldShow = category === 'all' || cardCategory === category;
-
-            link.classList.toggle('is-hidden', !shouldShow);
-
-            const article = link.querySelector('.searchable-card');
-            if (article) {
-                article.classList.toggle('is-hidden', !shouldShow);
-            }
-
-            if (shouldShow) {
-                visibleCount += 1;
-            }
-        });
-
-        if (articlesGrid) {
-            articlesGrid.style.display = visibleCount > 0 ? 'grid' : 'none';
-            articlesGrid.style.gap = '0';
-            // Force reflow by temporarily setting display none then back
-            articlesGrid.style.display = '';
-        }
-
-        if (categoryEmptyState) {
-            categoryEmptyState.style.display = visibleCount === 0 ? 'block' : 'none';
-        }
-
-        if (searchEmptyState) {
-            searchEmptyState.style.display = 'none';
-        }
-
-        if (sectionTitle) {
-            sectionTitle.textContent = sectionTitleMap[category] || 'Latest Articles';
-        }
-    }
-
-    navFilters.forEach((filter) => {
-        filter.addEventListener('click', function () {
-            const category = this.dataset.category;
-
-            if (!category) {
-                return;
-            }
-
-            navFilters.forEach((item) => {
-                item.classList.remove('active');
-                item.setAttribute('aria-pressed', 'false');
-            });
-
-            this.classList.add('active');
-            this.setAttribute('aria-pressed', 'true');
-
-            const searchInput = document.getElementById('article-search');
-            if (searchInput) {
-                searchInput.value = '';
-            }
-
-            const searchClearBtn = document.querySelector('.search-clear-btn');
-            if (searchClearBtn) {
-                searchClearBtn.style.display = 'none';
-            }
-
-            filterByCategory(category);
-
-            const articlesSection = document.getElementById('latest-articles');
-            if (articlesSection) {
-                const reducedMotion = window.matchMedia(
-                    '(prefers-reduced-motion: reduce)'
-                ).matches;
-
-                articlesSection.scrollIntoView({
-                    behavior: reducedMotion ? 'auto' : 'smooth',
-                    block: 'start'
-                });
-            }
-    });
-})();
-        })();
-    </script>
     <script>
         // ===== MENU HAMBÚRGUER =====
         document.addEventListener('DOMContentLoaded', function () {
