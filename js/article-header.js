@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 <!-- CONTAINER DIREITO: Mini Games + Lua/Sol -->
                 <div class="article-header-right">
-                    <a href="${prefix}games/" class="icon-btn games-header-btn" aria-label="Mini games" title="Mini games">🎮</a>
+                    <a href="${prefix}games/" class="icon-btn games-header-btn" aria-label="Mini Games" title="Mini Games">🎮</a>
                     <button class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme">
                         <span class="theme-icon moon-icon" aria-hidden="true">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -192,7 +192,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="game-suggestion-text">
                     <p class="game-suggestion-label">🎮 CurOLO Mini Games</p>
                     <h3>Take a playful break</h3>
-                    <p>Small games inspired by our stories — starting with Zombie Ant.</p>
+                    <p>Small games inspired by our stories—starting with Zombie Ant.</p>
                 </div>
                 <a class="game-btn" href="${prefix}games/">See games →</a>
             </aside>`;
