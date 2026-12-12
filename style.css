@@ -6473,7 +6473,7 @@ body:has(.game-page-wrap.expandido) > main {
 [data-theme="light"] .article-body > p:first-of-type::first-letter,
 [data-theme="light"] .article-section > p:first-of-type::first-letter {
     color: var(--color-primary) !important;
-    margin-right: 10px;
+    margin-right: 6px;
 }
 [data-theme="light"] .article-sources-list a {
     color: var(--color-primary) !important;
@@ -6539,4 +6539,14 @@ body:has(.game-page-wrap.expandido) > main {
 }
 [data-theme="light"] .footer-link:hover {
     color: var(--color-primary);
+}
+/* Links do rodapé quebram de linha no telemóvel (sem scroll lateral) */
+[data-theme="light"] .footer-content {
+    max-width: 100%;
+}
+[data-theme="light"] .footer-right {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 10px;
+    max-width: 100%;
 }
