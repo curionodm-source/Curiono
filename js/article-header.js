@@ -159,8 +159,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const miniGames = [
         {
             article: '/articles/nature/zombie-ants-fungus/',
-            name: 'Zombie Ant — Spore Rain',
-            hook: 'You read the story — now be the fungus. Rain spores on the ants below.',
+            name: 'Zombie Ant — The Forager',
+            hook: 'You read the story — now guide Lina the forager and gather food for the colony.',
             url: 'games/zombie-ant/',
             thumb: `<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="120" fill="#072a26"/><path d="M8 30 Q60 12 112 32 Q62 46 8 30 Z" fill="#22c55e"/><ellipse cx="60" cy="46" rx="13" ry="8.5" fill="#5da85c"/><circle cx="76" cy="41" r="6" fill="#5da85c"/><path d="M74 36 Q69 22 75 14" stroke="#cfe8b8" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="76" cy="11" rx="4" ry="5.5" fill="#e9f7c9"/><g fill="#d9f99d"><circle cx="56" cy="66" r="2.6"/><circle cx="70" cy="82" r="2.2"/><circle cx="48" cy="90" r="1.8"/></g><rect y="102" width="120" height="18" fill="#0d3a2c"/><ellipse cx="34" cy="97" rx="11" ry="7" fill="#8a5a33"/><circle cx="49" cy="92" r="5.5" fill="#8a5a33"/></svg>`
         }
