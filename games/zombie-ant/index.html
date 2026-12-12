@@ -21,7 +21,7 @@
     <meta property="og:description" content="Play Zombie Ant — The Forager: guide Lina the ant through the infected forest, gather food for the colony across 10 levels, and avoid the glowing spore zones. A CurOLO mini game.">
     <meta property="og:url" content="https://cur-olo.xyz/games/zombie-ant/">
     <meta property="og:image" content="https://cur-olo.xyz/articles/nature/zombie-ants-fungus/cover.png">
-    <link rel="stylesheet" href="../../style.css?v=20261212-luz">
+    <link rel="stylesheet" href="../../style.css?v=20261212-noite">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -30,8 +30,7 @@
     <script>
         (function() {
             const savedTheme = localStorage.getItem('curOLO-theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            const theme = savedTheme || 'dark'; // CurOLO opens dark by default; a saved choice wins
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
@@ -69,13 +68,6 @@
             document.documentElement.setAttribute('data-theme', next);
             try { localStorage.setItem('curOLO-theme', next); } catch (e) {}
             paint(next);
-        });
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-            if (!localStorage.getItem('curOLO-theme')) {
-                var tema = e.matches ? 'dark' : 'light';
-                document.documentElement.setAttribute('data-theme', tema);
-                paint(tema);
-            }
         });
     })();
     </script>

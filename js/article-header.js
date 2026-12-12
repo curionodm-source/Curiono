@@ -154,14 +154,6 @@ document.addEventListener('DOMContentLoaded', function() {
             updateThemeIcon(newTheme);
         });
 
-        // Follow system theme changes (like the homepage) while no theme is saved.
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-            if (!localStorage.getItem('curOLO-theme')) {
-                const tema = e.matches ? 'dark' : 'light';
-                document.documentElement.setAttribute('data-theme', tema);
-                updateThemeIcon(tema);
-            }
-        });
     }
 
     // 4. MINI GAMES — cartão de sugestão no fim do artigo.

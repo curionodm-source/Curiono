@@ -5166,6 +5166,15 @@ body > .about-back-nav {
 @keyframes cortina-subir {
     to { transform: translateY(-101%); visibility: hidden; }
 }
+/* Cortina clara: creme quente como a página, polvo em sombra teal, letras escuras */
+[data-theme="light"] #cortina {
+    background: radial-gradient(ellipse at 50% 42%, #FFFDF7 0%, #F2EBDD 55%, #E9DEC9 100%);
+}
+[data-theme="light"] .cortina-polvo {
+    filter: brightness(0) sepia(1) hue-rotate(140deg) saturate(3) brightness(0.75) drop-shadow(0 0 18px rgba(13, 110, 126, 0.35));
+}
+[data-theme="light"] .cortina-palavra { color: #17242E; }
+[data-theme="light"] .cortina-slogan { color: #0D6E7E; }
 @media (prefers-reduced-motion: reduce) {
     #cortina { display: none; }
 }
@@ -6693,3 +6702,20 @@ body:has(.game-page-wrap.expandido) > main {
 .games-theme-toggle:hover {
     background-color: var(--color-surface);
 }
+
+
+/* ============================================================
+   CORTINA 1 VEZ POR DIA + ENTRADA IMEDIATA (2026-12-12)
+   Sem cortina (já vista hoje), a entrada em cena não espera
+   os 3 s da cortina: o destaque e o slogan entram logo.
+   ============================================================ */
+html.sem-cortina #cortina { display: none; }
+html.sem-cortina .tagline .palavra { animation-delay: calc(var(--i, 0) * 0.16s); }
+html.sem-cortina .hero-main { animation-delay: 0s; }
+html.sem-cortina .hero-text-panel > *:nth-child(1) { animation-delay: 0.05s; }
+html.sem-cortina .hero-text-panel > *:nth-child(2) { animation-delay: 0.12s; }
+html.sem-cortina .hero-text-panel > *:nth-child(3) { animation-delay: 0.19s; }
+html.sem-cortina .hero-text-panel > *:nth-child(4) { animation-delay: 0.26s; }
+html.sem-cortina .hero-text-panel > *:nth-child(5) { animation-delay: 0.33s; }
+html.sem-cortina .hero-image-wrapper { animation-delay: 0.2s; }
+html.sem-cortina .sidebar-card { animation-delay: 0.3s; }
