@@ -1,5 +1,5 @@
 /* Lora — opção 5 da demonstração de fontes ("Livro confortável"): títulos e texto */
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
 
 /* ===== RESET E ESTILOS BÁSICOS ===== */
 * {
@@ -6209,4 +6209,48 @@ body:has(.game-page-wrap.expandido) > main {
     .game-page-wrap.expandido .game-canvas {
         width: min(calc(100vw - 320px), calc((100dvh - 10px) * 800 / 560));
     }
+}
+
+/* ===== ABOUT — leitura v2 (2026-12-12) =====
+   Lora nos títulos e no texto, medida curta, ritmo calmo.
+   Bloco final: sobrepõe as regras antigas do About acima. */
+.about-back-nav { max-width: 1120px; margin: 0 auto; }
+.about-back-nav + .main-content { max-width: 1120px; margin: 0 auto; padding: 0 32px 40px; }
+.about-page .about-hero { padding: 24px 0 44px; margin-bottom: 56px; }
+.about-hero-content { max-width: 780px; text-align: left; margin: 0; }
+.about-eyebrow { font-family: var(--font-sans); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 16px; }
+.about-title { font-size: 56px; line-height: 1.08; margin-bottom: 14px; }
+.about-subtitle { font-size: 26px; margin-bottom: 28px; }
+.about-intro p { font-size: 21px; font-weight: 400; line-height: 1.75; margin-bottom: 20px; max-width: 66ch; }
+.about-intro p:last-child { font-weight: 600; }
+.about-main { margin: 0 0 72px; }
+.about-grid { grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; }
+.about-section { margin-bottom: 48px; padding-bottom: 36px; }
+.about-section-title { font-family: var(--font-serif); font-size: 30px; font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
+.about-section-text { font-size: 20px; font-weight: 400; line-height: 1.78; max-width: 68ch; }
+.about-section-text + .about-section-text { margin-top: 16px; }
+.about-section-text a { color: var(--color-primary); text-underline-offset: 3px; }
+.about-topics { margin: 72px 0; }
+.about-topics-title { font-weight: 700; margin-bottom: 14px; }
+.about-topics-intro { font-family: var(--font-serif); font-size: 20px; line-height: 1.7; max-width: 68ch; margin-bottom: 36px; }
+.topic-title { font-family: var(--font-serif); font-size: 21px; font-weight: 700; }
+.topic-description { font-size: 17.5px; line-height: 1.65; }
+.about-page .cta-button { font-size: 15px; padding: 14px 28px; }
+@media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 36px; }
+    .about-image-container { position: static; order: 0; }
+    .about-image { max-height: 340px; width: 100%; object-fit: cover; }
+}
+@media (max-width: 640px) {
+    .about-back-nav { padding: 20px 20px 0; }
+    .about-back-nav + .main-content { padding: 0 20px 32px; }
+    .about-page .about-hero { padding: 16px 0 32px; margin-bottom: 40px; }
+    .about-title { font-size: 40px; }
+    .about-subtitle { font-size: 22px; margin-bottom: 22px; }
+    .about-intro p { font-size: 18.5px; line-height: 1.72; }
+    .about-section { margin-bottom: 40px; padding-bottom: 30px; }
+    .about-section-title { font-size: 25px; }
+    .about-section-text { font-size: 18px; line-height: 1.72; }
+    .about-topics-intro { font-size: 18px; }
+    .about-cta-text { font-size: 17px; }
 }
