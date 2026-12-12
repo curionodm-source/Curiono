@@ -6679,6 +6679,10 @@ body:has(.game-page-wrap.expandido) > main {
         flex: 0 0 auto;
         margin: 0;
     }
+    /* Ordem no telemóvel: logo, luz, dado, menu (como na demonstração) */
+    .home-theme-toggle { order: 1; }
+    #btn-dado-surpresa { order: 2; }
+    .header-content .mobile-menu-toggle { order: 3; }
 }
 /* Botão de luz das páginas Mini Games: à direita, oposto ao voltar */
 .games-theme-toggle {
