@@ -121,6 +121,7 @@
         if (a.h) { h = a.h * s; w = h * img.naturalWidth / img.naturalHeight; }
         else { w = a.w * s; h = w * img.naturalHeight / img.naturalWidth; }
         var cx = W * 0.67 + ox * s + (reduced ? 0 : Math.sin(t * 0.4 + phase) * a.drift * s);
+        if (scale === 1) cx = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, cx));
         var cy = H * 0.47 + oy * s + (reduced ? 0 : Math.sin(t * 0.8 + phase) * a.bob * s);
         ctx.save();
         ctx.globalAlpha = alpha;
