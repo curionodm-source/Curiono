@@ -6170,6 +6170,15 @@ body > .about-back-nav {
     align-items: center;
     justify-content: center;
 }
+/* Jogo expandido acima de tudo: o rodapé/cabeçalho da página nunca tapa o jogo */
+body:has(.game-page-wrap.expandido) > header,
+body:has(.game-page-wrap.expandido) > footer {
+    display: none;
+}
+body:has(.game-page-wrap.expandido) > main {
+    z-index: 10000;
+}
+
 .game-page-wrap.expandido .game-howto,
 .game-page-wrap.expandido .game-links { display: none; }
 .game-page-wrap.expandido .game-canvas {
