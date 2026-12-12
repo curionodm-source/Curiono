@@ -6157,3 +6157,41 @@ body > .about-back-nav {
         font-weight: 600;
     }
 }
+
+/* Zombie Ant: modo expandido (o mesmo ⛶ entra e sai, sem fullscreen do sistema) */
+.game-page-wrap.expandido {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    max-width: none;
+    margin: 0;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.game-page-wrap.expandido .game-howto,
+.game-page-wrap.expandido .game-links { display: none; }
+.game-page-wrap.expandido .game-canvas {
+    width: min(100vw, calc(100dvh * 800 / 560));
+    height: auto;
+    aspect-ratio: 800 / 560;
+    border: none;
+    border-radius: 0;
+}
+@media (orientation: portrait) {
+    .game-page-wrap.expandido .game-canvas {
+        width: min(100dvh, calc(100vw * 800 / 560));
+        transform: rotate(90deg);
+    }
+}
+@media (pointer: coarse) and (orientation: portrait) {
+    .game-page-wrap.expandido .game-canvas {
+        width: min(calc(100dvh - 196px), calc(100vw * 800 / 560));
+    }
+}
+@media (pointer: coarse) and (orientation: landscape) {
+    .game-page-wrap.expandido .game-canvas {
+        width: min(calc(100vw - 320px), calc(100dvh * 800 / 560));
+    }
+}
