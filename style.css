@@ -6161,7 +6161,10 @@ body > .about-back-nav {
 /* Zombie Ant: modo expandido (o mesmo ⛶ entra e sai, sem fullscreen do sistema) */
 .game-page-wrap.expandido {
     position: fixed;
-    inset: 0;
+    left: 0;
+    right: 0;
+    top: var(--vv-top, 0px);
+    height: var(--vv-h, 100dvh);
     z-index: 9999;
     max-width: none;
     margin: 0;
@@ -6196,11 +6199,14 @@ body:has(.game-page-wrap.expandido) > main {
 }
 @media (pointer: coarse) and (orientation: portrait) {
     .game-page-wrap.expandido .game-canvas {
-        width: min(calc(100dvh - 196px), calc(100vw * 800 / 560));
+        width: min(calc(var(--vv-h, 100dvh) - 196px), calc(100vw * 800 / 560));
+    }
+    .game-page-wrap.expandido.sem-controlos .game-canvas {
+        width: min(var(--vv-h, 100dvh), calc(100vw * 800 / 560));
     }
 }
 @media (pointer: coarse) and (orientation: landscape) {
     .game-page-wrap.expandido .game-canvas {
-        width: min(calc(100vw - 320px), calc(100dvh * 800 / 560));
+        width: min(calc(100vw - 320px), calc((100dvh - 10px) * 800 / 560));
     }
 }
