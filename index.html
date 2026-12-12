@@ -17,7 +17,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>CurOLO - Explore. Discover. Understand.</title>
     <meta name="description" content="CurOLO explores history, science, nature, culture, and mysteries in clear, simple language, with complex words explained and pronounced as you read.">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261212-luz">
     <style>
     /* Cortina de abertura v2 — este CSS fica dentro da página para a cortina
        nunca ficar sem os seus estilos (a página e os estilos chegam juntos). */
@@ -103,7 +103,7 @@
     <link rel="icon" href="logo/logo.png" type="image/png">
     <link rel="apple-touch-icon" href="logo/logo.png">
 </head>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261212-luz">
 <link rel="stylesheet" href="category-layout.css">
 <body>
     <div id="cortina" aria-hidden="true"><div class="cortina-conteudo"><img class="cortina-polvo" src="logo/logo.png" alt=""><div class="cortina-palavra" id="cortinaPalavra">CurOLO ✦</div><div class="cortina-slogan">Explore. Discover. Understand.</div></div></div>
@@ -156,6 +156,42 @@
                 <button class="nav-filter" data-category="more" aria-pressed="false">More</button>
                 <a class="nav-filter nav-games-link" href="games/">🎮 Games</a>
             </nav>
+
+            <!-- Botão de luz normal (lua/sol), junto ao Mini Games -->
+            <button class="theme-toggle home-theme-toggle" id="homeThemeToggle" type="button" aria-label="Switch theme" title="Switch theme">
+                <span class="theme-icon moon-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+                <span class="theme-icon sun-icon" aria-hidden="true" style="display: none;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+            </button>
+            <script>
+            (function () {
+                var btn = document.getElementById('homeThemeToggle');
+                if (!btn) return;
+                var moon = btn.querySelector('.moon-icon');
+                var sun = btn.querySelector('.sun-icon');
+                function paint(theme) {
+                    var light = theme === 'light';
+                    moon.style.display = light ? 'none' : '';
+                    sun.style.display = light ? '' : 'none';
+                    btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+                    btn.setAttribute('title', light ? 'Switch to dark mode' : 'Switch to light mode');
+                }
+                paint(document.documentElement.getAttribute('data-theme') || 'dark');
+                btn.addEventListener('click', function () {
+                    var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                    document.documentElement.setAttribute('data-theme', next);
+                    try { localStorage.setItem('curOLO-theme', next); } catch (e) {}
+                    paint(next);
+                });
+                // Follow system theme changes while no theme is saved.
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+                    if (!localStorage.getItem('curOLO-theme')) {
+                        var tema = e.matches ? 'dark' : 'light';
+                        document.documentElement.setAttribute('data-theme', tema);
+                        paint(tema);
+                    }
+                });
+            })();
+            </script>
             
 <!-- Botão de Artigo Aleatório (Dado Novo) -->
 <button id="btn-dado-surpresa" class="icon-btn" title="Surprise article" aria-label="Surprise article">
@@ -227,19 +263,6 @@
         
 
 
-        <!-- ===== DIA E NOITE — 14 DIA/NOITE ===== -->
-        <section class="dia-noite revelar" aria-label="Day and night">
-            <h2 class="section-title">The switch that changes the sky</h2>
-            <p class="dia-noite-texto">The moon turns into the sun, the stars fade away and the hills turn green—and the whole page follows. Tap the switch.</p>
-            <div class="dia-noite-stage" id="diaNoiteStage">
-                <div class="t-stars" id="diaNoiteStars"></div>
-                <div class="orb-sky"></div>
-                <div class="t-hills">
-                    <svg viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><path class="hill-back" d="M0 110 Q 260 30 560 88 T 1200 76 V190 H0 Z" fill="#241457" /><path class="hill-front" d="M0 150 Q 320 82 680 128 T 1200 118 V190 H0 Z" fill="#0d0a2e" /></svg>
-                </div>
-                <button class="dia-noite-toggle" id="diaNoiteToggle" type="button" aria-pressed="false"><span id="diaNoiteLabel">Day mode</span><span class="track"><span class="knob"></span></span></button>
-            </div>
-        </section>
 
         <!-- ===== QUIZ RELÂMPAGO — 15 QUIZ RELÂMPAGO ===== -->
         <section class="quiz-relampago revelar" aria-label="Quick quiz">
@@ -1032,7 +1055,6 @@
     <script src="js/entrada-em-cena.js" defer></script>
     <script src="js/confete.js" defer></script>
     <script src="js/cartoes-3d.js" defer></script>
-    <script src="js/dia-noite.js" defer></script>
     <script src="js/quiz-relampago.js" defer></script>
     <script src="js/mergulho-oceano.js" defer></script>
     <script src="js/noite-estrelada.js" defer></script>
