@@ -30,8 +30,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     </a>
                 </div>
                 
-                <!-- CONTAINER DIREITO: Somente a Lua/Sol -->
+                <!-- CONTAINER DIREITO: Mini Games + Lua/Sol -->
                 <div class="article-header-right">
+                    <a href="${prefix}games/" class="icon-btn games-header-btn" aria-label="Mini games" title="Mini games">🎮</a>
                     <button class="theme-toggle" id="themeToggle" aria-label="Switch mode" title="Switch mode">
                         <span class="theme-icon moon-icon" aria-hidden="true">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -153,5 +154,46 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-});
+    // 4. MINI GAMES — cartão de sugestão no fim do artigo.
+    // Cada jogo fica ligado ao seu artigo; nos outros aparece o cartão genérico.
+    const miniGames = [
+        {
+            article: '/articles/nature/zombie-ants-fungus/',
+            name: 'Zombie Ant — Spore Rain',
+            hook: 'You read the story — now be the fungus. Rain spores on the ants below.',
+            url: 'games/zombie-ant/',
+            thumb: `<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="120" fill="#072a26"/><path d="M8 30 Q60 12 112 32 Q62 46 8 30 Z" fill="#22c55e"/><ellipse cx="60" cy="46" rx="13" ry="8.5" fill="#5da85c"/><circle cx="76" cy="41" r="6" fill="#5da85c"/><path d="M74 36 Q69 22 75 14" stroke="#cfe8b8" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="76" cy="11" rx="4" ry="5.5" fill="#e9f7c9"/><g fill="#d9f99d"><circle cx="56" cy="66" r="2.6"/><circle cx="70" cy="82" r="2.2"/><circle cx="48" cy="90" r="1.8"/></g><rect y="102" width="120" height="18" fill="#0d3a2c"/><ellipse cx="34" cy="97" rx="11" ry="7" fill="#8a5a33"/><circle cx="49" cy="92" r="5.5" fill="#8a5a33"/></svg>`
+        }
+    ];
+    const articleBody = document.querySelector('.article-body');
+    if (articleBody && !document.querySelector('.game-suggestion')) {
+        const matchedGame = miniGames.find(function(game) {
+            return currentPath.includes(game.article);
+        });
+        let suggestionHtml;
+        if (matchedGame) {
+            suggestionHtml = `
+            <aside class="game-suggestion">
+                <div class="game-suggestion-thumb">${matchedGame.thumb}</div>
+                <div class="game-suggestion-text">
+                    <p class="game-suggestion-label">🎮 Play the mini game</p>
+                    <h3>${matchedGame.name}</h3>
+                    <p>${matchedGame.hook}</p>
+                </div>
+                <a class="game-btn" href="${prefix}${matchedGame.url}">Play now →</a>
+            </aside>`;
+        } else {
+            suggestionHtml = `
+            <aside class="game-suggestion generic">
+                <div class="game-suggestion-text">
+                    <p class="game-suggestion-label">🎮 CurOLO Mini Games</p>
+                    <h3>Take a playful break</h3>
+                    <p>Small games inspired by our stories — starting with the zombie ant.</p>
+                </div>
+                <a class="game-btn" href="${prefix}games/">See games →</a>
+            </aside>`;
+        }
+        articleBody.insertAdjacentHTML('afterend', suggestionHtml);
+    }
 
+});

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<!-- ===== CABEÇALHO DO DOCUMENTO ===== -->
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KSX1R68DSR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-KSX1R68DSR');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Zombie Ant — Spore Rain | CurOLO Mini Games</title>
+    <meta name="description" content="Play Zombie Ant — Spore Rain: you are the fungus, rain spores on the ants below and spread the infection in 60 seconds. A CurOLO mini game.">
+    <link rel="canonical" href="https://cur-olo.xyz/games/zombie-ant/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Zombie Ant — Spore Rain | CurOLO Mini Games">
+    <meta property="og:description" content="Play Zombie Ant — Spore Rain: you are the fungus, rain spores on the ants below and spread the infection in 60 seconds. A CurOLO mini game.">
+    <meta property="og:url" content="https://cur-olo.xyz/games/zombie-ant/">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="../../logo/logo.png" type="image/png">
+    <link rel="apple-touch-icon" href="../../logo/logo.png">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('curOLO-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</head>
+<body class="games-page">
+    <!-- ===== BOTÃO VOLTAR ===== -->
+    <div class="about-back-nav">
+        <a href="../" class="about-back-button" aria-label="All mini games" title="All mini games">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </a>
+    </div>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main class="main-content">
+        <section class="games-hero">
+            <h1 class="games-title">Zombie Ant — Spore Rain</h1>
+            <p class="games-subtitle">The fungus has taken over. Rain spores on the ants below and spread the infection before time runs out.</p>
+        </section>
+
+        <section class="game-page-wrap">
+            <canvas id="zombieAntGame" class="game-canvas" width="800" height="560" aria-label="Zombie Ant mini game: tap to drop spores on the ants below"></canvas>
+            <p class="game-howto">Tap or click to drop a spore. The wind pushes your spores — aim to compensate. Consecutive hits score more.</p>
+            <div class="game-links">
+                <a href="../">🎮 All mini games</a>
+                <a href="../../articles/nature/zombie-ants-fungus/">📖 Read the story</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="../../js/zombie-ant-game.js" defer></script>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <div class="footer-logo">
+                    <img src="../../logo/logo.png" alt="CurOLO Logo" class="footer-logo-image">
+                    <span class="footer-logo-text">CurOLO</span>
+                </div>
+                <p class="footer-tagline">Explore. Discover. Understand.</p>
+            </div>
+            <div class="footer-right">
+                <a href="../../games/" class="footer-link" aria-current="page">Mini Games</a>
+                <a href="../../about/" class="footer-link">About</a>
+                <a href="../../privacy-policy/" class="footer-link">Privacy Policy</a>
+                <a href="../../Terms of Use/curiono-terms-of-use.html" class="footer-link">Terms of Use</a>
+                <a href="../../contact/" class="footer-link">Contact</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
