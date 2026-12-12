@@ -5664,3 +5664,157 @@ body > .about-back-nav {
         padding: 24px 18px;
     }
 }
+
+/* ============================================================
+   16 — MERGULHO NO OCEANO
+   Copied from the demo (section 16). Layered waves, light
+   rays and rising bubbles; the depth slider darkens the
+   water and swaps four depth zones down to the abyss.
+   Reduced-motion: no bubbles, waves/rays still, slider works.
+   ============================================================ */
+.mergulho {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 26px;
+    padding: 32px 26px;
+    margin-bottom: 48px;
+}
+.mergulho .section-title {
+    margin-bottom: 8px;
+}
+.mergulho-descricao {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+    margin: 0 0 22px;
+    max-width: 640px;
+}
+.ocean {
+    position: relative;
+    height: 420px;
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: linear-gradient(180deg, #0e7fa8, #0a4a75 45%, #04182e);
+}
+.ocean-rays {
+    position: absolute;
+    inset: 0;
+    opacity: .5;
+    background: repeating-linear-gradient(102deg, transparent 0 54px, rgba(184,246,255,.13) 54px 78px, transparent 78px 140px);
+    animation: raysMove 7s ease-in-out infinite alternate;
+}
+@keyframes raysMove {
+    from { transform: translateX(-24px); }
+    to { transform: translateX(24px); }
+}
+.ocean-cap {
+    position: absolute;
+    left: 26px;
+    top: 28px;
+    z-index: 3;
+    max-width: 420px;
+    color: #F2F4FF;
+}
+.ocean-cap h3 {
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    margin: 0;
+}
+.ocean-cap p {
+    font-family: var(--font-sans);
+    color: rgba(242,244,255,.85);
+    margin: 8px 0 0;
+    font-size: 15px;
+    line-height: 1.55;
+}
+.wave-layer {
+    position: absolute;
+    left: 0;
+    width: 200%;
+    bottom: -8px;
+    will-change: transform;
+}
+.wave-layer svg {
+    width: 100%;
+    display: block;
+}
+.wave-layer.w1 {
+    animation: waveSlide 9s linear infinite;
+    opacity: .55;
+}
+.wave-layer.w2 {
+    animation: waveSlide 6s linear infinite reverse;
+    opacity: .8;
+    bottom: -22px;
+}
+.wave-layer.w3 {
+    animation: waveSlide 13s linear infinite;
+    bottom: -40px;
+}
+@keyframes waveSlide {
+    to { transform: translateX(-50%); }
+}
+.o-bubble {
+    position: absolute;
+    bottom: -24px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.85), rgba(184,246,255,.2) 62%, transparent);
+    border: 1px solid rgba(184,246,255,.5);
+    animation: riseUp linear infinite;
+}
+@keyframes riseUp {
+    to { transform: translateY(-470px) translateX(14px); }
+}
+.depth-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    margin-top: 20px;
+}
+.depth-bar label {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+.depth-bar input[type=range] {
+    flex: 1;
+    min-width: 180px;
+    accent-color: var(--color-primary);
+    height: 36px;
+    cursor: pointer;
+}
+.depth-read {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 22px;
+    min-width: 118px;
+    color: var(--color-text);
+}
+.depth-note {
+    font-family: var(--font-sans);
+    color: var(--color-text-muted);
+    font-size: 14.5px;
+    line-height: 1.5;
+    width: 100%;
+    margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+    .ocean-rays,
+    .wave-layer {
+        animation: none;
+    }
+}
+@media (max-width: 560px) {
+    .mergulho {
+        padding: 24px 18px;
+    }
+}

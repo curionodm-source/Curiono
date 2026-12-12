@@ -260,6 +260,35 @@
             <noscript><p class="quiz-feed">Enable JavaScript to play the quiz.</p></noscript>
         </section>
 
+        <!-- ===== MERGULHO NO OCEANO — 16 MERGULHO ===== -->
+        <section class="mergulho revelar" aria-label="Dive to the bottom of the ocean">
+            <h2 class="section-title">Dive to the bottom of the ocean</h2>
+            <p class="mergulho-descricao">Drag the slider and watch the light disappear as you sink.</p>
+            <div class="ocean" id="ocean">
+                <div class="ocean-rays" id="oceanRays"></div>
+                <div class="ocean-cap">
+                    <h3 id="oceanTitle">Shallow waters</h3>
+                    <p id="oceanNote">Sunlight, corals, and most marine life.</p>
+                </div>
+                <div class="wave-layer w1">
+                    <svg viewBox="0 0 2400 130" preserveAspectRatio="none" style="height:120px" aria-hidden="true"><path d="M0 65 Q150 15 300 65 T600 65 T900 65 T1200 65 T1500 65 T1800 65 T2100 65 T2400 65 V130 H0 Z" fill="#2dd4d8"/></svg>
+                </div>
+                <div class="wave-layer w2">
+                    <svg viewBox="0 0 2400 130" preserveAspectRatio="none" style="height:120px" aria-hidden="true"><path d="M0 65 Q150 20 300 65 T600 65 T900 65 T1200 65 T1500 65 T1800 65 T2100 65 T2400 65 V130 H0 Z" fill="#168c9c"/></svg>
+                </div>
+                <div class="wave-layer w3">
+                    <svg viewBox="0 0 2400 130" preserveAspectRatio="none" style="height:120px" aria-hidden="true"><path d="M0 65 Q150 25 300 65 T600 65 T900 65 T1200 65 T1500 65 T1800 65 T2100 65 T2400 65 V130 H0 Z" fill="#04182e"/></svg>
+                </div>
+            </div>
+            <div class="depth-bar">
+                <label for="depthRange">Depth</label>
+                <input type="range" id="depthRange" min="0" max="100" value="0" aria-label="Dive depth">
+                <span class="depth-read" id="depthRead">0 m</span>
+                <span class="depth-note" id="depthNote">At the surface, light is everywhere.</span>
+            </div>
+            <noscript><p class="depth-note">Enable JavaScript to dive.</p></noscript>
+        </section>
+
         <!-- ===== ÚLTIMOS ARTIGOS ===== -->
         <section class="latest-articles" id="latest-articles">
             <h2 class="section-title revelar">Latest Articles</h2>
@@ -991,5 +1020,6 @@
     <script src="js/cartoes-3d.js" defer></script>
     <script src="js/dia-noite.js" defer></script>
     <script src="js/quiz-relampago.js" defer></script>
+    <script src="js/mergulho-oceano.js" defer></script>
   </body>
 </html>
