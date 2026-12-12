@@ -5818,3 +5818,103 @@ body > .about-back-nav {
         padding: 24px 18px;
     }
 }
+
+/* ============================================================
+   11 — NOITE ESTRELADA (aurora boreal)
+   Copied from the demo (section 11). Pure decoration, as the
+   user asked: no title, no description, no caption — just
+   aurora veils, twinkling stars and shooting stars.
+   Reduced-motion: everything still, shooting stars hidden.
+   ============================================================ */
+.aurora {
+    position: relative;
+    height: 380px;
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: linear-gradient(180deg, #02040f, #071233 55%, #0a1f3d);
+    margin-bottom: 48px;
+}
+.aurora-band {
+    position: absolute;
+    left: -25%;
+    width: 150%;
+    height: 190px;
+    border-radius: 50%;
+    filter: blur(34px);
+    mix-blend-mode: screen;
+    opacity: .75;
+    will-change: transform;
+}
+.aurora-band.b1 {
+    top: -70px;
+    background: linear-gradient(90deg, transparent, rgba(45,212,216,.75), rgba(94,234,212,.5), transparent);
+    animation: auroraMove 9s ease-in-out infinite alternate;
+}
+.aurora-band.b2 {
+    top: -30px;
+    background: linear-gradient(90deg, transparent, rgba(139,124,255,.65), rgba(255,122,144,.4), transparent);
+    animation: auroraMove 12s ease-in-out -4s infinite alternate-reverse;
+}
+.aurora-band.b3 {
+    top: 24px;
+    height: 130px;
+    background: linear-gradient(90deg, transparent, rgba(45,212,216,.4), transparent);
+    animation: auroraMove 7s ease-in-out -2s infinite alternate;
+}
+@keyframes auroraMove {
+    from { transform: translateX(-7%) skewX(-12deg) scaleY(.85); }
+    to { transform: translateX(7%) skewX(10deg) scaleY(1.2); }
+}
+.aurora .a-star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    animation: aurora-twinkle 2.8s ease-in-out infinite;
+}
+@keyframes aurora-twinkle {
+    0%, 100% { opacity: .25; }
+    50% { opacity: 1; }
+}
+.shooting {
+    position: absolute;
+    width: 130px;
+    height: 2px;
+    border-radius: 2px;
+    opacity: 0;
+    background: linear-gradient(90deg, #fff, transparent);
+    transform: rotate(-32deg);
+}
+.shooting.s-a {
+    top: 16%;
+    right: 8%;
+    animation: aurora-shoot 5.5s ease-in infinite;
+}
+.shooting.s-b {
+    top: 34%;
+    right: 34%;
+    animation: aurora-shoot 8s ease-in 2.6s infinite;
+}
+@keyframes aurora-shoot {
+    0%, 72% { opacity: 0; transform: rotate(-32deg) translateX(0); }
+    76% { opacity: 1; }
+    88%, 100% { opacity: 0; transform: rotate(-32deg) translateX(-340px); }
+}
+.aurora-ridge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    z-index: 2;
+}
+.aurora-ridge svg {
+    width: 100%;
+    display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+    .aurora-band,
+    .aurora .a-star,
+    .shooting {
+        animation: none;
+    }
+}
