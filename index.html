@@ -17,7 +17,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>CurOLO - Explore. Discover. Understand.</title>
     <meta name="description" content="CurOLO explores history, science, nature, culture, and mysteries in clear, simple language, with complex words explained and pronounced as you read.">
-    <link rel="stylesheet" href="style.css?v=20261212-noite">
+    <link rel="stylesheet" href="style.css?v=20261212-quiz">
     <style>
     /* Cortina de abertura v2 — este CSS fica dentro da página para a cortina
        nunca ficar sem os seus estilos (a página e os estilos chegam juntos). */
@@ -123,7 +123,7 @@ html.sem-cortina #cortina { display: none; }
     <link rel="icon" href="logo/logo.png" type="image/png">
     <link rel="apple-touch-icon" href="logo/logo.png">
 </head>
-<link rel="stylesheet" href="style.css?v=20261212-noite">
+<link rel="stylesheet" href="style.css?v=20261212-quiz">
 <link rel="stylesheet" href="category-layout.css">
 <body>
     <div id="cortina" aria-hidden="true"><div class="cortina-conteudo"><img class="cortina-polvo" src="logo/logo.png" alt=""><div class="cortina-palavra" id="cortinaPalavra">CurOLO ✦</div><div class="cortina-slogan">Explore. Discover. Understand.</div></div></div>
@@ -276,25 +276,6 @@ html.sem-cortina #cortina { display: none; }
 
 
 
-        <!-- ===== QUIZ RELÂMPAGO — 15 QUIZ RELÂMPAGO ===== -->
-        <section class="quiz-relampago revelar" aria-label="Quick quiz">
-            <h2 class="section-title">Test Your Curiosity</h2>
-            <p class="quiz-descricao">Three quick questions from the world of CurOLO. Answer and watch the progress ring fill.</p>
-            <div class="quiz-top">
-                <p class="quiz-q" id="quizQuestion">How many hearts does an octopus have?</p>
-                <div class="ring-wrap" aria-hidden="true">
-                    <svg width="92" height="92" viewBox="0 0 92 92">
-                        <circle class="ring-bg" cx="46" cy="46" r="40" />
-                        <circle class="ring-fg" id="quizRingFg" cx="46" cy="46" r="40" />
-                    </svg>
-                    <span class="ring-label"><b id="quizScore">0/3</b>correct</span>
-                </div>
-            </div>
-            <p class="quiz-progresso" id="quizProgress">Question 1 of 3 — pick an answer.</p>
-            <div class="quiz-opts" id="quizOptions"></div>
-            <p class="quiz-feed" id="quizFeed" aria-live="polite"></p>
-            <noscript><p class="quiz-feed">Enable JavaScript to play the quiz.</p></noscript>
-        </section>
 
         <!-- ===== MERGULHO NO OCEANO — 16 MERGULHO ===== -->
         <section class="mergulho revelar" aria-label="Dive to the Bottom of the Ocean">
@@ -941,7 +922,6 @@ html.sem-cortina #cortina { display: none; }
     <script src="js/entrada-em-cena.js" defer></script>
     <script src="js/confete.js" defer></script>
     <script src="js/cartoes-3d.js" defer></script>
-    <script src="js/quiz-relampago.js" defer></script>
     <script src="js/mergulho-oceano.js" defer></script>
   </body>
 </html>
