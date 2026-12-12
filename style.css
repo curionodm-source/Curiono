@@ -6719,3 +6719,44 @@ html.sem-cortina .hero-text-panel > *:nth-child(4) { animation-delay: 0.26s; }
 html.sem-cortina .hero-text-panel > *:nth-child(5) { animation-delay: 0.33s; }
 html.sem-cortina .hero-image-wrapper { animation-delay: 0.2s; }
 html.sem-cortina .sidebar-card { animation-delay: 0.3s; }
+
+/* ============================================================
+   Article quiz — "Did You Catch That?" (end of each article)
+   Compact box approved 2026-12-12: no auto-advance, reserved
+   feedback/button row so the box never grows.
+   ============================================================ */
+.article-quiz {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    padding: 18px 18px 14px;
+    margin: 28px 0;
+}
+.aq-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.aq-title { font-family: var(--font-serif); font-size: 21px; margin: 0 0 2px; color: var(--color-text); }
+.aq-progress { font-family: var(--font-sans); font-size: 12px; color: var(--color-text-muted); margin: 0; }
+.aq-ring-wrap { position: relative; width: 54px; height: 54px; flex: none; }
+.aq-ring-wrap svg { transform: rotate(-90deg); display: block; }
+.aq-ring-bg { fill: none; stroke: var(--color-border); stroke-width: 8; }
+.aq-ring-fg { fill: none; stroke: var(--color-primary); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 251.2; stroke-dashoffset: 251.2; transition: stroke-dashoffset .9s cubic-bezier(.22, 1, .36, 1); }
+.aq-ring-label { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-sans); font-size: 12px; color: var(--color-text-muted); }
+.aq-ring-label b { font-family: var(--font-serif); font-size: 15px; color: var(--color-text); }
+.aq-q { font-family: var(--font-serif); font-weight: 700; font-size: 18px; line-height: 1.3; margin: 0 0 12px; color: var(--color-text); }
+.aq-opts { display: grid; gap: 8px; }
+@media (min-width: 620px) { .aq-opts { grid-template-columns: 1fr 1fr; } }
+.aq-opt { border: 1px solid var(--color-border); background: var(--color-surface-2); color: var(--color-text); font-family: var(--font-sans); font-size: 14.5px; font-weight: 600; line-height: 1.3; padding: 10px 13px; border-radius: 13px; text-align: left; cursor: pointer; transition: transform .3s, border-color .3s, background .3s; }
+.aq-opt:hover { transform: translateY(-2px); border-color: var(--color-primary); }
+.aq-opt:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.aq-opt.correct { background: rgba(60, 201, 214, .2); border-color: var(--color-primary); animation: quiz-pop .5s cubic-bezier(.34, 1.6, .5, 1); }
+.aq-opt.wrong { background: rgba(255, 122, 144, .16); border-color: #ff7a90; animation: quiz-shake .45s ease; }
+[data-theme="light"] .aq-opt.correct { background: rgba(13, 110, 126, .14); }
+.aq-foot { display: flex; align-items: center; gap: 12px; margin-top: 10px; min-height: 44px; }
+.aq-feed { flex: 1; color: var(--color-text-muted); font-family: var(--font-sans); font-size: 14px; line-height: 1.4; margin: 0; }
+.aq-feed b { color: var(--color-text); }
+.aq-next { visibility: hidden; flex: none; background: var(--color-primary); color: var(--color-bg); border: none; font-family: var(--font-sans); font-size: 14.5px; font-weight: 600; padding: 10px 22px; border-radius: 999px; cursor: pointer; }
+.aq-again { justify-self: start; background: var(--color-primary); color: var(--color-bg); border: none; font-family: var(--font-sans); font-size: 14.5px; font-weight: 600; padding: 10px 22px; border-radius: 999px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+    .aq-opt.correct, .aq-opt.wrong { animation: none; }
+    .aq-ring-fg { transition: none; }
+    .aq-opt:hover { transform: none; }
+}
