@@ -23,7 +23,7 @@
     <meta property="og:url" content="https://cur-olo.xyz/contact/">
     <meta property="og:image" content="https://cur-olo.xyz/logo/logo.png">
     <meta name="twitter:card" content="summary">
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style.css?v=20261212-contact">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -54,56 +54,32 @@
 
     <!-- ===== CONTEÚDO PRINCIPAL ===== -->
     <main class="main-content">
-        <div class="policy-page">
-            <!-- ===== CABEÇALHO DA PÁGINA ===== -->
+        <div class="policy-page contact-page">
             <div class="policy-header">
-                <span class="policy-label">Contact</span>
-                <h1 class="policy-title">Contact Us</h1>
+                <span class="policy-label">Contact CurOLO</span>
+                <h1 class="policy-title">Say hello.</h1>
+                <p class="contact-intro">A question, a correction, an idea for the next article — or simply something you have always wondered about. We read every message.</p>
             </div>
-            
-            <!-- ===== CONTEÚDO DE CONTATO ===== -->
             <div class="policy-content">
-                <section>
-                    <h2>Get in Touch</h2>
-                    <p>Have a question, a suggestion, feedback about an article, or simply want to say hello?</p>
-                    <p>We'd love to hear from you.</p>
-                </section>
-
-                <section>
-                    <h2>Email</h2>
-                    <p>For questions about CurOLO, feedback, content suggestions, or other inquiries, you can reach us at:</p>
-                    <p><a href="mailto:cur.olo.dm@gmail.com" class="contact-email">cur.olo.dm@gmail.com</a></p>
-                    <p>We read every message and aim to respond as soon as reasonably possible.</p>
-                </section>
-
-                <section>
-                    <h2>What Can You Contact Us About?</h2>
-                    <p>You can write to us about:</p>
-                    <ul>
-                        <li>Questions or feedback about CurOLO</li>
-                        <li>Suggestions for future topics or articles</li>
-                        <li>Corrections or additional information about published content</li>
-                        <li>Ideas for improving the website</li>
-                        <li>Technical issues you may encounter</li>
-                        <li>General inquiries</li>
-                    </ul>
-                    <p>If you are contacting us about a specific article, including its title or link can help us understand your message more quickly.</p>
-                </section>
-
-                <section>
-                    <h2>A Note About Your Privacy</h2>
-                    <p>Please avoid including sensitive or unnecessary personal information in your message.</p>
-                    <p>When you contact CurOLO by email, the information you choose to provide may be used to read and respond to your inquiry.</p>
-                    <p>For more information about how CurOLO handles information, please read our <a href="../privacy-policy/" style="color: var(--color-primary); text-decoration: underline;">Privacy Policy</a>.</p>
-                </section>
-
-                <section>
-                    <h2>Have an Idea?</h2>
-                    <p>CurOLO is built around curiosity and learning.</p>
-                    <p>If there is something you've always wondered about, a topic you think deserves to be explored, or an idea that could make CurOLO more useful, feel free to tell us.</p>
-                    <p>Your curiosity might become our next article.</p>
-                    <p style="margin-top: 24px; font-weight: 500;">CurOLO<br>Explore. Discover. Understand.</p>
-                </section>
+                <div class="contact-card">
+                    <p class="contact-card-label">Write to us at</p>
+                    <a class="contact-email-big" href="mailto:cur.olo.dm@gmail.com">cur.olo.dm@gmail.com</a>
+                    <div class="contact-actions">
+                        <a class="contact-btn" href="mailto:cur.olo.dm@gmail.com">Send an email</a>
+                        <button class="contact-btn contact-btn-ghost" type="button" id="copyEmail">Copy address</button>
+                    </div>
+                    <p class="contact-note" id="copyNote" aria-live="polite"></p>
+                </div>
+                <h2 class="contact-h2">What is it about?</h2>
+                <p>Pick a topic and your email starts with the subject already filled in:</p>
+                <div class="contact-topics">
+                    <a class="contact-topic" href="mailto:cur.olo.dm@gmail.com?subject=Correction%20to%20an%20article"><strong>✏️ A correction</strong><span>Spotted an error? Tell us which article — a link helps.</span></a>
+                    <a class="contact-topic" href="mailto:cur.olo.dm@gmail.com?subject=Article%20idea"><strong>💡 An article idea</strong><span>A topic you would love CurOLO to explore next.</span></a>
+                    <a class="contact-topic" href="mailto:cur.olo.dm@gmail.com?subject=Something%20is%20not%20working"><strong>🛠️ Something broken</strong><span>A page, button or game that misbehaves.</span></a>
+                    <a class="contact-topic" href="mailto:cur.olo.dm@gmail.com?subject=Privacy%20question"><strong>🔒 A privacy question</strong><span>Anything about your data or our Privacy Policy.</span></a>
+                </div>
+                <p class="contact-privacy">Please do not send sensitive personal information. What you write is used only to read and answer your message — see our <a href="../privacy-policy/">Privacy Policy</a>.</p>
+                <p class="contact-sign">CurOLO<br><span>Explore. Discover. Understand.</span></p>
             </div>
         </div>
     </main>
@@ -126,5 +102,12 @@
             </div>
         </div>
     </footer>
+    <script>
+    document.getElementById('copyEmail').addEventListener('click', async function () {
+        var note = document.getElementById('copyNote');
+        try { await navigator.clipboard.writeText('cur.olo.dm@gmail.com'); note.textContent = 'Address copied.'; }
+        catch (e) { note.textContent = 'Copy failed — the address is cur.olo.dm@gmail.com'; }
+    });
+    </script>
 </body>
 </html>
