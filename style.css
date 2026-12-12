@@ -6617,3 +6617,7 @@ body:has(.game-page-wrap.expandido) > main {
     .contact-topics { grid-template-columns: 1fr; }
     .contact-btn { width: 100%; text-align: center; }
 }
+
+/* Contact: o texto do botão principal tem de vencer a cor dos links da policy */
+.policy-content a.contact-btn { color: #fff; text-decoration: none; }
+.policy-content a.contact-btn-ghost { color: var(--color-primary); }
