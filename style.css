@@ -19,17 +19,17 @@ html {
 /* Light Theme */
 :root,
 [data-theme="light"] {
-    --color-bg: #F5F1E8;
-    --color-surface: #FCFAF6;
-    --color-surface-2: #F0EAE0;
-    --color-text: #14212B;
-    --color-text-muted: #5B6770;
-    --color-border: rgba(20, 33, 43, 0.10);
-    --color-primary: #168C9C;
-    --color-primary-hover: #0F7280;
+    --color-bg: #F2EBDD;
+    --color-surface: #FFFDF7;
+    --color-surface-2: #EDE3D2;
+    --color-text: #17242E;
+    --color-text-muted: #54626C;
+    --color-border: rgba(23, 36, 46, 0.16);
+    --color-primary: #0D6E7E;
+    --color-primary-hover: #0A5A67;
     --color-input: #FFFFFF;
-    --shadow-sm: 0 8px 20px rgba(20, 33, 43, 0.08);
-    --shadow-md: 0 12px 30px rgba(20, 33, 43, 0.12);
+    --shadow-sm: 0 8px 20px rgba(84, 62, 28, 0.10);
+    --shadow-md: 0 14px 34px rgba(84, 62, 28, 0.16);
     
     --font-serif: 'Lora', serif;
     --font-sans: 'Inter', sans-serif;
@@ -6253,4 +6253,290 @@ body:has(.game-page-wrap.expandido) > main {
     .about-section-text { font-size: 18px; line-height: 1.72; }
     .about-topics-intro { font-size: 18px; }
     .about-cta-text { font-size: 17px; }
+}
+
+/* ============================================================
+   TEMA CLARO — "PAPEL QUENTE" (2026-12-12)
+   Fundo mais fundo, cartões quase brancos com borda e sombra
+   visíveis, teal legível (5:1), Lora de volta aos artigos,
+   cabeçalho do artigo e dicionário claros. Só tema claro:
+   o tema escuro não é tocado.
+   ============================================================ */
+
+/* Céu claro: as estrelas não somem — viram poeira dourada e
+   verde-azulada sobre o papel, mesma geometria do céu escuro */
+[data-theme="light"] body::before,
+[data-theme="light"] body::after {
+    content: "";
+    position: fixed;
+    inset: -20px;
+    z-index: 0;
+    pointer-events: none;
+}
+[data-theme="light"] body::before {
+    background-image:
+        radial-gradient(ellipse 640px 420px at 18% 8%, rgba(240, 168, 50, 0.10), transparent 70%),
+        radial-gradient(ellipse 720px 480px at 86% 28%, rgba(13, 110, 126, 0.08), transparent 70%),
+        radial-gradient(ellipse 560px 420px at 62% 92%, rgba(255, 122, 144, 0.06), transparent 70%),
+        radial-gradient(circle 1.5px at 24px 32px, rgba(176, 116, 20, 0.55), transparent 2px),
+        radial-gradient(circle 1.5px at 78px 96px, rgba(13, 110, 126, 0.50), transparent 2px),
+        radial-gradient(circle 2px at 128px 54px, rgba(176, 116, 20, 0.60), transparent 2.5px),
+        radial-gradient(circle 1.5px at 48px 138px, rgba(120, 90, 180, 0.45), transparent 2px),
+        radial-gradient(circle 1.5px at 108px 148px, rgba(13, 110, 126, 0.55), transparent 2px);
+    background-size: auto, auto, auto, 160px 160px, 160px 160px, 160px 160px, 160px 160px, 160px 160px;
+    animation: ceu-cintilar 5s ease-in-out infinite, ceu-deriva 90s ease-in-out infinite alternate;
+}
+[data-theme="light"] body::after {
+    background-image:
+        radial-gradient(circle at 52px 74px, rgba(176, 116, 20, 0.75) 0 2px, rgba(240, 168, 50, 0.28) 2px 6px, transparent 7px),
+        radial-gradient(circle at 210px 190px, rgba(13, 110, 126, 0.70) 0 2px, rgba(13, 110, 126, 0.22) 2px 6px, transparent 7px),
+        radial-gradient(circle at 300px 96px, rgba(176, 116, 20, 0.65) 0 1.5px, rgba(240, 168, 50, 0.24) 1.5px 5px, transparent 6px);
+    background-size: 340px 340px;
+    animation: ceu-cintilar 7.5s ease-in-out infinite, ceu-deriva-inversa 120s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+    [data-theme="light"] body::before,
+    [data-theme="light"] body::after {
+        animation: none;
+    }
+}
+
+/* Slogan e textos pequenos mais legíveis */
+[data-theme="light"] .tagline,
+[data-theme="light"] .footer-tagline {
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+[data-theme="light"] .hero-metadata,
+[data-theme="light"] .card-meta,
+[data-theme="light"] .article-meta,
+[data-theme="light"] .stat-label,
+[data-theme="light"] .quiz-progresso,
+[data-theme="light"] .ring-label {
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+/* Ícones do cabeçalho (dado, pesquisa, menu) com caixa visível */
+[data-theme="light"] .header .icon-btn,
+[data-theme="light"] .header .theme-toggle,
+[data-theme="light"] .header .mobile-menu-toggle {
+    color: #3D4E59;
+    background-color: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+}
+[data-theme="light"] .header .icon-btn:hover,
+[data-theme="light"] .header .theme-toggle:hover {
+    color: var(--color-primary);
+    background-color: var(--color-surface);
+}
+
+/* Foto principal sem véu por cima */
+[data-theme="light"] .hero-image-wrapper::before {
+    background: none;
+}
+
+/* Cartões claros sobre o fundo mais fundo (antes derretiam-se) */
+[data-theme="light"] .article-card,
+[data-theme="light"] .sidebar-card,
+[data-theme="light"] .topic-card,
+[data-theme="light"] .game-suggestion.generic,
+[data-theme="light"] .article-related,
+[data-theme="light"] .category-empty-state,
+[data-theme="light"] .search-empty-state {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+}
+[data-theme="light"] .article-card::after {
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(13, 110, 126, 0.10), transparent 65%);
+}
+[data-theme="light"] .quiz-relampago,
+[data-theme="light"] .stats-strip {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+}
+
+/* Estatísticas com divisórias */
+[data-theme="light"] .stat-item + .stat-item {
+    border-left: 1px solid var(--color-border);
+    padding-left: 28px;
+}
+@media (max-width: 560px) {
+    [data-theme="light"] .stat-item + .stat-item { padding-left: 14px; }
+}
+
+/* Quiz: respostas e anel visíveis (antes pareciam desativados) */
+[data-theme="light"] .quiz-opt {
+    background-color: var(--color-surface-2);
+    border: 1px solid rgba(23, 36, 46, 0.22);
+    color: var(--color-text);
+}
+[data-theme="light"] .quiz-opt:hover {
+    background-color: var(--color-surface);
+    border-color: var(--color-primary);
+}
+[data-theme="light"] .ring-bg {
+    stroke: rgba(23, 36, 46, 0.20);
+}
+
+/* Painéis escuros (aurora, oceano, palco) como janelas emolduradas */
+[data-theme="light"] .aurora,
+[data-theme="light"] .ocean,
+[data-theme="light"] .dia-noite-stage {
+    border: 1px solid rgba(23, 36, 46, 0.28);
+    box-shadow: var(--shadow-md);
+}
+/* Sol do palco mais dourado no céu claro */
+[data-theme="light"] .dia-noite-stage.light .orb-sky {
+    background: radial-gradient(circle at 36% 34%, #fff3c4, #ffd968 55%, #f0a832);
+}
+/* Título do oceano legível sobre a água clara + slider visível */
+[data-theme="light"] .ocean-cap h3,
+[data-theme="light"] .ocean-cap p {
+    text-shadow: 0 2px 14px rgba(2, 24, 40, 0.55);
+}
+[data-theme="light"] .depth-bar input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+}
+[data-theme="light"] .depth-bar input[type=range]::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--color-surface-2);
+    border: 1px solid rgba(23, 36, 46, 0.30);
+}
+[data-theme="light"] .depth-bar input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 26px;
+    height: 26px;
+    margin-top: -10px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    border: 2px solid var(--color-surface);
+    box-shadow: var(--shadow-sm);
+}
+[data-theme="light"] .depth-bar input[type=range]::-moz-range-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--color-surface-2);
+    border: 1px solid rgba(23, 36, 46, 0.30);
+}
+[data-theme="light"] .depth-bar input[type=range]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    border: 2px solid var(--color-surface);
+}
+
+/* Cabeçalho do artigo claro (antes barra escura com logo preto) */
+[data-theme="light"] .article-header {
+    background: rgba(255, 253, 247, 0.88);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 8px 30px rgba(84, 62, 28, 0.10);
+}
+[data-theme="light"] .article-header .article-logo-small-text {
+    color: var(--color-text);
+}
+[data-theme="light"] .article-header .icon-btn,
+[data-theme="light"] .article-header .theme-toggle {
+    color: #3D4E59;
+}
+[data-theme="light"] .article-header .icon-btn:hover,
+[data-theme="light"] .article-header .theme-toggle:hover {
+    color: var(--color-primary);
+    background-color: var(--color-surface-2);
+}
+
+/* Artigos: Lora de volta (a regra antiga forçava Inter no claro),
+   cores da paleta e letra grande teal, colada à palavra */
+[data-theme="light"] .article-page,
+[data-theme="light"] .article-body,
+[data-theme="light"] .article-body p,
+[data-theme="light"] .article-sources,
+[data-theme="light"] .article-sources-list li,
+[data-theme="light"] .article-caption,
+[data-theme="light"] .article-subtitle {
+    font-family: var(--font-serif) !important;
+    color: var(--color-text) !important;
+}
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] .article-title,
+[data-theme="light"] .article-section-heading {
+    color: var(--color-text) !important;
+}
+[data-theme="light"] .article-body > p:first-of-type::first-letter,
+[data-theme="light"] .article-section > p:first-of-type::first-letter {
+    color: var(--color-primary) !important;
+    margin-right: 10px;
+}
+[data-theme="light"] .article-sources-list a {
+    color: var(--color-primary) !important;
+    overflow-wrap: break-word;
+}
+[data-theme="light"] .article-quote {
+    background-color: var(--color-surface-2);
+}
+[data-theme="light"] .article-quote::before {
+    color: var(--color-primary);
+    opacity: 0.45;
+}
+
+/* Dicionário claro no tema claro (antes sempre quase preto) */
+[data-theme="light"] .smart-term {
+    border-bottom: 1.5px dotted var(--color-primary);
+}
+[data-theme="light"] .smart-term:hover {
+    color: var(--color-primary-hover);
+}
+[data-theme="light"] .dict-popup {
+    background-color: var(--color-surface) !important;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    color: #33424D;
+}
+[data-theme="light"] .dict-word {
+    color: var(--color-text);
+}
+[data-theme="light"] .dict-phonetic,
+[data-theme="light"] .dict-more-toggle {
+    color: var(--color-primary);
+}
+[data-theme="light"] .dict-pos,
+[data-theme="light"] .dict-definition {
+    color: #33424D;
+}
+[data-theme="light"] .dict-more-content,
+[data-theme="light"] .dict-close-btn {
+    color: var(--color-text-muted);
+}
+[data-theme="light"] .dict-close-btn:hover {
+    color: var(--color-text);
+}
+[data-theme="light"] .dict-audio-btn {
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+}
+[data-theme="light"] .dict-audio-btn:hover {
+    color: var(--color-primary);
+}
+
+/* Rodapé: links legíveis e sem partir "Terms of Use" */
+[data-theme="light"] .footer {
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+}
+[data-theme="light"] .footer-link {
+    color: #43545F;
+    font-weight: 500;
+    white-space: nowrap;
+}
+[data-theme="light"] .footer-link:hover {
+    color: var(--color-primary);
 }
