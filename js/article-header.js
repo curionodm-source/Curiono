@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
 
                     <div style="border-top: 1px solid var(--color-border); margin-top: 16px; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--color-text-muted);">
-                        <span>Thank you for sharing!</span>
+                        <span>Pass it on to a curious friend.</span>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
                     </div>
                 </div>
@@ -108,6 +108,10 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!shareModal.contains(e.target) && e.target !== shareBtn) {
                 shareModal.style.display = 'none';
             }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') shareModal.style.display = 'none';
         });
     }
 
