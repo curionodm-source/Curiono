@@ -191,7 +191,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <aside class="game-suggestion generic">
                 <div class="game-suggestion-text">
                     <p class="game-suggestion-label">🎮 CurOLO Mini Games</p>
-                    <h3>Take a playful break</h3>
+                    <h3>Take a Playful Break</h3>
                     <p>Small games inspired by our stories—starting with Zombie Ant.</p>
                 </div>
                 <a class="game-btn" href="${prefix}games/">See games →</a>
