@@ -6629,3 +6629,8 @@ body:has(.game-page-wrap.expandido) > main {
 .policy-theme-toggle:hover { color: var(--color-primary); }
 /* A marca escreve-se CurOLO — nunca em maiúsculas corridas */
 .policy-label, .about-eyebrow { text-transform: none; letter-spacing: 0.08em; }
+
+/* ===== Artigos: barra de progresso fixa em baixo (2026-12-12) ===== */
+#reading-progress-container { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; background: var(--color-border); z-index: 1002; }
+#reading-progress-container #reading-progress-bar { height: 100%; width: 0%; background: var(--color-primary); transition: width 0.15s linear; }
+#reading-progress-container #reading-progress-text { position: fixed; right: 14px; bottom: 12px; background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-primary); font-family: var(--font-sans); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; min-width: 0; }
