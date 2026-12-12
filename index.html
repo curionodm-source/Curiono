@@ -17,7 +17,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>CurOLO - Explore. Discover. Understand.</title>
     <meta name="description" content="CurOLO explores history, science, nature, culture, and mysteries in clear, simple language, with complex words explained and pronounced as you read.">
-    <link rel="stylesheet" href="style.css?v=20261212-quiz">
+    <link rel="stylesheet" href="style.css?v=20261213-mergulho">
     <style>
     /* Cortina de abertura v2 — este CSS fica dentro da página para a cortina
        nunca ficar sem os seus estilos (a página e os estilos chegam juntos). */
@@ -123,7 +123,7 @@ html.sem-cortina #cortina { display: none; }
     <link rel="icon" href="logo/logo.png" type="image/png">
     <link rel="apple-touch-icon" href="logo/logo.png">
 </head>
-<link rel="stylesheet" href="style.css?v=20261212-quiz">
+<link rel="stylesheet" href="style.css?v=20261213-mergulho">
 <link rel="stylesheet" href="category-layout.css">
 <body>
     <div id="cortina" aria-hidden="true"><div class="cortina-conteudo"><img class="cortina-polvo" src="logo/logo.png" alt=""><div class="cortina-palavra" id="cortinaPalavra">CurOLO ✦</div><div class="cortina-slogan">Explore. Discover. Understand.</div></div></div>
@@ -280,21 +280,17 @@ html.sem-cortina #cortina { display: none; }
         <!-- ===== MERGULHO NO OCEANO — 16 MERGULHO ===== -->
         <section class="mergulho revelar" aria-label="Dive to the Bottom of the Ocean">
             <h2 class="section-title">Dive to the Bottom of the Ocean</h2>
-            <p class="mergulho-descricao">Drag the slider and watch the light disappear as you sink.</p>
+            <p class="mergulho-descricao">Drag the slider, sink through the zones, and meet the animals that live at each depth.</p>
             <div class="ocean" id="ocean">
-                <div class="ocean-rays" id="oceanRays"></div>
+                <canvas class="ocean-canvas" id="oceanCanvas" width="880" height="460" aria-hidden="true"></canvas>
                 <div class="ocean-cap">
                     <h3 id="oceanTitle">Shallow Waters</h3>
                     <p id="oceanNote">Sunlight, corals, and most marine life.</p>
                 </div>
-                <div class="wave-layer w1">
-                    <svg viewBox="0 0 2400 130" preserveAspectRatio="none" style="height:120px" aria-hidden="true"><path d="M0 65 Q150 15 300 65 T600 65 T900 65 T1200 65 T1500 65 T1800 65 T2100 65 T2400 65 V130 H0 Z" fill="#2dd4d8"/></svg>
-                </div>
-                <div class="wave-layer w2">
-                    <svg viewBox="0 0 2400 130" preserveAspectRatio="none" style="height:120px" aria-hidden="true"><path d="M0 65 Q150 20 300 65 T600 65 T900 65 T1200 65 T1500 65 T1800 65 T2100 65 T2400 65 V130 H0 Z" fill="#168c9c"/></svg>
-                </div>
-                <div class="wave-layer w3">
-                    <svg viewBox="0 0 2400 130" preserveAspectRatio="none" style="height:120px" aria-hidden="true"><path d="M0 65 Q150 25 300 65 T600 65 T900 65 T1200 65 T1500 65 T1800 65 T2100 65 T2400 65 V130 H0 Z" fill="#04182e"/></svg>
+                <div class="ocean-card" id="oceanCard">
+                    <div class="ocean-card-name" id="oceanAnimalName">Green Sea Turtle</div>
+                    <div class="ocean-card-range" id="oceanAnimalRange">Lives at 0–200 m · Sunlight Zone</div>
+                    <p class="ocean-card-fact" id="oceanAnimalFact">It breathes air, so it must return to the surface — yet it can rest underwater for hours.</p>
                 </div>
             </div>
             <div class="depth-bar">
@@ -922,6 +918,6 @@ html.sem-cortina #cortina { display: none; }
     <script src="js/entrada-em-cena.js" defer></script>
     <script src="js/confete.js" defer></script>
     <script src="js/cartoes-3d.js" defer></script>
-    <script src="js/mergulho-oceano.js" defer></script>
+    <script src="js/mergulho-oceano.js?v=20261213-mergulho" defer></script>
   </body>
 </html>
