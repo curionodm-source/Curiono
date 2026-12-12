@@ -21,7 +21,7 @@
     <meta property="og:description" content="CurOLO mini games: small, playful games inspired by our stories, starting with Zombie Ant — The Forager. Play in seconds, right in your browser.">
     <meta property="og:url" content="https://cur-olo.xyz/games/">
     <meta property="og:image" content="https://cur-olo.xyz/articles/nature/zombie-ants-fungus/cover.png">
-    <link rel="stylesheet" href="../style.css?v=20261212-capa">
+    <link rel="stylesheet" href="../style.css?v=20261212-luz">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -45,7 +45,40 @@
                 <polyline points="9 22 9 12 15 12 15 22"></polyline>
             </svg>
         </a>
+        <button class="theme-toggle games-theme-toggle" id="gamesThemeToggle" type="button" aria-label="Switch theme" title="Switch theme">
+            <span class="theme-icon moon-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+            <span class="theme-icon sun-icon" aria-hidden="true" style="display: none;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+        </button>
     </div>
+    <script>
+    (function () {
+        var btn = document.getElementById('gamesThemeToggle');
+        if (!btn) return;
+        var moon = btn.querySelector('.moon-icon');
+        var sun = btn.querySelector('.sun-icon');
+        function paint(theme) {
+            var light = theme === 'light';
+            moon.style.display = light ? 'none' : '';
+            sun.style.display = light ? '' : 'none';
+            btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+            btn.setAttribute('title', light ? 'Switch to dark mode' : 'Switch to light mode');
+        }
+        paint(document.documentElement.getAttribute('data-theme') || 'dark');
+        btn.addEventListener('click', function () {
+            var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem('curOLO-theme', next); } catch (e) {}
+            paint(next);
+        });
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+            if (!localStorage.getItem('curOLO-theme')) {
+                var tema = e.matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', tema);
+                paint(tema);
+            }
+        });
+    })();
+    </script>
 
     <!-- ===== CONTEÚDO PRINCIPAL ===== -->
     <main class="main-content">
