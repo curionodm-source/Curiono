@@ -6,27 +6,45 @@
     var PLAY = { x: 18, y: 66, w: W - 36, h: H - 84 };
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    var canvasScale = 1;
     function fit() {
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = W * dpr;
         canvas.height = H * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        canvasScale = canvas.clientWidth ? canvas.clientWidth / W : 1;
     }
+    function syncViewport() {
+        try {
+            if (window.visualViewport) {
+                document.documentElement.style.setProperty('--vv-h', window.visualViewport.height + 'px');
+                document.documentElement.style.setProperty('--vv-top', window.visualViewport.offsetTop + 'px');
+            }
+        } catch (e) {}
+        if (typeof touchUISignature !== 'undefined') touchUISignature = '';
+    }
+    syncViewport();
     fit();
-    window.addEventListener('resize', fit);
+    window.addEventListener('resize', function () { syncViewport(); fit(); });
+    try {
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', syncViewport);
+            window.visualViewport.addEventListener('scroll', syncViewport);
+        }
+    } catch (e) {}
 
     // types: wanderer | patroller | chaser | guardian
     var LEVELS = [
-        { name: 'First Steps',       food: 4,  zones: 2, zr: 54, zspeed: 0,  time: 45, types: [] },
-        { name: 'The Sweet Trail',   food: 5,  zones: 3, zr: 56, zspeed: 34, time: 50, types: ['wanderer'] },
-        { name: 'Spore Field',       food: 6,  zones: 3, zr: 64, zspeed: 42, time: 55, types: ['patroller'] },
-        { name: 'The Rotten Log',    food: 6,  zones: 4, zr: 62, zspeed: 44, time: 55, types: ['chaser', 'wanderer'] },
-        { name: 'Zombie Patrol',     food: 7,  zones: 4, zr: 68, zspeed: 50, time: 60, types: ['patroller', 'chaser'] },
-        { name: 'Narrow Paths',      food: 7,  zones: 5, zr: 66, zspeed: 52, time: 60, types: ['guardian', 'patroller', 'chaser'] },
-        { name: 'The Fungus Garden', food: 8,  zones: 5, zr: 72, zspeed: 58, time: 65, types: ['guardian', 'chaser', 'chaser'] },
-        { name: 'Night Forage',      food: 8,  zones: 6, zr: 70, zspeed: 60, time: 65, types: ['guardian', 'guardian', 'patroller', 'chaser'] },
-        { name: 'The Infected Heart',food: 9,  zones: 6, zr: 76, zspeed: 66, time: 70, types: ['chaser', 'chaser', 'guardian', 'patroller'] },
-        { name: 'The Last Harvest',  food: 10, zones: 7, zr: 76, zspeed: 72, time: 75, types: ['guardian', 'chaser', 'patroller'], boss: true }
+        { name: 'First Steps',       food: 4,  zones: 2, zr: 54, zspeed: 0,  time: 55, types: [] },
+        { name: 'The Sweet Trail',   food: 5,  zones: 3, zr: 56, zspeed: 34, time: 68, types: ['wanderer'] },
+        { name: 'Spore Field',       food: 6,  zones: 3, zr: 64, zspeed: 42, time: 78, types: ['patroller'] },
+        { name: 'The Rotten Log',    food: 6,  zones: 4, zr: 62, zspeed: 44, time: 82, types: ['chaser', 'wanderer'] },
+        { name: 'Zombie Patrol',     food: 7,  zones: 4, zr: 68, zspeed: 50, time: 92, types: ['patroller', 'chaser'] },
+        { name: 'Narrow Paths',      food: 7,  zones: 5, zr: 66, zspeed: 52, time: 96, types: ['guardian', 'patroller', 'chaser'] },
+        { name: 'The Fungus Garden', food: 8,  zones: 5, zr: 72, zspeed: 58, time: 108, types: ['guardian', 'chaser', 'chaser'] },
+        { name: 'Night Forage',      food: 8,  zones: 6, zr: 70, zspeed: 60, time: 112, types: ['guardian', 'guardian', 'patroller', 'chaser'] },
+        { name: 'The Infected Heart',food: 9,  zones: 6, zr: 76, zspeed: 66, time: 122, types: ['chaser', 'chaser', 'guardian', 'patroller'] },
+        { name: 'The Last Harvest',  food: 10, zones: 7, zr: 76, zspeed: 72, time: 138, types: ['guardian', 'chaser', 'patroller'], boss: true }
     ];
 
     var state = 'menu';
@@ -36,10 +54,53 @@
     var items = [], queen = null, rings = [];
     var sprintT = 0, sprintCd = 0, damageTaken = false, lastStars = 0;
     var combo = 0, comboT = 0, levelT = 0;
+    var scoreAtLevelStart = 0, levelTimeTotal = 55, countdownT = 0, freezeT = 0, saveT = 0, runStartLevel = 1;
+    var carrying = null, obstacles = [], queenPhase = 1, deathCause = '';
+    var nest = { x: PLAY.x + 54, y: PLAY.y + PLAY.h / 2 };
+    var FOOD_INFO = {
+        crumb: { points: 20, speed: 1, label: 'Crumb' },
+        berry: { points: 30, speed: 0.96, label: 'Berry' },
+        seed: { points: 40, speed: 0.92, label: 'Seed' },
+        fruit: { points: 70, speed: 0.78, label: 'Heavy fruit' }
+    };
+    var FACTS = [
+        'Real zombie ants are infected by Ophiocordyceps fungi.',
+        'The fungus can steer an ant to a leaf before it dies.',
+        'Infected ants often bite a leaf vein and stay locked there.',
+        'A fungal stalk can later grow from the ant and release spores.',
+        'Healthy nestmates may carry infected ants away from the colony.',
+        'Ants use scent trails to guide nestmates to food.',
+        'Some ants can carry many times their own body weight.',
+        'Forest fungi help recycle dead wood and leaves.',
+        'Spores travel through air, water and contact with surfaces.',
+        'The real fungus does not control the ant brain like a puppet master.'
+    ];
+    var bestTimes = {};
+    try { bestTimes = JSON.parse(localStorage.getItem('forager-best-times') || '{}'); } catch (e) { bestTimes = {}; }
+    function track(name, params) {
+        try {
+            if (window.dataLayer) {
+                var payload = { event: name };
+                Object.assign(payload, params || {});
+                window.dataLayer.push(payload);
+            } else if (window.gtag) {
+                window.gtag('event', name, params || {});
+            }
+        } catch (e) {}
+    }
+    function deliveredCount() { return foods ? foods.filter(function (f) { return f.taken; }).length : 0; }
     var stars = {};
     try { stars = JSON.parse(localStorage.getItem('forager-stars') || '{}'); } catch (e) { stars = {}; }
-    var settings = { sound: true, difficulty: 'normal', calm: false };
+    var settings = { sound: true, difficulty: 'normal', calm: false, lefty: false };
     try { settings = Object.assign(settings, JSON.parse(localStorage.getItem('forager-settings') || '{}')); } catch (e) {}
+    if (['easy', 'normal', 'hard'].indexOf(settings.difficulty) < 0) settings.difficulty = 'normal';
+    settings.sound = !!settings.sound; settings.calm = !!settings.calm; settings.lefty = !!settings.lefty;
+    if (!stars || typeof stars !== 'object') stars = {};
+    Object.keys(stars).forEach(function (k) {
+        var n = parseInt(k, 10);
+        if (!(n >= 1 && n <= 10)) { delete stars[k]; return; }
+        stars[k] = Math.max(0, Math.min(3, Math.floor(+stars[k] || 0)));
+    });
     muted = !settings.sound;
     if (settings.calm) reduced = true;
     var DIFF = {
@@ -49,6 +110,10 @@
     };
     var stats = { food: 0, items: 0, sprints: 0, playTime: 0, completed: 0 };
     try { stats = Object.assign(stats, JSON.parse(localStorage.getItem('forager-stats') || '{}')); } catch (e) {}
+    ['food', 'items', 'sprints', 'playTime', 'completed'].forEach(function (k) {
+        stats[k] = Math.max(0, +stats[k] || 0);
+    });
+    if (!achievements || typeof achievements !== 'object') achievements = {};
     var achievements = {};
     try { achievements = JSON.parse(localStorage.getItem('forager-achievements') || '{}'); } catch (e) {}
     var toast = null;
@@ -112,6 +177,49 @@
     function rand(a, b) { return a + Math.random() * (b - a); }
     function dist2(ax, ay, bx, by) { var dx = ax - bx, dy = ay - by; return dx * dx + dy * dy; }
 
+    function levelObstacles(n) {
+        var layouts = {
+            4: [{ x: 315, y: 238, w: 190, h: 36, type: 'log' }, { x: 565, y: 350, w: 36, h: 145, type: 'log' }],
+            5: [{ x: 285, y: 150, w: 82, h: 48, type: 'rock' }, { x: 500, y: 390, w: 92, h: 50, type: 'rock' }, { x: 430, y: 255, w: 150, h: 32, type: 'log' }],
+            6: [{ x: 292, y: 86, w: 34, h: 205, type: 'log' }, { x: 505, y: 292, w: 34, h: 220, type: 'log' }],
+            7: [{ x: 255, y: 210, w: 76, h: 46, type: 'rock' }, { x: 475, y: 350, w: 84, h: 48, type: 'rock' }, { x: 390, y: 130, w: 150, h: 32, type: 'log' }],
+            8: [{ x: 270, y: 365, w: 86, h: 48, type: 'rock' }, { x: 470, y: 175, w: 165, h: 34, type: 'log' }, { x: 585, y: 390, w: 36, h: 125, type: 'log' }],
+            9: [{ x: 270, y: 252, w: 34, h: 235, type: 'log' }, { x: 520, y: 86, w: 34, h: 220, type: 'log' }, { x: 390, y: 285, w: 78, h: 48, type: 'rock' }],
+            10: [{ x: 300, y: 118, w: 170, h: 34, type: 'log' }, { x: 330, y: 422, w: 180, h: 34, type: 'log' }]
+        };
+        return (layouts[n] || []).map(function (o) { return Object.assign({}, o); });
+    }
+    function pointInObstacle(x, y, pad) {
+        pad = pad || 0;
+        for (var i = 0; i < obstacles.length; i++) {
+            var o = obstacles[i];
+            if (x > o.x - pad && x < o.x + o.w + pad && y > o.y - pad && y < o.y + o.h + pad) return true;
+        }
+        return false;
+    }
+    function resolveObstacles(ent, radius) {
+        obstacles.forEach(function (o) {
+            var cx = Math.max(o.x, Math.min(o.x + o.w, ent.x));
+            var cy = Math.max(o.y, Math.min(o.y + o.h, ent.y));
+            var dx = ent.x - cx, dy = ent.y - cy;
+            var d2 = dx * dx + dy * dy;
+            if (d2 > radius * radius) return;
+            if (d2 > 0.01) {
+                var d = Math.sqrt(d2);
+                ent.x = cx + dx / d * radius;
+                ent.y = cy + dy / d * radius;
+            } else {
+                var left = ent.x - o.x, right = o.x + o.w - ent.x;
+                var top = ent.y - o.y, bottom = o.y + o.h - ent.y;
+                var m = Math.min(left, right, top, bottom);
+                if (m === left) ent.x = o.x - radius;
+                else if (m === right) ent.x = o.x + o.w + radius;
+                else if (m === top) ent.y = o.y - radius;
+                else ent.y = o.y + o.h + radius;
+            }
+        });
+    }
+
     // ---------- validação do mapa (BFS): todos os alimentos alcançáveis ----------
     function mapIsFair(spawn, zoneList, foodList) {
         var cell = 20;
@@ -122,7 +230,7 @@
                 var z = zoneList[i];
                 if (dist2(x, y, z.x, z.y) < (z.r + 12) * (z.r + 12)) return true;
             }
-            return false;
+            return pointInObstacle(x, y, 16);
         }
         var scx = Math.floor((spawn.x - PLAY.x) / cell), scy = Math.floor((spawn.y - PLAY.y) / cell);
         var seen = {}, queue = [[scx, scy]];
@@ -156,14 +264,17 @@
     function setupLevel(n) {
         var L = LEVELS[n - 1];
         hearts = 3;
-        timeLeft = Math.round(L.time * DIFF[settings.difficulty].t);
+        levelTimeTotal = Math.round(L.time * DIFF[settings.difficulty].t);
+        timeLeft = levelTimeTotal;
         sprintT = 0; sprintCd = 0; damageTaken = false;
-        combo = 0; comboT = 0; levelT = 0;
+        combo = 0; comboT = 0; levelT = 0; saveT = 0;
+        carrying = null; queenPhase = 1; deathCause = '';
+        obstacles = levelObstacles(n);
         rings = []; queen = null;
         particles = [];
         floaters = [];
         player = {
-            x: PLAY.x + 60, y: PLAY.y + PLAY.h / 2, vx: 0, vy: 0,
+            x: PLAY.x + 118, y: PLAY.y + PLAY.h / 2, vx: 0, vy: 0,
             angle: 0, phase: 0, inv: 0, moving: false
         };
         var spawn = { x: player.x, y: player.y };
@@ -176,12 +287,12 @@
                 var zx = rand(PLAY.x + 150, PLAY.x + PLAY.w - 70);
                 var zy = rand(PLAY.y + 70, PLAY.y + PLAY.h - 70);
                 var zr = L.zr * rand(0.85, 1.1);
-                var ok = dist2(zx, zy, spawn.x, spawn.y) > 240 * 240;
+                var ok = dist2(zx, zy, spawn.x, spawn.y) > 240 * 240 && dist2(zx, zy, nest.x, nest.y) > 235 * 235 && !pointInObstacle(zx, zy, 24);
                 for (var i = 0; i < zones.length && ok; i++) {
                     var need = (zr + zones[i].r) * 0.82;
                     if (dist2(zx, zy, zones[i].x, zones[i].y) < need * need) ok = false;
                 }
-                if (ok) zones.push({ x: zx, y: zy, r: zr, seed: rand(0, 6.28) });
+                if (ok) zones.push({ x: zx, y: zy, r: zr, rBase: zr, seed: rand(0, 6.28) });
             }
             foods = [];
             guard = 0;
@@ -189,7 +300,7 @@
             while (foods.length < L.food && guard++ < 600) {
                 var fx = rand(PLAY.x + 44, PLAY.x + PLAY.w - 44);
                 var fy = rand(PLAY.y + 44, PLAY.y + PLAY.h - 44);
-                var fok = dist2(fx, fy, spawn.x, spawn.y) > 110 * 110;
+                var fok = dist2(fx, fy, spawn.x, spawn.y) > 110 * 110 && dist2(fx, fy, nest.x, nest.y) > 155 * 155 && !pointInObstacle(fx, fy, 50);
                 for (var z = 0; z < zones.length && fok; z++) {
                     if (dist2(fx, fy, zones[z].x, zones[z].y) < (zones[z].r + 42) * (zones[z].r + 42)) fok = false;
                 }
@@ -205,7 +316,7 @@
             while (items.length < itemCount && guard++ < 400) {
                 var ix2 = rand(PLAY.x + 50, PLAY.x + PLAY.w - 50);
                 var iy2 = rand(PLAY.y + 50, PLAY.y + PLAY.h - 50);
-                var iok = dist2(ix2, iy2, spawn.x, spawn.y) > 160 * 160;
+                var iok = dist2(ix2, iy2, spawn.x, spawn.y) > 160 * 160 && dist2(ix2, iy2, nest.x, nest.y) > 165 * 165 && !pointInObstacle(ix2, iy2, 50);
                 for (var iz = 0; iz < zones.length && iok; iz++) {
                     if (dist2(ix2, iy2, zones[iz].x, zones[iz].y) < (zones[iz].r + 46) * (zones[iz].r + 46)) iok = false;
                 }
@@ -219,24 +330,26 @@
                 zx = rand(PLAY.x + 320, PLAY.x + PLAY.w - 60);
                 zy = rand(PLAY.y + 60, PLAY.y + PLAY.h - 60);
                 tries++;
-            } while (tries < 80 && dist2(zx, zy, spawn.x, spawn.y) < 300 * 300);
+            } while (tries < 80 && (dist2(zx, zy, spawn.x, spawn.y) < 300 * 300 || pointInObstacle(zx, zy, 34)));
             var home = null;
             if (type === 'guardian' && zones.length) {
                 home = zones[i % zones.length];
-                zx = home.x + home.r + 34;
-                zy = home.y;
+                zx = Math.max(PLAY.x + 44, Math.min(PLAY.x + PLAY.w - 44, home.x + home.r + 34));
+                zy = Math.max(PLAY.y + 44, Math.min(PLAY.y + PLAY.h - 44, home.y));
             }
             var waypoints = [];
             if (type === 'patroller') {
                 for (var w = 0; w < 3; w++) {
-                    waypoints.push({
-                        x: rand(PLAY.x + 200, PLAY.x + PLAY.w - 60),
-                        y: rand(PLAY.y + 60, PLAY.y + PLAY.h - 60)
-                    });
+                    var wx = rand(PLAY.x + 200, PLAY.x + PLAY.w - 60);
+                    var wy = rand(PLAY.y + 60, PLAY.y + PLAY.h - 60);
+                    if (pointInObstacle(wx, wy, 42)) wy = PLAY.y + PLAY.h / 2;
+                    waypoints.push({ x: wx, y: wy });
                 }
             }
+            var zombieStart = { x: zx, y: zy };
+            resolveObstacles(zombieStart, 30);
             return {
-                x: zx, y: zy, type: type, home: home, waypoints: waypoints, wp: 0,
+                x: zombieStart.x, y: zombieStart.y, type: type, home: home, waypoints: waypoints, wp: 0,
                 tx: zx, ty: zy, wait: 0, angle: rand(0, 6.28), phase: rand(0, 6.28),
                 mode: 'calm', alertT: 0, orbit: rand(0, 6.28)
             };
@@ -334,10 +447,19 @@
     // ---------- entrada ----------
     var keys = {};
     var pointer = { down: false, x: 0, y: 0, id: null };
-    var joy = { active: false, id: null, bx: 96, by: H - 108, dx: 0, dy: 0 };
+    var joy = { active: false, id: null, bx: 96, by: H - 128, dx: 0, dy: 0 };
+    var pausedFrom = 'playing';
+    var settingsFrom = 'menu';
+    function clearInputs() {
+        keys = {};
+        pointer.down = false; pointer.id = null;
+        joy.active = false; joy.id = null; joy.dx = 0; joy.dy = 0;
+        if (typeof knobEl !== 'undefined' && knobEl) knobEl.style.transform = '';
+    }
     function toGame(e) {
         if (expanded && window.innerHeight > window.innerWidth) {
-            var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+            var r0 = canvas.getBoundingClientRect();
+            var cx = r0.left + r0.width / 2, cy = r0.top + r0.height / 2;
             var dx = e.clientX - cx, dy = e.clientY - cy;
             var lx = dy, ly = -dx;
             return {
@@ -351,7 +473,7 @@
             y: (e.clientY - rect.top) / rect.height * H
         };
     }
-    var SPRINT_BTN = { x: W - 66, y: H - 140, r: 36 };
+    function sprintBtnPos() { return { x: settings.lefty ? 66 : W - 66, y: H - 140, r: 38 }; }
     function trySprint() {
         if (state === 'playing' && sprintCd <= 0 && sprintT <= 0) {
             sprintT = 2.5;
@@ -366,15 +488,19 @@
     canvas.addEventListener('pointerdown', function (e) {
         e.preventDefault();
         var p = toGame(e);
-        if (state === 'playing' && dist2(p.x, p.y, SPRINT_BTN.x, SPRINT_BTN.y) < SPRINT_BTN.r * SPRINT_BTN.r) {
+        var internalControls = !(expanded && touchUI);
+        var sprintBtn = sprintBtnPos();
+        if (internalControls && state === 'playing' && dist2(p.x, p.y, sprintBtn.x, sprintBtn.y) < sprintBtn.r * sprintBtn.r) {
             trySprint();
             return;
         }
-        if (state === 'playing' && p.x < 330 && p.y > H - 250) {
+        if ((state === 'playing' || state === 'countdown') && p.y > H - 64 && p.x > W - 120 && handleTap(p.x, p.y)) return;
+        var joySide = settings.lefty ? p.x > W - 330 : p.x < 330;
+        if (internalControls && state === 'playing' && joySide && p.y > H - 250 && !joy.active) {
             joy.active = true;
             joy.id = e.pointerId;
-            joy.bx = Math.max(70, Math.min(210, p.x));
-            joy.by = Math.max(H - 190, Math.min(H - 66, p.y));
+            joy.bx = settings.lefty ? Math.max(W - 210, Math.min(W - 70, p.x)) : Math.max(70, Math.min(210, p.x));
+            joy.by = Math.max(H - 200, Math.min(H - 92, p.y));
             joy.dx = 0; joy.dy = 0;
             try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
             return;
@@ -415,12 +541,18 @@
     window.addEventListener('keyup', function (e) { keys[e.key.toLowerCase()] = false; });
     // pausa automática ao perder o foco / trocar de app
     document.addEventListener('visibilitychange', function () {
-        if (document.hidden && state === 'playing') state = 'paused';
+        if (document.hidden && (state === 'playing' || state === 'countdown' || state === 'banner')) {
+            pausedFrom = state === 'banner' ? 'banner' : 'playing';
+            state = 'paused';
+            clearInputs();
+        }
     });
     window.addEventListener('blur', function () {
-        keys = {};
-        pointer.down = false;
-        if (state === 'playing') state = 'paused';
+        clearInputs();
+        if (state === 'playing' || state === 'countdown' || state === 'banner') {
+            pausedFrom = state === 'banner' ? 'banner' : 'playing';
+            state = 'paused';
+        }
     });
 
     var expanded = false;
@@ -473,6 +605,7 @@
         }
         joyEl.addEventListener('pointerdown', function (e) {
             e.preventDefault();
+            if (joyPointer !== null) return;
             joyPointer = e.pointerId;
             joy.active = true;
             try { joyEl.setPointerCapture(e.pointerId); } catch (err) {}
@@ -496,59 +629,96 @@
         });
     } catch (e) { joyEl = null; sprintEl = null; }
     var touchUIShowing = false;
+    var touchUISignature = '';
     function updateTouchUI() {
-        var show = expanded && touchUI && state === 'playing';
+        var show = expanded && touchUI && (state === 'playing' || state === 'countdown');
+        var vvH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        var vvTop = window.visualViewport ? window.visualViewport.offsetTop : 0;
+        var signature = [show, window.innerWidth, window.innerHeight, canvas.offsetWidth, settings.lefty, Math.round(vvH), Math.round(vvTop)].join('|');
+        if (signature === touchUISignature) return;
+        touchUISignature = signature;
         if (joyEl) joyEl.style.display = show ? 'block' : 'none';
         if (sprintEl) sprintEl.style.display = show ? 'block' : 'none';
         if (show && joyEl && sprintEl) {
-            var bar = window.innerHeight > window.innerWidth
+            var portrait = window.innerHeight > window.innerWidth;
+            var bar = portrait
                 ? (window.innerHeight - canvas.offsetWidth) / 2
                 : (window.innerWidth - canvas.offsetWidth) / 2;
-            var joySize = Math.max(76, Math.min(132, bar * 0.94));
+            var barP = portrait ? Math.max(0, (vvH - canvas.offsetWidth) / 2) : 0;
+            var joySize = portrait ? Math.max(76, Math.min(132, barP * 0.94)) : Math.max(84, Math.min(100, bar * 0.82));
             joyEl.style.width = joySize + 'px';
             joyEl.style.height = joySize + 'px';
-            var sprintSize = Math.max(64, Math.min(88, bar * 0.94));
+            var sprintSize = portrait ? Math.max(64, Math.min(88, barP * 0.94)) : Math.max(60, Math.min(68, bar * 0.72));
             sprintEl.style.width = sprintSize + 'px';
             sprintEl.style.height = sprintSize + 'px';
             sprintEl.style.fontSize = Math.round(sprintSize * 0.42) + 'px';
-            if (window.innerHeight > window.innerWidth) {
-                // telemóvel em pé, jogo rodado: esquerda do jogo = topo do ecrã
-                joyEl.style.left = '50%';
-                joyEl.style.top = '16px';
-                joyEl.style.transform = 'translateX(-50%)';
-                sprintEl.style.left = '50%';
-                sprintEl.style.right = 'auto';
-                sprintEl.style.top = 'auto';
-                sprintEl.style.bottom = '16px';
-                sprintEl.style.transform = 'translateX(-50%)';
+            if (portrait) {
+                // controlos antigos: joystick centrado em cima, raio centrado em baixo
+                var bottomGap = Math.max(0, window.innerHeight - (vvTop + vvH));
+                var topEl = settings.lefty ? sprintEl : joyEl;
+                var bottomEl = settings.lefty ? joyEl : sprintEl;
+                topEl.style.left = '50%';
+                topEl.style.right = 'auto';
+                topEl.style.top = (vvTop + 16) + 'px';
+                topEl.style.bottom = 'auto';
+                topEl.style.transform = 'translateX(-50%)';
+                bottomEl.style.left = '50%';
+                bottomEl.style.right = 'auto';
+                bottomEl.style.top = 'auto';
+                bottomEl.style.bottom = (bottomGap + 16) + 'px';
+                bottomEl.style.transform = 'translateX(-50%)';
             } else {
-                joyEl.style.left = '18px';
+                joyEl.style.left = settings.lefty ? 'auto' : '18px';
+                joyEl.style.right = settings.lefty ? '18px' : 'auto';
                 joyEl.style.top = '50%';
+                joyEl.style.bottom = 'auto';
                 joyEl.style.transform = 'translateY(-50%)';
-                sprintEl.style.left = 'auto';
-                sprintEl.style.right = '22px';
+                sprintEl.style.left = settings.lefty ? '22px' : 'auto';
+                sprintEl.style.right = settings.lefty ? 'auto' : '22px';
                 sprintEl.style.top = '50%';
                 sprintEl.style.bottom = 'auto';
                 sprintEl.style.transform = 'translateY(-50%)';
             }
         }
-        if (!show && touchUIShowing && joy.active) { joy.active = false; joy.dx = 0; joy.dy = 0; }
+        if (!show) {
+            if (joy.active) { joy.active = false; joy.dx = 0; joy.dy = 0; }
+            if (knobEl) knobEl.style.transform = '';
+        }
+        var wrapEl = canvas.parentElement;
+        if (wrapEl) wrapEl.classList.toggle('sem-controlos', expanded && !show);
         touchUIShowing = show;
     }
     function toggleFullscreen() {
         fsFlash = 0.35;
+        freezeT = 0.8;
         try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) {}
         expanded = !expanded;
+        syncViewport();
+        track('forager_expand_toggle', { expanded: expanded, level: level });
         var wrap = canvas.parentElement;
         if (wrap) wrap.classList.toggle('expandido', expanded);
+        touchUISignature = '';
         updateTouchUI();
         document.body.style.overflow = expanded ? 'hidden' : '';
-        if (!expanded && state === 'playing') state = 'paused';
-        setTimeout(fit, 60);
+        clearInputs();
+        if (state === 'playing' || state === 'countdown' || state === 'banner') {
+            pausedFrom = state === 'banner' ? 'banner' : 'playing';
+            state = 'paused';
+        }
+        setTimeout(function () { fit(); touchUISignature = ''; updateTouchUI(); }, 60);
+    }
+    function startCountdown() {
+        clearInputs();
+        if (pausedFrom === 'banner') { pausedFrom = 'playing'; state = 'banner'; bannerT = 0; return; }
+        countdownT = 1.5;
+        state = 'countdown';
     }
     function togglePause() {
-        if (state === 'playing') state = 'paused';
-        else if (state === 'paused') state = 'playing';
+        if (state === 'playing' || state === 'countdown' || state === 'banner') {
+            pausedFrom = state === 'banner' ? 'banner' : 'playing';
+            state = 'paused';
+            clearInputs();
+        } else if (state === 'paused') startCountdown();
     }
 
     var buttons = [];
@@ -559,6 +729,7 @@
         for (var i = buttons.length - 1; i >= 0; i--) {
             var b = buttons[i];
             if (keyboard ? b.primary : (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h)) {
+                buttons = [];
                 sfx('click');
                 b.action();
                 return true;
@@ -567,17 +738,34 @@
         return false;
     }
 
+    var attemptSnapshot = null;
+    function snapshotAttempt() {
+        attemptSnapshot = {
+            stats: JSON.parse(JSON.stringify(stats)),
+            achievements: JSON.parse(JSON.stringify(achievements))
+        };
+    }
+    function restoreAttempt() {
+        if (!attemptSnapshot) return;
+        stats = JSON.parse(JSON.stringify(attemptSnapshot.stats));
+        achievements = JSON.parse(JSON.stringify(attemptSnapshot.achievements));
+        saveAll();
+    }
     function startRun(fromLevel) {
         score = 0;
+        scoreAtLevelStart = 0;
+        runStartLevel = fromLevel;
         level = fromLevel;
+        snapshotAttempt();
         setupLevel(level);
+        track('forager_level_start', { level: level, difficulty: settings.difficulty });
         state = 'banner';
         bannerT = 0;
     }
     function nextLevel() {
         if (level >= 10) {
             state = 'victory';
-            if (score > best) { best = score; try { localStorage.setItem('forager-best', best); } catch (e) {} }
+            if (runStartLevel === 1 && score > best) { best = score; try { localStorage.setItem('forager-best', best); } catch (e) {} }
             sfx('done');
             return;
         }
@@ -586,7 +774,10 @@
             unlocked = level;
             try { localStorage.setItem('forager-unlocked', unlocked); } catch (e) {}
         }
+        scoreAtLevelStart = score;
+        snapshotAttempt();
         setupLevel(level);
+        track('forager_level_start', { level: level, difficulty: settings.difficulty });
         state = 'banner';
         bannerT = 0;
     }
@@ -602,6 +793,8 @@
         }
     }
     function floater(x, y, text, color) {
+        var half = Math.min(240, text.length * 5.2);
+        x = Math.max(half + 8, Math.min(W - half - 8, x));
         floaters.push({ x: x, y: y, text: text, color: color || '#fef9c3', t: 0 });
     }
     function hurtPlayer(fromX, fromY) {
@@ -610,18 +803,20 @@
         damageTaken = true;
         player.inv = 1.6;
         shake = reduced ? 0 : 9;
-        hurtFlash = 0.55;
+        hurtFlash = reduced ? 0 : 0.55;
         startleT = 0.5;
         sfx('hurt');
-        try { if (navigator.vibrate) navigator.vibrate(70); } catch (e) {}
+        try { if (!reduced && navigator.vibrate) navigator.vibrate(70); } catch (e) {}
         burst(player.x, player.y, '#a3e635', 16, 130);
         var dx = player.x - fromX, dy = player.y - fromY;
-        var d = Math.sqrt(dx * dx + dy * dy) || 1;
-        player.vx = dx / d * 330;
-        player.vy = dy / d * 330;
+        var d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 1) { dx = Math.cos(player.angle + Math.PI); dy = Math.sin(player.angle + Math.PI); d = 1; }
+        player.kbx = dx / d * 330;
+        player.kby = dy / d * 330;
         if (hearts <= 0) {
+            deathCause = 'caught';
             state = 'gameover';
-            if (score > best) { best = score; try { localStorage.setItem('forager-best', best); } catch (e) {} }
+            track('forager_game_over', { level: level, cause: deathCause, score: score });
             sfx('over');
         }
     }
@@ -681,11 +876,22 @@
             var ang = Math.atan2(dy, dx) + wob;
             z.angle = ang;
             var step = Math.min(speed * dt, d);
+            var beforeX = z.x, beforeY = z.y;
             z.x += Math.cos(ang) * step;
             z.y += Math.sin(ang) * step;
             z.phase += dt * speed * 0.16;
             z.x = Math.max(PLAY.x + 24, Math.min(PLAY.x + PLAY.w - 24, z.x));
             z.y = Math.max(PLAY.y + 24, Math.min(PLAY.y + PLAY.h - 24, z.y));
+            resolveObstacles(z, 26);
+            var moved = Math.sqrt(dist2(z.x, z.y, beforeX, beforeY));
+            if (step > 0.5 && moved < step * 0.35 && obstacles.length) {
+                var side = Math.sin(z.phase * 0.7) >= 0 ? 1 : -1;
+                z.x += -Math.sin(ang) * side * speed * dt * 0.9;
+                z.y += Math.cos(ang) * side * speed * dt * 0.9;
+                z.x = Math.max(PLAY.x + 24, Math.min(PLAY.x + PLAY.w - 24, z.x));
+                z.y = Math.max(PLAY.y + 24, Math.min(PLAY.y + PLAY.h - 24, z.y));
+                resolveObstacles(z, 26);
+            }
         }
         if (z.alertT > 0) z.alertT -= dt;
         if (dPlayer < 36) hurtPlayer(z.x, z.y);
@@ -693,30 +899,40 @@
 
     function updateQueen(dt) {
         var d = Math.sqrt(dist2(queen.x, queen.y, player.x, player.y));
+        var frac = foods.length ? deliveredCount() / foods.length : 0;
+        var phase = frac >= 0.75 ? 3 : (frac >= 0.4 ? 2 : 1);
+        if (phase > queenPhase) {
+            queenPhase = phase;
+            toast = { text: phase === 2 ? '👑 The Queen is angry!' : '👑 The Queen is furious!', t: 0 };
+            sfx('alert');
+            burst(queen.x, queen.y - 40, '#fbbf24', 24, 150);
+        }
         if (d < 340 && player.inv <= 0) {
             var ang = Math.atan2(player.y - queen.y, player.x - queen.x);
             queen.angle = ang;
-            var speed = (d > 120 ? 96 : 58) * DIFF[settings.difficulty].z;
+            var speed = (d > 120 ? 96 : 58) * (1 + (queenPhase - 1) * 0.22) * DIFF[settings.difficulty].z;
             queen.x += Math.cos(ang) * speed * dt;
             queen.y += Math.sin(ang) * speed * dt;
             queen.phase += dt * speed * 0.075;
         }
         queen.x = Math.max(PLAY.x + 56, Math.min(PLAY.x + PLAY.w - 56, queen.x));
         queen.y = Math.max(PLAY.y + 56, Math.min(PLAY.y + PLAY.h - 56, queen.y));
+        resolveObstacles(queen, 48);
         if (d < 64) hurtPlayer(queen.x, queen.y);
         // ataque de anel de esporos
         if (queen.telegraph > 0) {
             queen.telegraph -= dt;
             if (queen.telegraph <= 0) {
                 rings.push({ x: queen.x, y: queen.y, r: 46, hit: false });
+                if (queenPhase >= 3) rings.push({ x: queen.x, y: queen.y, r: 16, hit: false });
                 sfx('hurt');
                 burst(queen.x, queen.y - 30, '#fcd9a8', 20, 150);
             }
         } else {
             queen.ringT -= dt;
             if (queen.ringT <= 0 && d < 300) {
-                queen.telegraph = 0.85;
-                queen.ringT = 6.5;
+                queen.telegraph = queenPhase >= 3 ? 0.7 : 0.85;
+                queen.ringT = queenPhase >= 3 ? 4.6 : (queenPhase === 2 ? 5.6 : 6.5);
                 sfx('alert');
             } else if (queen.ringT <= 0) {
                 queen.ringT = 1.2;
@@ -741,9 +957,15 @@
             f.t += dt; f.y -= 34 * dt;
             return f.t < 1.15;
         });
+        if (freezeT > 0) { freezeT = Math.max(0, freezeT - dt); return; }
         if (state === 'banner') {
             bannerT += dt;
-            if (bannerT > 1.7) state = 'playing';
+            if (bannerT > 3) state = 'playing';
+            return;
+        }
+        if (state === 'countdown') {
+            countdownT -= dt;
+            if (countdownT <= 0) state = 'playing';
             return;
         }
         if (state !== 'playing') return;
@@ -751,15 +973,12 @@
         var L = LEVELS[level - 1];
         stats.playTime += dt;
         levelT += dt;
+        saveT += dt;
+        if (saveT >= 5) { saveT = 0; saveAll(); }
         if (comboT > 0) { comboT -= dt; if (comboT <= 0) combo = 0; }
         timeLeft -= dt;
-        if (timeLeft <= 0) {
-            timeLeft = 0;
-            state = 'gameover';
-            if (score > best) { best = score; try { localStorage.setItem('forager-best', best); } catch (e) {} }
-            sfx('over');
-            return;
-        }
+        var timeExpired = timeLeft <= 0;
+        if (timeExpired) timeLeft = 0;
         if (player.inv > 0) player.inv -= dt;
 
         // movimento: aceleração suave, diagonal normalizada, inércia
@@ -789,7 +1008,9 @@
             }
         }
         if (sprintCd > 0) sprintCd -= dt;
-        var ACCEL = sprintT > 0 ? 2400 : 1500, MAXV = sprintT > 0 ? 338 : 218;
+        var carryMul = carrying ? FOOD_INFO[carrying.kind].speed : 1;
+        var ACCEL = (sprintT > 0 ? 2400 : 1500) * (0.72 + carryMul * 0.28);
+        var MAXV = (sprintT > 0 ? 338 : 218) * carryMul;
         player.vx += ix * ACCEL * dt;
         player.vy += iy * ACCEL * dt;
         var damp = Math.exp(-(il > 0.05 ? 2.1 : 5.2) * dt);
@@ -801,10 +1022,17 @@
             player.vy = player.vy / spd * MAXV;
             spd = MAXV;
         }
-        player.x += player.vx * dt;
-        player.y += player.vy * dt;
+        player.x += (player.vx + (player.kbx || 0)) * dt;
+        player.y += (player.kby ? player.vy + player.kby : player.vy) * dt;
+        if (player.kbx || player.kby) {
+            var kbDamp = Math.exp(-6 * dt);
+            player.kbx *= kbDamp; player.kby *= kbDamp;
+            if (Math.abs(player.kbx) < 4) player.kbx = 0;
+            if (Math.abs(player.kby) < 4) player.kby = 0;
+        }
         player.x = Math.max(PLAY.x + 22, Math.min(PLAY.x + PLAY.w - 22, player.x));
         player.y = Math.max(PLAY.y + 22, Math.min(PLAY.y + PLAY.h - 22, player.y));
+        resolveObstacles(player, 24);
         player.moving = spd > 24;
         if (player.moving) {
             var target = Math.atan2(player.vy, player.vx);
@@ -815,42 +1043,62 @@
             player.phase += dt * spd * 0.085;
         }
 
-        foods.forEach(function (f) {
-            if (!f.taken && dist2(player.x, player.y, f.x, f.y) < 34 * 34) {
-                f.taken = true;
-                stats.food++;
-                combo = comboT > 0 ? combo + 1 : 1;
-                comboT = 3.2;
-                var comboBonus = combo >= 3 ? (combo - 2) * 5 : 0;
-                score += 25 + comboBonus;
-                if (comboBonus > 0) floater(f.x, f.y - 40, 'Combo x' + combo + ' +' + comboBonus, '#fda4af');
-                sfx('food');
-                burst(f.x, f.y, '#fde68a', 14, 105);
-                floater(f.x, f.y - 18, '+25');
-                if (foods.every(function (o) { return o.taken; })) {
-                    var bonus = 100 + Math.round(timeLeft) * 5;
-                    score += bonus;
-                    lastStars = 1
-                        + (timeLeft >= LEVELS[level - 1].time * 0.35 ? 1 : 0)
-                        + (!damageTaken ? 1 : 0);
-                    if (!stars[level] || lastStars > stars[level]) {
-                        stars[level] = lastStars;
-                        try { localStorage.setItem('forager-stars', JSON.stringify(stars)); } catch (e) {}
-                    }
-                    if (queen) { queen.fallen = true; unlock('queen'); }
-                    stats.completed++;
-                    if (level === 1) unlock('first');
-                    if (lastStars === 3) unlock('untouched');
-                    if (totalStars() >= 10) unlock('stars10');
-                    saveAll();
-                    state = 'leveldone';
-                    sfx('done');
-                    burst(player.x, player.y - 10, '#86efac', 34, 190);
-                    burst(player.x, player.y - 10, '#fde68a', 24, 160);
-                    floater(player.x, player.y - 44, '+' + bonus + ' bonus', '#86efac');
+        if (!carrying) {
+            foods.forEach(function (f) {
+                if (!carrying && !f.taken && dist2(player.x, player.y, f.x, f.y) < 36 * 36) {
+                    carrying = f;
+                    sfx('click');
+                    burst(f.x, f.y, '#fde68a', 8, 80);
+                    floater(f.x, f.y - 24, FOOD_INFO[f.kind].label + ' · to the nest!', '#fef9c3');
                 }
+            });
+        } else if (dist2(player.x, player.y, nest.x, nest.y) < 62 * 62) {
+            var delivered = carrying;
+            carrying = null;
+            delivered.taken = true;
+            stats.food++;
+            combo = comboT > 0 ? combo + 1 : 1;
+            comboT = 10;
+            var comboBonus = combo >= 3 ? (combo - 2) * 5 : 0;
+            var points = FOOD_INFO[delivered.kind].points;
+            score += points + comboBonus;
+            sfx('food');
+            burst(nest.x, nest.y, '#86efac', 18, 120);
+            floater(nest.x + 18, nest.y - 46, '+' + points + (comboBonus ? ' · Combo x' + combo : ''), '#bbf7d0');
+            saveAll();
+            if (foods.every(function (o) { return o.taken; })) {
+                var bonus = 100 + Math.round(timeLeft) * 5;
+                score += bonus;
+                lastStars = 1
+                    + (timeLeft >= levelTimeTotal * 0.35 ? 1 : 0)
+                    + (!damageTaken ? 1 : 0);
+                if (!stars[level] || lastStars > stars[level]) {
+                    stars[level] = lastStars;
+                    try { localStorage.setItem('forager-stars', JSON.stringify(stars)); } catch (e) {}
+                }
+                if (level < 10 && unlocked < level + 1) {
+                    unlocked = level + 1;
+                    try { localStorage.setItem('forager-unlocked', unlocked); } catch (e) {}
+                }
+                if (!bestTimes[level] || levelT < bestTimes[level]) {
+                    bestTimes[level] = Math.round(levelT * 10) / 10;
+                    try { localStorage.setItem('forager-best-times', JSON.stringify(bestTimes)); } catch (e) {}
+                }
+                if (level >= 10 && runStartLevel === 1 && score > best) { best = score; try { localStorage.setItem('forager-best', best); } catch (e) {} }
+                if (queen) { queen.fallen = true; unlock('queen'); }
+                stats.completed++;
+                if (level === 1) unlock('first');
+                if (lastStars === 3) unlock('untouched');
+                if (totalStars() >= 10) unlock('stars10');
+                saveAll();
+                track('forager_level_complete', { level: level, stars: lastStars, score: score, seconds: Math.round(levelT) });
+                state = 'leveldone';
+                sfx('done');
+                burst(player.x, player.y - 10, '#86efac', 34, 190);
+                burst(nest.x, nest.y - 10, '#fde68a', 24, 160);
+                floater(player.x, player.y - 44, '+' + bonus + ' bonus', '#86efac');
             }
-        });
+        }
         items.forEach(function (it) {
             if (!it.taken && dist2(player.x, player.y, it.x, it.y) < 36 * 36) {
                 it.taken = true;
@@ -879,6 +1127,7 @@
             }
         });
         zones.forEach(function (z) {
+            z.r = level >= 7 && !reduced ? z.rBase * (1 + Math.sin(elapsed * 1.35 + z.seed) * 0.1) : z.rBase;
             if (dist2(player.x, player.y, z.x, z.y) < (z.r - 8) * (z.r - 8)) {
                 hurtPlayer(z.x, z.y);
             }
@@ -894,6 +1143,12 @@
             return ring.r < 205;
         });
         zombies.forEach(function (z) { updateZombie(z, dt, L); });
+        if (timeExpired && state === 'playing') {
+            deathCause = 'time';
+            state = 'gameover';
+            track('forager_game_over', { level: level, cause: deathCause, score: score });
+            sfx('over');
+        }
     }
 
     // ---------- desenho ----------
@@ -1086,6 +1341,90 @@
         }
     }
 
+    function drawNest() {
+        ctx.save();
+        ctx.translate(nest.x, nest.y);
+        if (carrying && !reduced) {
+            ctx.globalAlpha = 0.45 + Math.sin(elapsed * 5) * 0.2;
+            ctx.strokeStyle = '#fde68a';
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(0, 0, 52 + Math.sin(elapsed * 5) * 4, 0, 6.29); ctx.stroke();
+            ctx.globalAlpha = 1;
+        }
+        ctx.fillStyle = 'rgba(0,0,0,.28)';
+        ctx.beginPath(); ctx.ellipse(3, 24, 48, 13, 0, 0, 6.29); ctx.fill();
+        var ng = ctx.createRadialGradient(-12, -18, 5, 0, 4, 54);
+        ng.addColorStop(0, '#a16207');
+        ng.addColorStop(0.55, '#713f12');
+        ng.addColorStop(1, '#422006');
+        ctx.fillStyle = ng;
+        ctx.beginPath(); ctx.ellipse(0, 8, 48, 34, 0, 0, 6.29); ctx.fill();
+        ctx.fillStyle = '#170c02';
+        ctx.beginPath(); ctx.ellipse(8, 4, 24, 18, 0, 0, 6.29); ctx.fill();
+        ctx.strokeStyle = 'rgba(254,243,199,.55)';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.ellipse(8, 4, 24, 18, 0, Math.PI * 1.05, Math.PI * 1.85); ctx.stroke();
+        ctx.fillStyle = '#22c55e';
+        [[-34, -16, -0.7], [-18, -27, -0.25], [30, -20, 0.65]].forEach(function (leaf) {
+            ctx.save();
+            ctx.translate(leaf[0], leaf[1]);
+            ctx.rotate(leaf[2]);
+            ctx.beginPath(); ctx.ellipse(0, 0, 15, 6, 0, 0, 6.29); ctx.fill();
+            ctx.restore();
+        });
+        ctx.fillStyle = '#fef9c3';
+        ctx.font = '800 13px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('NEST', 0, 48);
+        ctx.restore();
+    }
+    function drawObstacles() {
+        obstacles.forEach(function (o) {
+            ctx.save();
+            ctx.fillStyle = 'rgba(0,0,0,.28)';
+            ctx.beginPath(); ctx.roundRect(o.x + 4, o.y + 7, o.w, o.h, 16); ctx.fill();
+            if (o.type === 'log') {
+                var lg = ctx.createLinearGradient(o.x, o.y, o.x, o.y + o.h);
+                lg.addColorStop(0, '#8a5a2b');
+                lg.addColorStop(0.5, '#65401d');
+                lg.addColorStop(1, '#3f2712');
+                ctx.fillStyle = lg;
+                ctx.beginPath(); ctx.roundRect(o.x, o.y, o.w, o.h, 16); ctx.fill();
+                ctx.strokeStyle = 'rgba(254,243,199,.28)';
+                ctx.lineWidth = 2;
+                var horizontal = o.w >= o.h;
+                for (var i = 1; i <= 3; i++) {
+                    ctx.beginPath();
+                    if (horizontal) {
+                        ctx.moveTo(o.x + 12, o.y + o.h * i / 4);
+                        ctx.quadraticCurveTo(o.x + o.w / 2, o.y + o.h * i / 4 + 4, o.x + o.w - 12, o.y + o.h * i / 4);
+                    } else {
+                        ctx.moveTo(o.x + o.w * i / 4, o.y + 12);
+                        ctx.quadraticCurveTo(o.x + o.w * i / 4 + 4, o.y + o.h / 2, o.x + o.w * i / 4, o.y + o.h - 12);
+                    }
+                    ctx.stroke();
+                }
+                ctx.fillStyle = '#c89b62';
+                ctx.beginPath(); ctx.ellipse(horizontal ? o.x + 13 : o.x + o.w / 2, horizontal ? o.y + o.h / 2 : o.y + 13, horizontal ? 9 : 12, horizontal ? 12 : 9, 0, 0, 6.29); ctx.fill();
+                ctx.strokeStyle = 'rgba(101,64,29,.8)';
+                ctx.beginPath(); ctx.ellipse(horizontal ? o.x + 13 : o.x + o.w / 2, horizontal ? o.y + o.h / 2 : o.y + 13, 5, 6, 0, 0, 6.29); ctx.stroke();
+            } else {
+                var rg = ctx.createRadialGradient(o.x + o.w * 0.35, o.y + 10, 4, o.x + o.w / 2, o.y + o.h / 2, o.w * 0.65);
+                rg.addColorStop(0, '#cbd5d1');
+                rg.addColorStop(0.55, '#7d8a86');
+                rg.addColorStop(1, '#46534f');
+                ctx.fillStyle = rg;
+                ctx.beginPath(); ctx.roundRect(o.x, o.y, o.w, o.h, 20); ctx.fill();
+                ctx.strokeStyle = 'rgba(255,255,255,.35)';
+                ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(o.x + 14, o.y + o.h * 0.35); ctx.lineTo(o.x + o.w * 0.45, o.y + 12); ctx.lineTo(o.x + o.w - 16, o.y + o.h * 0.42); ctx.stroke();
+                ctx.fillStyle = 'rgba(74,222,128,.5)';
+                ctx.beginPath(); ctx.ellipse(o.x + o.w * 0.72, o.y + 12, 13, 5, -0.3, 0, 6.29); ctx.fill();
+            }
+            ctx.restore();
+        });
+    }
+
     function drawFood(f) {
         var bob = reduced ? 0 : Math.sin(elapsed * 3 + f.seed) * 3;
         ctx.save();
@@ -1209,6 +1548,12 @@
         ctx.lineDashOffset = reduced ? 0 : -elapsed * 18;
         ctx.beginPath(); ctx.arc(z.x, z.y, r - 10, 0, 6.29); ctx.stroke();
         ctx.setLineDash([]);
+        ctx.save();
+        ctx.globalAlpha = 0.82;
+        ctx.font = '24px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('☠️', z.x, z.y + 8);
+        ctx.restore();
         // cogumelinhos à volta da zona
         for (var i = 0; i < 7; i++) {
             var a = z.seed + i / 7 * 6.28;
@@ -1252,40 +1597,40 @@
     }
 
     function drawHUD() {
-        ctx.fillStyle = 'rgba(4,26,18,.72)';
-        ctx.beginPath(); ctx.roundRect(0, 0, W, 54, 0); ctx.fill();
+        ctx.fillStyle = 'rgba(4,26,18,.78)';
+        ctx.beginPath(); ctx.roundRect(0, 0, W, 58, 0); ctx.fill();
         ctx.fillStyle = '#f0fdf4';
-        ctx.font = '700 17px Inter, sans-serif';
+        var compact = canvasScale < 0.68;
+        ctx.font = compact ? '800 21px Inter, sans-serif' : '700 18px Inter, sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText('Level ' + level + ' · ' + LEVELS[level - 1].name, 18, 34);
+        ctx.fillText(compact ? 'Lv ' + level : 'Level ' + level + ' · ' + LEVELS[level - 1].name, 16, 37);
         ctx.textAlign = 'center';
-        var got = foods.filter(function (f) { return f.taken; }).length;
-        ctx.fillText('🍓 ' + got + '/' + foods.length + '    ⭐ ' + score, W / 2 + 30, 34);
+        var got = deliveredCount();
+        ctx.fillText('🍓 ' + got + '/' + foods.length + (carrying ? ' 🧺' : '') + '   ⭐ ' + score, W / 2 + 24, 37);
         ctx.textAlign = 'right';
         var heartsStr = '';
         for (var i = 0; i < 3; i++) heartsStr += i < hearts ? '❤️' : '🤍';
-        ctx.fillText(heartsStr, W - 118, 34);
-        // barra de tempo
-        var frac = Math.max(0, timeLeft / LEVELS[level - 1].time);
+        ctx.fillText(heartsStr, W - 126, 37);
+        var frac = Math.max(0, Math.min(1, timeLeft / levelTimeTotal));
         ctx.fillStyle = 'rgba(255,255,255,.18)';
-        ctx.beginPath(); ctx.roundRect(W - 104, 22, 44, 9, 4.5); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(W - 112, 23, 48, 10, 5); ctx.fill();
         ctx.fillStyle = frac < 0.25 ? '#f87171' : '#4ade80';
-        ctx.beginPath(); ctx.roundRect(W - 104, 22, 44 * frac, 9, 4.5); ctx.fill();
+        if (frac > 0) { ctx.beginPath(); ctx.roundRect(W - 112, 23, Math.max(10, 48 * frac), 10, 5); ctx.fill(); }
         ctx.fillStyle = '#f0fdf4';
-        ctx.font = '700 15px Inter, sans-serif';
-        ctx.fillText(Math.ceil(timeLeft) + 's', W - 14, 34);
+        ctx.font = '800 17px Inter, sans-serif';
+        ctx.fillText(Math.ceil(timeLeft) + 's', W - 12, 37);
     }
 
     function drawQueenBar() {
         if (!queen || state === 'story') return;
-        var got = foods.filter(function (f) { return f.taken; }).length;
+        var got = deliveredCount();
         var frac = 1 - got / foods.length;
         ctx.fillStyle = 'rgba(4,26,18,.78)';
         ctx.beginPath(); ctx.roundRect(W / 2 - 190, 60, 380, 34, 12); ctx.fill();
         ctx.fillStyle = '#fde68a';
         ctx.font = '700 14px Inter, sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText('👑 Infected Queen', W / 2 - 176, 82);
+        ctx.fillText('👑 Queen’s grip · Phase ' + queenPhase, W / 2 - 176, 82);
         ctx.fillStyle = 'rgba(255,255,255,.18)';
         ctx.beginPath(); ctx.roundRect(W / 2 - 36, 70, 212, 13, 6.5); ctx.fill();
         ctx.fillStyle = queen.fallen ? '#4ade80' : '#f59e0b';
@@ -1296,37 +1641,59 @@
         if (!b.label) return;
         ctx.save();
         ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w, b.h, 16);
-        ctx.fillStyle = b.primary ? '#16a34a' : 'rgba(255,255,255,.13)';
+        ctx.fillStyle = b.primary ? '#16a34a' : 'rgba(255,255,255,.20)';
         ctx.fill();
         ctx.strokeStyle = b.primary ? 'rgba(187,247,208,.8)' : 'rgba(255,255,255,.3)';
         ctx.lineWidth = 1.6;
         ctx.stroke();
         ctx.fillStyle = '#f0fdf4';
-        ctx.font = '700 18px Inter, sans-serif';
+        ctx.font = '700 19px Inter, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(b.label, b.x + b.w / 2, b.y + b.h / 2 + 6.5);
         ctx.restore();
     }
 
-    function panel(title, lines, height) {
+    function panel(title, lines, height, top, width) {
+        top = top || 96;
+        width = width || 580;
         ctx.fillStyle = 'rgba(3,20,14,.78)';
         ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = 'rgba(10,42,28,.96)';
-        ctx.beginPath(); ctx.roundRect(W / 2 - 290, 96, 580, height || 368, 26); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(W / 2 - width / 2, top, width, height || 368, 26); ctx.fill();
         ctx.strokeStyle = 'rgba(134,239,172,.35)';
         ctx.lineWidth = 1.6;
         ctx.stroke();
         ctx.fillStyle = '#f0fdf4';
         ctx.font = '700 34px Lora, serif';
         ctx.textAlign = 'center';
-        ctx.fillText(title, W / 2, 158);
+        ctx.fillText(title, W / 2, top + 62);
         ctx.font = '400 17.5px Inter, sans-serif';
         ctx.fillStyle = '#c9e8d2';
         lines.forEach(function (line, i) {
-            ctx.fillText(line, W / 2, 202 + i * 27);
+            ctx.fillText(line, W / 2, top + 106 + i * 27);
         });
     }
 
+    function shareScore() {
+        var text = '🐜 I scored ' + score + ' in Zombie Ant — The Forager on CurOLO! ⭐ ' + totalStars() + '/30. Can you beat Lina’s harvest?';
+        track('forager_share', { level: level, score: score });
+        function copyScore() {
+            try {
+                var p = navigator.clipboard.writeText(text + ' https://cur-olo.xyz/games/zombie-ant/');
+                if (p && p.catch) p.catch(function () { toast = { text: '⭐ Score: ' + score, t: 0 }; });
+                toast = { text: '📋 Score copied — paste it anywhere!', t: 0 };
+            } catch (e) {
+                toast = { text: '⭐ Score: ' + score, t: 0 };
+            }
+        }
+        try {
+            if (navigator.share) {
+                navigator.share({ title: 'Zombie Ant — The Forager', text: text, url: 'https://cur-olo.xyz/games/zombie-ant/' }).catch(function () {});
+                return;
+            }
+        } catch (e) {}
+        copyScore();
+    }
     function draw() {
         buttons = [];
         ctx.save();
@@ -1334,8 +1701,12 @@
         if (bgCanvas) ctx.drawImage(bgCanvas, 0, 0);
         else { ctx.fillStyle = '#123524'; ctx.fillRect(0, 0, W, H); }
 
+        var menuLike = ['menu', 'levels', 'settings', 'stats', 'story', 'confirmreset'].indexOf(state) >= 0;
+        if (!menuLike) {
+        drawObstacles();
         if (zones) zones.forEach(drawZone);
-        if (foods) foods.forEach(function (f) { if (!f.taken) drawFood(f); });
+        drawNest();
+        if (foods) foods.forEach(function (f) { if (!f.taken && f !== carrying) drawFood(f); });
         if (items) items.forEach(function (it) { if (!it.taken) drawItem(it); });
         rings.forEach(function (ring) {
             ctx.save();
@@ -1372,6 +1743,14 @@
             }
         }
         if (zombies) zombies.forEach(function (z) {
+            var typeColors = { wanderer: '#a3e635', patroller: '#38bdf8', chaser: '#f87171', guardian: '#c084fc' };
+            ctx.save();
+            ctx.globalAlpha = z.mode === 'chase' ? 0.9 : 0.45;
+            ctx.strokeStyle = typeColors[z.type] || '#fff';
+            ctx.lineWidth = z.mode === 'chase' ? 3.4 : 2.2;
+            ctx.setLineDash(z.mode === 'chase' ? [7, 6] : []);
+            ctx.beginPath(); ctx.ellipse(z.x, z.y + 28, 38, 13, 0, 0, 6.29); ctx.stroke();
+            ctx.restore();
             drawAntTop(z.x, z.y, z.angle, z.phase, true, 1, 1.02, { idle: z.mode === 'calm' && z.wait > 0 });
             if (z.alertT > 0) {
                 ctx.save();
@@ -1384,11 +1763,71 @@
             }
         });
         if (player) {
-            var alpha = player.inv > 0 ? (Math.sin(elapsed * 22) > 0 ? 0.35 : 0.85) : 1;
+            var alpha = player.inv > 0 ? (reduced ? 0.65 : (Math.sin(elapsed * 22) > 0 ? 0.35 : 0.85)) : 1;
             var lean = player.moving ? Math.max(-1, Math.min(1, (player.vx * Math.cos(player.angle) + player.vy * Math.sin(player.angle)) / 218)) : 0;
             drawAntTop(player.x, player.y, player.angle, player.phase, false, alpha, 1.12, {
                 idle: !player.moving, lean: lean, startle: startleT > 0
             });
+            if (carrying) {
+                drawFood({
+                    x: player.x + Math.cos(player.angle) * 46,
+                    y: player.y + Math.sin(player.angle) * 46 - 8,
+                    kind: carrying.kind, seed: carrying.seed
+                });
+                var guideDx = nest.x - player.x, guideDy = nest.y - player.y;
+                var guideD = Math.sqrt(guideDx * guideDx + guideDy * guideDy);
+                if (guideD > 120) {
+                    ctx.save();
+                    ctx.fillStyle = 'rgba(253,230,138,.75)';
+                    for (var gd = 72; gd < Math.min(guideD - 58, 250); gd += 42) {
+                        var gx = player.x + guideDx / guideD * gd;
+                        var gy = player.y + guideDy / guideD * gd;
+                        var danger = pointInObstacle(gx, gy, 8) || zones.some(function (z) { return dist2(gx, gy, z.x, z.y) < z.r * z.r; });
+                        ctx.fillStyle = danger ? 'rgba(251,113,133,.95)' : 'rgba(253,230,138,.75)';
+                        ctx.globalAlpha = 0.85 - gd / 420;
+                        ctx.beginPath();
+                        ctx.arc(gx, gy, danger ? 5 : 4, 0, 6.29);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+            }
+        }
+        }
+        if (level === 8 && player && ['banner', 'playing', 'countdown', 'paused'].indexOf(state) >= 0) {
+            var nightG = ctx.createRadialGradient(player.x, player.y, 138, player.x, player.y, 385);
+            nightG.addColorStop(0, 'rgba(2,8,23,0)');
+            nightG.addColorStop(0.55, 'rgba(2,8,23,.38)');
+            nightG.addColorStop(1, 'rgba(2,8,23,.78)');
+            ctx.fillStyle = nightG;
+            ctx.fillRect(0, 0, W, H);
+            ctx.save();
+            ctx.fillStyle = 'rgba(253,230,138,.9)';
+            foods.forEach(function (f) {
+                if (!f.taken && f !== carrying) { ctx.beginPath(); ctx.arc(f.x, f.y - 20, 3.2, 0, 6.29); ctx.fill(); }
+            });
+            ctx.beginPath(); ctx.arc(nest.x, nest.y - 34, 4, 0, 6.29); ctx.fill();
+            zombies.forEach(function (z) {
+                var hx = z.x + Math.cos(z.angle) * 20;
+                var hy = z.y + Math.sin(z.angle) * 20 - 4;
+                var px = -Math.sin(z.angle) * 8;
+                var py = Math.cos(z.angle) * 8;
+                ctx.fillStyle = z.mode === 'chase' ? '#fca5a5' : '#d9f99d';
+                ctx.beginPath(); ctx.arc(hx + px, hy + py, 3.1, 0, 6.29); ctx.fill();
+                ctx.beginPath(); ctx.arc(hx - px, hy - py, 3.1, 0, 6.29); ctx.fill();
+                if (z.alertT > 0) {
+                    ctx.fillStyle = '#fde047';
+                    ctx.font = '900 30px Inter, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('!', z.x, z.y - 86);
+                }
+            });
+            if (queen && !queen.fallen) {
+                ctx.fillStyle = '#fca5a5';
+                ctx.beginPath(); ctx.arc(queen.x + Math.cos(queen.angle) * 38 - Math.sin(queen.angle) * 15, queen.y + Math.sin(queen.angle) * 38 + Math.cos(queen.angle) * 15, 4.5, 0, 6.29); ctx.fill();
+                ctx.beginPath(); ctx.arc(queen.x + Math.cos(queen.angle) * 38 + Math.sin(queen.angle) * 15, queen.y + Math.sin(queen.angle) * 38 - Math.cos(queen.angle) * 15, 4.5, 0, 6.29); ctx.fill();
+            }
+            ctx.restore();
         }
         particles.forEach(function (p) {
             ctx.globalAlpha = 1 - p.t / p.life;
@@ -1413,24 +1852,24 @@
         }
         ctx.restore();
 
-        if (['banner', 'playing', 'paused', 'leveldone', 'gameover', 'victory'].indexOf(state) >= 0) { drawHUD(); drawQueenBar(); }
-        if (state === 'playing' && level === 1 && levelT < 5) {
+        if (['banner', 'playing', 'countdown', 'paused', 'leveldone', 'gameover', 'victory'].indexOf(state) >= 0) { drawHUD(); drawQueenBar(); }
+        if (state === 'playing' && level === 1 && levelT < 7) {
             ctx.save();
-            ctx.globalAlpha = levelT > 4 ? 5 - levelT : 1;
+            ctx.globalAlpha = levelT > 6 ? 7 - levelT : 1;
             ctx.fillStyle = 'rgba(4,26,18,.78)';
             ctx.beginPath(); ctx.roundRect(W / 2 - 230, H - 64, 460, 44, 14); ctx.fill();
             ctx.fillStyle = '#f0fdf4';
             ctx.font = '600 16.5px Inter, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('🕹️ Drag to walk · collect the food · avoid the green zones', W / 2, H - 36);
+            ctx.fillText(touchUI && !expanded ? '🕹️ Carry food to the NEST · tap ⛶ to play bigger' : '🕹️ Pick up food · carry it to the NEST · avoid ☠️ zones', W / 2, H - 36);
             ctx.restore();
         }
 
         if (state === 'menu') {
-            ctx.fillStyle = 'rgba(3,20,14,.45)';
+            ctx.fillStyle = 'rgba(3,20,14,.88)';
             ctx.fillRect(0, 0, W, H);
-            drawAntTop(168, 252, 0.5, elapsed * 6, false, 1, 1.85, { idle: true });
-            drawAntTop(648, 258, Math.PI - 0.5, elapsed * 5, true, 1, 1.7, { idle: true });
+            drawAntTop(112, 468, 0.5, elapsed * 6, false, 1, 1.0, { idle: true });
+            drawAntTop(688, 468, Math.PI - 0.5, elapsed * 5, true, 1, 0.95, { idle: true });
             ctx.fillStyle = '#f0fdf4';
             ctx.textAlign = 'center';
             ctx.font = '700 54px Lora, serif';
@@ -1443,24 +1882,24 @@
             ctx.fillText('Guide Lina through the infected forest. 10 levels, one brave ant.', W / 2, 192);
             var by = 224;
             if (unlocked > 1) {
-                addButton(W / 2 - 140, by, 280, 54, '▶  Continue · Level ' + unlocked, function () { startRun(unlocked); }, true);
-                by += 66;
-                addButton(W / 2 - 140, by, 280, 48, '↻  New game', function () { state = 'story'; }, false);
+                addButton(W / 2 - 150, by, 300, 58, '▶  Continue · Level ' + unlocked, function () { startRun(unlocked); }, true);
+                by += 70;
+                addButton(W / 2 - 150, by, 300, 50, '↻  Play from level 1', function () { state = 'story'; }, false);
                 by += 60;
             } else {
-                addButton(W / 2 - 140, by, 280, 54, '▶  Play', function () { state = 'story'; }, true);
+                addButton(W / 2 - 150, by, 300, 58, '▶  Play', function () { state = 'story'; }, true);
                 by += 66;
             }
-            addButton(W / 2 - 140, by, 280, 48, '🗺️  Levels', function () { state = 'levels'; }, false);
+            addButton(W / 2 - 150, by, 300, 50, '🗺️  Levels', function () { state = 'levels'; }, false);
             by += 60;
-            addButton(W / 2 - 140, by, 136, 48, '⚙️ Settings', function () { state = 'settings'; }, false);
-            addButton(W / 2 + 4, by, 136, 48, '🏆 Stats', function () { state = 'stats'; }, false);
+            addButton(W / 2 - 150, by, 146, 50, '⚙️ Settings', function () { settingsFrom = 'menu'; state = 'settings'; }, false);
+            addButton(W / 2 + 4, by, 146, 50, '🏆 Stats', function () { state = 'stats'; }, false);
             by += 72;
             ctx.fillStyle = 'rgba(240,253,244,.8)';
             ctx.font = '600 15.5px Inter, sans-serif';
             ctx.fillText('⭐ ' + totalStars() + '/30    ·    Best score: ' + best + '    ·    ' + DIFF[settings.difficulty].label, W / 2, by);
         } else if (state === 'levels') {
-            ctx.fillStyle = 'rgba(3,20,14,.72)';
+            ctx.fillStyle = 'rgba(3,20,14,.88)';
             ctx.fillRect(0, 0, W, H);
             ctx.fillStyle = '#f0fdf4';
             ctx.textAlign = 'center';
@@ -1485,7 +1924,7 @@
                     ctx.fillStyle = '#f0fdf4';
                     ctx.font = '700 34px Lora, serif';
                     ctx.fillText(String(li + 1), cx + 66, cy + 48);
-                    ctx.font = '600 13.5px Inter, sans-serif';
+                    ctx.font = '600 12.5px Inter, sans-serif';
                     ctx.fillStyle = '#c9e8d2';
                     ctx.fillText(LEVELS[li].name, cx + 66, cy + 74);
                     ctx.font = '19px Inter, sans-serif';
@@ -1498,7 +1937,7 @@
                 } else {
                     ctx.font = '34px Inter, sans-serif';
                     ctx.fillText('🔒', cx + 66, cy + 62);
-                    ctx.font = '600 13.5px Inter, sans-serif';
+                    ctx.font = '600 12.5px Inter, sans-serif';
                     ctx.fillStyle = 'rgba(240,253,244,.55)';
                     ctx.fillText(LEVELS[li].name, cx + 66, cy + 96);
                 }
@@ -1506,7 +1945,7 @@
             }
             addButton(W / 2 - 110, 452, 220, 50, '←  Menu', function () { state = 'menu'; }, true);
         } else if (state === 'settings') {
-            panel('Settings', []);
+            panel('Settings', [], 430);
             var rows = [
                 { label: 'Sound', value: settings.sound ? '🔊 On' : '🔇 Off', fn: function () {
                     settings.sound = !settings.sound;
@@ -1521,27 +1960,34 @@
                     settings.calm = !settings.calm;
                     reduced = settings.calm || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                     saveAll();
+                } },
+                { label: 'Left-handed controls', value: settings.lefty ? 'On' : 'Off', fn: function () {
+                    settings.lefty = !settings.lefty;
+                    touchUISignature = '';
+                    saveAll();
                 } }
             ];
             rows.forEach(function (r, i) {
-                var ry = 196 + i * 66;
+                var ry = 182 + i * 58;
                 ctx.fillStyle = '#f0fdf4';
                 ctx.font = '600 19px Inter, sans-serif';
                 ctx.textAlign = 'left';
                 ctx.fillText(r.label, W / 2 - 220, ry + 32);
                 addButton(W / 2 + 60, ry, 170, 48, r.value, r.fn, false);
             });
-            addButton(W / 2 - 220, 196 + 3 * 66, 200, 48, '🗑️ Reset progress', function () { state = 'confirmreset'; }, false);
-            addButton(W / 2 + 20, 196 + 3 * 66, 210, 48, '←  Menu', function () { state = 'menu'; }, true);
+            addButton(W / 2 - 220, 426, 200, 48, '🗑️ Reset progress', function () { state = 'confirmreset'; }, false);
+            addButton(W / 2 + 20, 426, 210, 48, settingsFrom === 'pause' ? '←  Back' : '←  Menu', function () { state = settingsFrom === 'pause' ? 'paused' : 'menu'; }, true);
         } else if (state === 'confirmreset') {
             panel('Reset progress?', ['', 'Levels, stars, stats and achievements', 'will be erased. This cannot be undone.']);
             addButton(W / 2 - 220, 360, 200, 52, 'Yes, erase', function () {
-                unlocked = 1; best = 0; stars = {}; achievements = {};
+                unlocked = 1; best = 0; stars = {}; achievements = {}; bestTimes = {};
+                score = 0; scoreAtLevelStart = 0; level = 1; runStartLevel = 1;
                 stats = { food: 0, items: 0, sprints: 0, playTime: 0, completed: 0 };
                 try {
                     localStorage.removeItem('forager-unlocked');
                     localStorage.removeItem('forager-best');
                     localStorage.removeItem('forager-stars');
+                    localStorage.removeItem('forager-best-times');
                 } catch (e) {}
                 saveAll();
                 setupLevel(1);
@@ -1549,7 +1995,7 @@
             }, false);
             addButton(W / 2 + 20, 360, 200, 52, '←  Keep it', function () { state = 'settings'; }, true);
         } else if (state === 'stats') {
-            panel('Stats & achievements', [], 436);
+            panel('Stats & achievements', [], 452, 54);
             ctx.textAlign = 'left';
             ctx.font = '600 17.5px Inter, sans-serif';
             ctx.fillStyle = '#f0fdf4';
@@ -1570,82 +2016,142 @@
                 ctx.fillStyle = achievements[a.id] ? '#fde68a' : 'rgba(240,253,244,.42)';
                 ctx.fillText((achievements[a.id] ? '✓ ' : '🔒 ') + a.label, W / 2 - 240, 190 + 6 * 25 + 14 + i * 24);
             });
-            addButton(W / 2 - 110, 190 + 6 * 25 + 14 + 6 * 24 + 6, 220, 44, '←  Menu', function () { state = 'menu'; }, true);
+            addButton(W / 2 - 110, 448, 220, 44, '←  Menu', function () { state = 'menu'; }, true);
         } else if (state === 'story') {
             panel('Zombie Ant — The Forager', [
                 'Deep in the rainforest, a fungus turns ants into zombies.',
                 'You are Lina, the colony’s bravest forager,',
                 'and the little ones are hungry.',
                 '',
-                'Gather food across 10 levels — but never touch',
-                'the glowing infected zones, or the fungus will take you too.',
+                'Carry each piece of food back to the nest.',
+                'Heavy fruit is worth more — but it slows Lina down.',
                 '',
                 '🖱️ Drag to walk · Arrow keys or WASD also work',
-                '🍓 Collect all the food · ❤️ You have 3 hearts per level'
-            ]);
-            addButton(W / 2 - 130, 398, 260, 54, '▶  Start the story', function () { startRun(1); }, true);
+                '🍓 Deliver all the food · ❤️ 3 hearts per level',
+                '☠️ Never touch the glowing infected zones'
+            ], 452, 54);
+            addButton(W / 2 - 130, 392, 260, 50, '▶  Start the story', function () { startRun(1); }, true);
             if (unlocked > 1) {
-                addButton(W / 2 - 130, 462, 260, 46, 'Continue · Level ' + unlocked, function () { startRun(unlocked); }, false);
+                addButton(W / 2 - 130, 450, 260, 44, 'Continue · Level ' + unlocked, function () { startRun(unlocked); }, false);
             }
-            if (best > 0) {
+            if (best > 0 && unlocked <= 1) {
                 ctx.fillStyle = 'rgba(240,253,244,.75)';
                 ctx.font = '600 15px Inter, sans-serif';
                 ctx.textAlign = 'center';
-                ctx.fillText('Best score: ' + best + (totalStars() > 0 ? '   ·   ⭐ ' + totalStars() + '/30' : ''), W / 2, unlocked > 1 ? 534 : 492);
+                ctx.fillText('Best score: ' + best + (totalStars() > 0 ? '   ·   ⭐ ' + totalStars() + '/30' : ''), W / 2, 472);
             }
         } else if (state === 'banner') {
-            ctx.fillStyle = 'rgba(3,20,14,.55)';
+            ctx.fillStyle = 'rgba(3,20,14,.58)';
             ctx.fillRect(0, 0, W, H);
             ctx.fillStyle = '#f0fdf4';
             ctx.textAlign = 'center';
             ctx.font = '700 21px Inter, sans-serif';
-            ctx.fillText('LEVEL ' + level + ' OF 10', W / 2, H / 2 - 42);
+            ctx.fillText('LEVEL ' + level + ' OF 10', W / 2, H / 2 - 76);
             ctx.font = '700 46px Lora, serif';
-            ctx.fillText(LEVELS[level - 1].name, W / 2, H / 2 + 12);
+            ctx.fillText(LEVELS[level - 1].name, W / 2, H / 2 - 22);
             ctx.font = '400 18px Inter, sans-serif';
             ctx.fillStyle = '#c9e8d2';
-            ctx.fillText('Collect ' + LEVELS[level - 1].food + ' food · ' + LEVELS[level - 1].time + ' seconds', W / 2, H / 2 + 52);
+            ctx.fillText('Deliver ' + LEVELS[level - 1].food + ' food to the nest · ' + levelTimeTotal + ' seconds', W / 2, H / 2 + 18);
             ctx.font = '600 16.5px Inter, sans-serif';
             ctx.fillStyle = '#fde68a';
-            ctx.fillText('⭐ Finish   ⭐⭐ Fast   ⭐⭐⭐ No damage', W / 2, H / 2 + 86);
-            if (level === 2) {
-                ctx.fillStyle = '#bae6fd';
-                ctx.fillText('⚡ Tap the blue button to sprint away from zombies!', W / 2, H / 2 + 116);
+            ctx.fillText('⭐ Finish   ⭐⭐ Fast   ⭐⭐⭐ No damage', W / 2, H / 2 + 52);
+            var tips = {
+                1: '🧺 Pick up one food at a time and carry it home.',
+                2: '⚡ New: a wandering zombie. Tap ⚡ to sprint!',
+                3: '🔵 New: a patroller follows a route. Special items help you.',
+                4: '🔴 New: a chaser hunts you. Logs block everyone.',
+                5: 'Rocks and logs can break a zombie’s chase.',
+                6: '🟣 New: a guardian circles its infected zone.',
+                7: '☠️ In the Fungus Garden, infected zones breathe in and out.',
+                8: '🌙 Night forage: stay in Lina’s light and follow the food sparks.',
+                9: 'The infected heart is crowded — plan your route home.',
+                10: '👑 The Queen grows angrier as the harvest reaches the nest.'
+            };
+            ctx.fillStyle = '#bae6fd';
+            ctx.font = '600 17px Inter, sans-serif';
+            ctx.fillText(tips[level] || '', W / 2, H / 2 + 86);
+            if (items.length) {
+                var itemTips = {
+                    leaf: '🍃 Leaf: +1 heart (or +50 points).',
+                    crystal: '💎 Crystal: +100 points.',
+                    goldseed: '🌟 Golden seed: +150 points and +5 seconds.',
+                    water: '💧 Water drop: +8 seconds.'
+                };
+                ctx.fillStyle = '#bbf7d0';
+                var seenKinds = {};
+                var tipY = H / 2 + 114;
+                items.forEach(function (it) {
+                    if (seenKinds[it.kind]) return;
+                    seenKinds[it.kind] = true;
+                    ctx.fillText(itemTips[it.kind] || '', W / 2, tipY);
+                    tipY += 26;
+                });
             }
-            if (LEVELS[level - 1].boss) {
-                ctx.fillStyle = '#fca5a5';
-                ctx.fillText('👑 The Infected Queen guards the harvest. Gather it all!', W / 2, H / 2 + 116);
-            }
+            ctx.fillStyle = 'rgba(240,253,244,.82)';
+            ctx.font = '600 15.5px Inter, sans-serif';
+            ctx.fillText('Tap anywhere to start', W / 2, H / 2 + (items.length > 1 ? 174 : 148));
+            addButton(0, 0, W, H, '', function () { state = 'playing'; }, true);
+        } else if (state === 'countdown') {
+            ctx.fillStyle = 'rgba(3,20,14,.42)';
+            ctx.fillRect(0, 0, W, H);
+            ctx.fillStyle = '#f0fdf4';
+            ctx.textAlign = 'center';
+            ctx.font = '800 76px Lora, serif';
+            ctx.fillText(String(Math.max(1, Math.ceil(countdownT / 0.5))), W / 2, H / 2 + 18);
+            ctx.font = '600 18px Inter, sans-serif';
+            ctx.fillText('Get ready…', W / 2, H / 2 + 58);
         } else if (state === 'paused') {
-            panel('Paused', ['', 'Take a breath, little forager.', '']);
-            addButton(W / 2 - 120, 320, 240, 54, '▶  Keep playing', function () { state = 'playing'; }, true);
-            addButton(W / 2 - 120, 388, 240, 48, muted ? '🔇 Sound: off' : '🔊 Sound: on', function () {
+            panel('Paused', ['Take a breath, little forager.'], 452, 54, 440);
+            addButton(W / 2 - 140, 230, 280, 54, '▶  Keep playing', startCountdown, true);
+            addButton(W / 2 - 140, 296, 280, 48, muted ? '🔇 Sound: off' : '🔊 Sound: on', function () {
                 muted = !muted;
                 settings.sound = !muted;
                 saveAll();
             }, false);
-            addButton(W / 2 - 120, 446, 240, 44, '🏠  Menu', function () { state = 'menu'; }, false);
+            addButton(W / 2 - 140, 356, 280, 48, '⚙️  Settings', function () {
+                settingsFrom = 'pause';
+                state = 'settings';
+            }, false);
+            addButton(W / 2 - 140, 416, 280, 48, '🏠  Menu', function () { state = 'menu'; }, false);
         } else if (state === 'leveldone') {
-            panel('Level complete! 🎉', [
-                '',
-                'The colony eats tonight because of you, Lina.',
-                '',
-                'Score: ' + score
-            ]);
-            ctx.font = '44px Inter, sans-serif';
+            panel('Level complete! 🎉', [], 430);
             ctx.textAlign = 'center';
+            ctx.fillStyle = '#c9e8d2';
+            ctx.font = '400 17.5px Inter, sans-serif';
+            ctx.fillText('The colony eats tonight because of you, Lina.', W / 2, 196);
+            ctx.font = '42px Inter, sans-serif';
             var starStr = '';
             for (var si = 0; si < 3; si++) starStr += si < lastStars ? '⭐' : '☆';
-            ctx.fillText(starStr, W / 2, 338);
-            addButton(W / 2 - 130, 368, 260, 54, level >= 10 ? '🏆  Finish the story' : '▶  Next level', nextLevel, true);
+            ctx.fillText(starStr, W / 2, 242);
+            ctx.fillStyle = '#f0fdf4';
+            ctx.font = '600 17px Inter, sans-serif';
+            ctx.fillText('Score ' + score + '   ·   Time left ' + Math.ceil(timeLeft) + 's   ·   Hearts ' + hearts + '/3', W / 2, 278);
+            ctx.fillStyle = '#a7f3d0';
+            ctx.font = '600 15.5px Inter, sans-serif';
+            ctx.fillText((timeLeft >= levelTimeTotal * 0.35 ? '✓ Fast finish' : '☆ Fast finish') + '    ' + (!damageTaken ? '✓ No damage' : '☆ No damage') + (bestTimes[level] ? '    Best ' + bestTimes[level] + 's' : ''), W / 2, 306);
+            ctx.fillStyle = '#fde68a';
+            ctx.font = 'italic 600 15.5px Lora, serif';
+            var factWords = ('Real science: ' + FACTS[level - 1]).split(' ');
+            var factLines = [''];
+            factWords.forEach(function (word) {
+                var trial = factLines[factLines.length - 1] ? factLines[factLines.length - 1] + ' ' + word : word;
+                if (ctx.measureText(trial).width > 500 && factLines.length < 2) factLines.push(word);
+                else factLines[factLines.length - 1] = trial;
+            });
+            factLines.forEach(function (line, i) { ctx.fillText(line, W / 2, 336 + i * 22); });
+            addButton(W / 2 - 230, 382, 270, 54, level >= 10 ? '🏆  Finish the story' : '▶  Next level', nextLevel, true);
+            addButton(W / 2 + 55, 382, 175, 54, '↗  Share', shareScore, false);
         } else if (state === 'gameover') {
             panel('The fungus wins… 🍄', [
                 '',
                 hearts <= 0 ? 'Lina was caught by the infected forest.' : 'Time ran out, and the little ones wait.',
                 '',
                 'Score: ' + score + '   ·   Best: ' + best
-            ]);
+            ], 412);
             addButton(W / 2 - 130, 368, 260, 54, '↻  Try level ' + level + ' again', function () {
+                score = scoreAtLevelStart;
+                restoreAttempt();
+                snapshotAttempt();
                 setupLevel(level);
                 state = 'banner';
                 bannerT = 0;
@@ -1657,14 +2163,19 @@
                 'Ten levels, one brave forager.',
                 'Lina returns home a legend of the rainforest.',
                 '',
-                'Final score: ' + score + '   ·   Best: ' + best
-            ]);
-            addButton(W / 2 - 130, 380, 260, 54, '↻  Play again', function () { startRun(1); }, true);
-            addButton(W / 2 - 130, 444, 260, 46, '🏠  Menu', function () { state = 'menu'; }, false);
+                'Final score: ' + score + '   ·   Best: ' + best,
+                '⭐ ' + totalStars() + '/30 stars'
+            ], 430);
+            addButton(W / 2 - 230, 392, 220, 52, '↻  Play again', function () { startRun(1); }, true);
+            addButton(W / 2 + 5, 392, 225, 52, '↗  Share score', shareScore, false);
+            addButton(W / 2 - 150, 456, 300, 44, '📖  Read the real story', function () {
+                window.open('https://cur-olo.xyz/articles/nature/zombie-ants-fungus/', '_blank');
+            }, false);
         }
 
         if (state === 'playing' && !(expanded && touchUI)) {
             ctx.save();
+            if (!joy.active) { joy.bx = settings.lefty ? W - 96 : 96; joy.by = H - 128; }
             ctx.globalAlpha = joy.active ? 0.95 : 0.4;
             ctx.beginPath(); ctx.arc(joy.bx, joy.by, 54, 0, 6.29);
             ctx.fillStyle = 'rgba(6,32,22,.55)';
@@ -1677,7 +2188,7 @@
             ctx.fill();
             ctx.restore();
             ctx.save();
-            ctx.beginPath(); ctx.arc(SPRINT_BTN.x, SPRINT_BTN.y, SPRINT_BTN.r, 0, 6.29);
+            ctx.beginPath(); ctx.arc(sprintBtnPos().x, sprintBtnPos().y, sprintBtnPos().r, 0, 6.29);
             ctx.fillStyle = sprintT > 0 ? 'rgba(14,116,233,.9)' : 'rgba(8,47,73,.78)';
             ctx.fill();
             ctx.strokeStyle = 'rgba(186,230,253,.85)';
@@ -1685,22 +2196,26 @@
             ctx.stroke();
             if (sprintCd > 0 && sprintT <= 0) {
                 ctx.beginPath();
-                ctx.moveTo(SPRINT_BTN.x, SPRINT_BTN.y);
-                ctx.arc(SPRINT_BTN.x, SPRINT_BTN.y, SPRINT_BTN.r - 3, -Math.PI / 2, -Math.PI / 2 + (1 - sprintCd / 6) * 6.283);
+                ctx.moveTo(sprintBtnPos().x, sprintBtnPos().y);
+                ctx.arc(sprintBtnPos().x, sprintBtnPos().y, sprintBtnPos().r - 3, -Math.PI / 2, -Math.PI / 2 + (1 - sprintCd / 6) * 6.283);
                 ctx.closePath();
                 ctx.fillStyle = 'rgba(125,211,252,.4)';
                 ctx.fill();
             }
             ctx.font = '26px Inter, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('⚡', SPRINT_BTN.x, SPRINT_BTN.y + 9);
+            ctx.fillText('⚡', sprintBtnPos().x, sprintBtnPos().y + 9);
             ctx.restore();
         }
-        if (state === 'playing' || state === 'banner') {
-            addButton(W - 52, H - 52, 40, 40, state === 'playing' ? '⏸' : '▶', togglePause, false);
-            addButton(W - 100, H - 52, 40, 40, muted ? '🔇' : '🔊', function () { muted = !muted; }, false);
+        if (state === 'playing' || state === 'countdown') {
+            addButton(W - 60, H - 60, 52, 52, '⏸', togglePause, false);
+            addButton(W - 120, H - 60, 52, 52, muted ? '🔇' : '🔊', function () {
+                muted = !muted;
+                settings.sound = !muted;
+                saveAll();
+            }, false);
         }
-        addButton(W - 130, 0, 130, 150, '', toggleFullscreen, false);
+        addButton(W - 66, 64, 56, 56, '', toggleFullscreen, false);
         updateTouchUI();
         if (sprintEl && sprintEl.style.display !== 'none') {
             sprintEl.style.opacity = sprintCd > 0 && sprintT <= 0 ? '0.45' : '1';
@@ -1724,13 +2239,13 @@
             ctx.font = '700 17px Inter, sans-serif';
             var tw = ctx.measureText(toast.text).width + 44;
             ctx.fillStyle = 'rgba(69,45,3,.92)';
-            ctx.beginPath(); ctx.roundRect(W / 2 - tw / 2, 104, tw, 44, 14); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(W / 2 - tw / 2, 34, tw, 44, 14); ctx.fill();
             ctx.strokeStyle = 'rgba(253,224,71,.85)';
             ctx.lineWidth = 1.8;
             ctx.stroke();
             ctx.fillStyle = '#fef9c3';
             ctx.textAlign = 'center';
-            ctx.fillText(toast.text, W / 2, 132);
+            ctx.fillText(toast.text, W / 2, 62);
             ctx.restore();
         }
     }
