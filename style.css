@@ -5676,10 +5676,10 @@ body > .about-back-nav {
 
 /* ============================================================
    16 — MERGULHO NO OCEANO
-   Copied from the demo (section 16). Layered waves, light
-   rays and rising bubbles; the depth slider darkens the
-   water and swaps four depth zones down to the abyss.
-   Reduced-motion: no bubbles, waves/rays still, slider works.
+   Realistic animals per depth zone, drawn on canvas with a
+   slice-undulation swim; the depth slider darkens the water
+   and swaps four zones down to the abyss, each with a short
+   specimen card. Reduced-motion: still frame, slider works.
    ============================================================ */
 .mergulho {
     background: var(--color-surface);
@@ -5701,83 +5701,56 @@ body > .about-back-nav {
 }
 .ocean {
     position: relative;
-    height: 420px;
     border-radius: 28px;
     overflow: hidden;
     border: 1px solid var(--color-border);
     background: linear-gradient(180deg, #0e7fa8, #0a4a75 45%, #04182e);
 }
-.ocean-rays {
-    position: absolute;
-    inset: 0;
-    opacity: .5;
-    background: repeating-linear-gradient(102deg, transparent 0 54px, rgba(184,246,255,.13) 54px 78px, transparent 78px 140px);
-    animation: raysMove 7s ease-in-out infinite alternate;
+.ocean-canvas {
+    display: block;
+    width: 100%;
+    height: clamp(320px, 48vw, 460px);
 }
-@keyframes raysMove {
-    from { transform: translateX(-24px); }
-    to { transform: translateX(24px); }
-}
-.ocean-cap {
+.ocean-card {
     position: absolute;
     left: 26px;
-    top: 28px;
+    bottom: 24px;
     z-index: 3;
-    max-width: 420px;
+    width: min(340px, 42%);
+    background: rgba(4, 22, 42, .72);
+    border: 1px solid rgba(160, 215, 250, .35);
+    border-radius: 16px;
+    padding: 14px 16px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: opacity .3s ease, transform .3s ease;
+}
+.ocean-card.swap {
+    opacity: 0;
+    transform: translateY(8px);
+}
+.ocean-card-name {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.15;
     color: #F2F4FF;
 }
-.ocean-cap h3 {
-    font-family: var(--font-serif);
-    font-size: clamp(26px, 5vw, 40px);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.15;
-    margin: 0;
-}
-.ocean-cap p {
+.ocean-card-range {
     font-family: var(--font-sans);
-    color: rgba(242,244,255,.85);
-    margin: 8px 0 0;
-    font-size: 15px;
-    line-height: 1.55;
+    color: #2dd4d8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    margin: 4px 0 6px;
 }
-.wave-layer {
-    position: absolute;
-    left: 0;
-    width: 200%;
-    bottom: -8px;
-    will-change: transform;
-}
-.wave-layer svg {
-    width: 100%;
-    display: block;
-}
-.wave-layer.w1 {
-    animation: waveSlide 9s linear infinite;
-    opacity: .55;
-}
-.wave-layer.w2 {
-    animation: waveSlide 6s linear infinite reverse;
-    opacity: .8;
-    bottom: -22px;
-}
-.wave-layer.w3 {
-    animation: waveSlide 13s linear infinite;
-    bottom: -40px;
-}
-@keyframes waveSlide {
-    to { transform: translateX(-50%); }
-}
-.o-bubble {
-    position: absolute;
-    bottom: -24px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.85), rgba(184,246,255,.2) 62%, transparent);
-    border: 1px solid rgba(184,246,255,.5);
-    animation: riseUp linear infinite;
-}
-@keyframes riseUp {
-    to { transform: translateY(-470px) translateX(14px); }
+.ocean-card-fact {
+    font-family: var(--font-sans);
+    color: #d9eaf8;
+    font-size: 14.5px;
+    line-height: 1.5;
+    margin: 0;
 }
 .depth-bar {
     display: flex;
@@ -5817,9 +5790,25 @@ body > .about-back-nav {
     margin: 0;
 }
 @media (prefers-reduced-motion: reduce) {
-    .ocean-rays,
-    .wave-layer {
-        animation: none;
+    .ocean-card {
+        transition: none;
+    }
+}
+@media (max-width: 700px) {
+    .ocean-canvas {
+        height: 300px;
+    }
+    .ocean-cap {
+        left: 18px;
+        top: 18px;
+        max-width: 86%;
+    }
+    .ocean-card {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        width: auto;
+        margin: 0 14px 14px;
     }
 }
 @media (max-width: 560px) {
