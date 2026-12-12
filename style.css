@@ -6621,3 +6621,11 @@ body:has(.game-page-wrap.expandido) > main {
 /* Contact: o texto do botão principal tem de vencer a cor dos links da policy */
 .policy-content a.contact-btn { color: #fff; text-decoration: none; }
 .policy-content a.contact-btn-ghost { color: var(--color-primary); }
+
+/* ===== Páginas obrigatórias: botão de tema + marca CurOLO (2026-12-12) ===== */
+.policy-header-content { justify-content: space-between; }
+.about-back-nav { justify-content: space-between; }
+.policy-theme-toggle { min-width: 44px; min-height: 44px; padding: 10px; color: var(--color-text-muted); }
+.policy-theme-toggle:hover { color: var(--color-primary); }
+/* A marca escreve-se CurOLO — nunca em maiúsculas corridas */
+.policy-label, .about-eyebrow { text-transform: none; letter-spacing: 0.08em; }
