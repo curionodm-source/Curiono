@@ -262,7 +262,7 @@ function initQuickQuiz() {
 
             // Adiciona o botão Try Again se errar
             if (!isCorrect) {
-                feedbackHTML += `<button class="quiz-try-again-btn">Try Again</button>`;
+                feedbackHTML += `<button class="quiz-try-again-btn">Try again</button>`;
             }
 
             // Mostrar feedback

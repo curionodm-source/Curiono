@@ -8,7 +8,7 @@ function getCurrentLang() {
 }
 
 const uiTexts = {
-    en: { listenWord: "🔊 Listen word", listenText: "🔊 Listen text", readMore: "📖 Read more about", close: "Close" },
+    en: { listenWord: "🔊 Hear the word", listenText: "🔊 Hear the text", readMore: "📖 Read more about", close: "Close" },
     pt: { listenWord: "🔊 Ouvir palavra", listenText: "🔊 Ouvir texto", readMore: "📖 Ler mais sobre", close: "Fechar" }
 };
 

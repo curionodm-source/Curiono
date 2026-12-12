@@ -32,7 +32,7 @@ const curOLOComponentsData = {
             {
                 title: "What Can Evolution Change?",
                 category: "Science",
-                description: "Explore how natural selection, genetic change and environmental pressure can reshape living organisms.",
+                description: "Explore how natural selection, genetic change, and environmental pressure can reshape living organisms.",
                 url: ""  // Deixe vazio até criar o artigo
             },
             {

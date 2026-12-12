@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <!-- CONTAINER DIREITO: Mini Games + Lua/Sol -->
                 <div class="article-header-right">
                     <a href="${prefix}games/" class="icon-btn games-header-btn" aria-label="Mini games" title="Mini games">🎮</a>
-                    <button class="theme-toggle" id="themeToggle" aria-label="Switch mode" title="Switch mode">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme">
                         <span class="theme-icon moon-icon" aria-hidden="true">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // 3. ATIVAÇÃO DO BOTÃO DE TEMA[cite: 2]
+    // 3. ATIVAÇÃO DO BOTÃO DE TEMA
     const themeToggle = document.getElementById('themeToggle');
     if (themeToggle) {
         const moonIcon = themeToggle.querySelector('.moon-icon');
@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="game-suggestion-text">
                     <p class="game-suggestion-label">🎮 CurOLO Mini Games</p>
                     <h3>Take a playful break</h3>
-                    <p>Small games inspired by our stories — starting with the zombie ant.</p>
+                    <p>Small games inspired by our stories — starting with Zombie Ant.</p>
                 </div>
                 <a class="game-btn" href="${prefix}games/">See games →</a>
             </aside>`;
