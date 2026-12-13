@@ -1752,16 +1752,43 @@
         ctx.beginPath(); ctx.roundRect(W / 2 - 36, 70, 212 * frac, 13, 6.5); ctx.fill();
     }
 
+    function menuVeil() {
+        var g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, 'rgba(3,18,10,.34)');
+        g.addColorStop(1, 'rgba(3,18,10,.66)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+    }
+
     function drawButton(b) {
         if (!b.label) return;
         ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,.45)';
+        ctx.shadowBlur = 14;
+        ctx.shadowOffsetY = 5;
         ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w, b.h, 16);
-        ctx.fillStyle = b.primary ? '#16a34a' : 'rgba(255,255,255,.20)';
+        if (b.primary) {
+            var bg = ctx.createLinearGradient(0, b.y, 0, b.y + b.h);
+            bg.addColorStop(0, '#34d399');
+            bg.addColorStop(1, '#16a34a');
+            ctx.fillStyle = bg;
+        } else {
+            ctx.fillStyle = 'rgba(10,34,20,.66)';
+        }
         ctx.fill();
-        ctx.strokeStyle = b.primary ? 'rgba(187,247,208,.8)' : 'rgba(255,255,255,.3)';
+        ctx.shadowColor = 'transparent';
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+        if (b.primary) {
+            ctx.beginPath(); ctx.roundRect(b.x + 2, b.y + 2, b.w - 4, b.h / 2 - 2, 14);
+            ctx.fillStyle = 'rgba(255,255,255,.20)';
+            ctx.fill();
+        }
+        ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w, b.h, 16);
+        ctx.strokeStyle = b.primary ? 'rgba(220,255,232,.85)' : 'rgba(167,243,208,.45)';
         ctx.lineWidth = 1.6;
         ctx.stroke();
-        ctx.fillStyle = '#f0fdf4';
+        ctx.fillStyle = b.primary ? '#04170b' : '#eaffef';
         ctx.font = '700 19px Inter, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(b.label, b.x + b.w / 2, b.y + b.h / 2 + 6.5);
@@ -1771,14 +1798,19 @@
     function panel(title, lines, height, top, width) {
         top = top || 96;
         width = width || 580;
-        ctx.fillStyle = 'rgba(3,20,14,.78)';
-        ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = 'rgba(10,42,28,.96)';
+        menuVeil();
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,.5)';
+        ctx.shadowBlur = 26;
+        ctx.shadowOffsetY = 10;
+        ctx.fillStyle = 'rgba(8,38,22,.82)';
         ctx.beginPath(); ctx.roundRect(W / 2 - width / 2, top, width, height || 368, 26); ctx.fill();
-        ctx.strokeStyle = 'rgba(134,239,172,.35)';
-        ctx.lineWidth = 1.6;
+        ctx.restore();
+        ctx.beginPath(); ctx.roundRect(W / 2 - width / 2, top, width, height || 368, 26);
+        ctx.strokeStyle = 'rgba(167,243,208,.45)';
+        ctx.lineWidth = 1.8;
         ctx.stroke();
-        ctx.fillStyle = '#f0fdf4';
+        ctx.fillStyle = '#fff8ea';
         ctx.font = '700 34px Lora, serif';
         ctx.textAlign = 'center';
         ctx.fillText(title, W / 2, top + 62);
@@ -1988,14 +2020,18 @@
         }
 
         if (state === 'menu') {
-            ctx.fillStyle = 'rgba(3,20,14,.88)';
-            ctx.fillRect(0, 0, W, H);
+            menuVeil();
             drawAntTop(112, 468, 0.5, elapsed * 6, false, 1, 1.0, { idle: true });
             drawAntTop(688, 468, Math.PI - 0.5, elapsed * 5, true, 1, 0.95, { idle: true });
-            ctx.fillStyle = '#f0fdf4';
+            ctx.fillStyle = '#fff8ea';
             ctx.textAlign = 'center';
             ctx.font = '700 54px Lora, serif';
+            ctx.save();
+            ctx.shadowColor = 'rgba(0,0,0,.75)';
+            ctx.shadowBlur = 18;
+            ctx.shadowOffsetY = 3;
             ctx.fillText('Zombie Ant', W / 2, 118);
+            ctx.restore();
             ctx.font = 'italic 600 30px Lora, serif';
             ctx.fillStyle = '#86efac';
             ctx.fillText('— The Forager —', W / 2, 158);
@@ -2017,13 +2053,12 @@
             addButton(W / 2 - 150, by, 146, 50, '⚙️ Settings', function () { settingsFrom = 'menu'; state = 'settings'; }, false);
             addButton(W / 2 + 4, by, 146, 50, '🏆 Stats', function () { state = 'stats'; }, false);
             by += 72;
-            ctx.fillStyle = 'rgba(240,253,244,.8)';
+            ctx.fillStyle = '#ffe9a8';
             ctx.font = '600 15.5px Inter, sans-serif';
             ctx.fillText('⭐ ' + totalStars() + '/30    ·    Best score: ' + best + '    ·    ' + DIFF[settings.difficulty].label, W / 2, by);
         } else if (state === 'levels') {
-            ctx.fillStyle = 'rgba(3,20,14,.88)';
-            ctx.fillRect(0, 0, W, H);
-            ctx.fillStyle = '#f0fdf4';
+            menuVeil();
+            ctx.fillStyle = '#fff8ea';
             ctx.textAlign = 'center';
             ctx.font = '700 38px Lora, serif';
             ctx.fillText('Choose a level', W / 2, 84);
@@ -2036,9 +2071,9 @@
                 var isUnlocked = li + 1 <= unlocked;
                 ctx.save();
                 ctx.beginPath(); ctx.roundRect(cx, cy, 132, 132, 20);
-                ctx.fillStyle = isUnlocked ? 'rgba(22,101,52,.92)' : 'rgba(30,41,35,.92)';
+                ctx.fillStyle = isUnlocked ? 'rgba(10,34,20,.68)' : 'rgba(12,20,16,.72)';
                 ctx.fill();
-                ctx.strokeStyle = isUnlocked ? 'rgba(134,239,172,.7)' : 'rgba(255,255,255,.18)';
+                ctx.strokeStyle = isUnlocked ? 'rgba(167,243,208,.55)' : 'rgba(255,255,255,.16)';
                 ctx.lineWidth = 1.8;
                 ctx.stroke();
                 ctx.textAlign = 'center';
