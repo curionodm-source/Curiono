@@ -194,39 +194,9 @@
   }
  ],
  "history/the-real-story-of-the-spartans": [
-  {
-   "q": "At what age did Spartan boys enter the agoge, the state-sponsored training system?",
-   "opts": [
-    "Five years old",
-    "Seven years old",
-    "Twelve years old",
-    "Sixteen years old"
-   ],
-   "ok": 1,
-   "feed": "Spartan boys began military training at age seven, entering the agoge and being raised communally."
-  },
-  {
-   "q": "How was Sparta governed, according to the article?",
-   "opts": [
-    "By a single king with absolute power",
-    "By an elected assembly with no kings",
-    "By two kings, a council of elders, and elected officials",
-    "By priests chosen from the military"
-   ],
-   "ok": 2,
-   "feed": "Sparta had two kings plus the gerousia, a council of elders, and ephors, or overseers, providing checks and balances."
-  },
-  {
-   "q": "Which freedom did Spartan women have that was unusual in ancient Greece?",
-   "opts": [
-    "They could own property and run businesses",
-    "They could serve as soldiers in the phalanx",
-    "They could vote to choose both kings",
-    "They could lead Sparta's armies in battle"
-   ],
-   "ok": 0,
-   "feed": "Spartan women could own property, run businesses, manage estates, and were educated in reading, writing, and athletics."
-  }
+  {"q":"At what age did Spartan citizen boys enter the agoge?","opts":["Five","About seven","Twelve","Sixteen"],"ok":1,"feed":"Boys entered the agoge at about seven."},
+  {"q":"Who farmed the land so Spartan citizens could train for war?","opts":["Athenians","Helots","Roman slaves","Persian merchants"],"ok":1,"feed":"Helots farmed the land and handed over part of the harvest."},
+  {"q":"What is the truth about the 300 at Thermopylae?","opts":["They fought completely alone","They were part of a larger Greek force","They defeated Persia alone","They never existed"],"ok":1,"feed":"The 300 Spartans fought with thousands of Greek allies at first."}
  ],
  "mysteries/bermuda-triangle-myth-or-reality": [
   {"q":"What does NOAA say about disappearances in the Bermuda Triangle?","opts":["They happen more often than anywhere else","There is no evidence they happen more often than in other busy ocean areas","Aliens are the likely cause","Official maps mark the Triangle"],"ok":1,"feed":"NOAA says there is no evidence of a higher rate than in other large, well-traveled ocean areas."},
