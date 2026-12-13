@@ -379,39 +379,9 @@
   }
  ],
  "nature/zombie-ants-fungus": [
-  {
-   "q": "According to the article, how does the fungus take control of the ant?",
-   "opts": [
-    "It destroys the ant's brain and replaces it",
-    "It surrounds and penetrates the ant's muscle fibers, cutting off the brain's connection to them",
-    "It blocks the ant's eyes so it cannot find its colony",
-    "It grows inside the ant's jaw only"
-   ],
-   "ok": 1,
-   "feed": "Penn State imaging showed the fungus creates a 3D network around the muscle fibers rather than attacking the brain."
-  },
-  {
-   "q": "Where and when does the infected ant perform the \"death grip\"?",
-   "opts": [
-    "On the forest floor at dawn",
-    "At the top of the tallest tree at midnight",
-    "Inside its colony, whenever it returns",
-    "About 25 centimeters up a plant stem, precisely at solar noon"
-   ],
-   "ok": 3,
-   "feed": "The ant climbs about 25 centimeters up a stem and bites a leaf vein precisely at solar noon."
-  },
-  {
-   "q": "What ecological role does the article say this parasite plays?",
-   "opts": [
-    "It prevents any single ant species from dominating the rainforest",
-    "It helps ants find food more efficiently",
-    "It fertilizes plants so they grow taller",
-    "It protects colonies from other fungi"
-   ],
-   "ok": 0,
-   "feed": "The fungus helps maintain balance by preventing any single ant species from dominating the ecosystem."
-  }
+  {"q":"What surprising thing did imaging show about the fungus?","opts":["It replaces the brain","It surrounds muscles and does not invade the brain","It only grows on leaves","It makes ants fly"],"ok":1,"feed":"Fungal networks surround muscle fibers while the brain is not invaded."},
+  {"q":"Why does the ant die attached to a leaf?","opts":["To hide from rain only","So the fungus can grow and release spores in a good place","To feed the colony","To sleep safely"],"ok":1,"feed":"The leaf position helps the fungus grow and spread spores."},
+  {"q":"Can this fungus control humans?","opts":["Yes, proven","No evidence; it is specialized for particular insects","Only at night","Only in rainforests"],"ok":1,"feed":"There is no evidence it can infect or control humans."}
  ],
  "science/fish-with-no-red-blood": [
   {
