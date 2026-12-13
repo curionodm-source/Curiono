@@ -6462,3 +6462,13 @@ a.footer-logo{text-decoration:none;color:inherit}
 .aq-feed .aq-mark-no{color:#e0655a}
 .curolo-toast.has-link{white-space:nowrap;max-width:calc(100vw - 24px);box-sizing:border-box;padding:11px 16px}
 .curolo-toast-link{white-space:nowrap}
+
+/* b6: guardados junto ao Games (hambúrguer e topo), fora do rodapé */
+.nav-explore-row{display:inline-flex;align-items:center;gap:10px}
+.nav-saved-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:50%;border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text);text-decoration:none;transition:border-color .2s ease,color .2s ease}
+.nav-saved-icon:hover{color:var(--color-primary);border-color:var(--color-primary)}
+.nav-saved-icon .curolo-inline-icon{width:19px;height:19px;margin-right:0;vertical-align:middle}
+@media (max-width:768px){
+  .nav .nav-explore-row{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:6px;padding-top:14px;border-top:1px solid var(--color-border)}
+  .nav .nav-explore-row .nav-games-link{margin-top:0;padding-top:0;border-top:none}
+}
