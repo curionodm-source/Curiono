@@ -1,6 +1,171 @@
 // =========================================================================
-// MOTOR DO DICIONÁRIO INTELIGENTE (COM POSICIONAMENTO INTELIGENTE PARA MOBILE)
+// MOTOR DO DICIONÁRIO CurOLO (limpeza completa, 2026-12-13)
+// - 5-6 palavras difíceis por artigo (seleção abaixo, artigo a artigo);
+//   nunca correspondência global, por isso "tell" (dizer) já não abre a
+//   definição arqueológica fora do artigo de Göbekli Tepe.
+// - Sublinha apenas a PRIMEIRA ocorrência de cada palavra no artigo.
+// - Ignora títulos, links, fontes, legendas de fotos e caixas de comparação.
+// - Palavras focáveis por teclado (Tab + Enter/Espaço, Escape fecha).
+// - Posicionamento do pop-up: correção móvel publicada em 2026-12-13.
 // =========================================================================
+
+const curOLODictionarySelection = {
+    "gobekli-tepe-first-temple": [
+        "pre-pottery neolithic",
+        "tell",
+        "anthropomorphic",
+        "relief",
+        "domestication",
+        "backfill"
+    ],
+    "the-code-that-changed-humanity": [
+        "cuneiform",
+        "hieroglyphs",
+        "logographic",
+        "syllabic",
+        "movable type",
+        "Unicode"
+    ],
+    "curiosity-of-the-day": [
+        "necropolis",
+        "cartouche",
+        "antechamber",
+        "gilded",
+        "sarcophagus"
+    ],
+    "how-were-the-pyramids-really-built": [
+        "quarry",
+        "casing",
+        "papyrus",
+        "sledge",
+        "friction"
+    ],
+    "machu-picchu-lost-city-of-the-incas": [
+        "retainer",
+        "radiocarbon dating",
+        "ashlar",
+        "masonry",
+        "trapezoidal",
+        "drainage"
+    ],
+    "the-hidden-world-beneath-the-pyramid-of-the-sun": [
+        "mesoamerica",
+        "talud-tablero",
+        "chicomoztoc",
+        "radiocarbon dating",
+        "termination ritual",
+        "adosada platform"
+    ],
+    "the-lost-library-of-alexandria": [
+        "mouseion",
+        "papyrus",
+        "scroll",
+        "patronage",
+        "serapeum"
+    ],
+    "the-real-story-of-the-spartans": [
+        "helot",
+        "perioeci",
+        "agoge",
+        "laconic",
+        "hoplite"
+    ],
+    "bermuda-triangle-myth-or-reality": [
+        "vortex",
+        "supernatural",
+        "wreckage",
+        "methane",
+        "navigation"
+    ],
+    "easter-island-moai-mystery": [
+        "ahu",
+        "pukao",
+        "tuff",
+        "mana",
+        "lithic mulching"
+    ],
+    "the-wow-signal-mystery": [
+        "narrowband",
+        "hydrogen line",
+        "interference",
+        "technosignature",
+        "magnetar",
+        "maser"
+    ],
+    "bizarre-animal-facts": [
+        "cryoprotectant",
+        "hemocyanin",
+        "cavitation",
+        "nerve net",
+        "carotenoid"
+    ],
+    "immortal-jellyfish-turritopsis": [
+        "medusa",
+        "polyp",
+        "transdifferentiation",
+        "hydrozoan",
+        "ballast water",
+        "telomere"
+    ],
+    "tardigrades-nature-survivors": [
+        "tardigrade",
+        "tun",
+        "cryptobiosis",
+        "anhydrobiosis",
+        "metabolism"
+    ],
+    "zombie-ants-fungus": [
+        "spore",
+        "Ophiocordyceps",
+        "parasite",
+        "social immunity",
+        "extended phenotype"
+    ],
+    "fish-with-no-red-blood": [
+        "hemoglobin",
+        "erythrocyte",
+        "notothenioid",
+        "antifreeze glycoprotein",
+        "pseudogene",
+        "myoglobin"
+    ],
+    "what-would-happen-if-you-walked-on-the-moon": [
+        "inertia",
+        "regolith",
+        "exosphere",
+        "pressurized",
+        "micrometeoroid"
+    ],
+    "why-earth-is-the-only-known-planet-with-life": [
+        "habitable zone",
+        "exoplanet",
+        "transit",
+        "spectrum",
+        "biosignature"
+    ],
+    "crispr-the-gene-revolution": [
+        "genome",
+        "guide RNA",
+        "Cas9",
+        "off-target",
+        "somatic",
+        "germline"
+    ],
+    "dna-data-storage": [
+        "synthetic DNA",
+        "oligonucleotide",
+        "primer",
+        "sequencer",
+        "error correction"
+    ],
+    "living-brain-biocomputers": [
+        "neuron",
+        "electrode",
+        "organoid",
+        "stem cell",
+        "consciousness"
+    ]
+};
 
 function getCurrentLang() {
     const pageLang = document.documentElement.lang || navigator.language || 'en';
@@ -8,9 +173,27 @@ function getCurrentLang() {
 }
 
 const uiTexts = {
-    en: { listenWord: "🔊 Hear the word", listenText: "🔊 Hear the text", readMore: "📖 Read more about", close: "Close" },
-    pt: { listenWord: "🔊 Ouvir palavra", listenText: "🔊 Ouvir texto", readMore: "📖 Ler mais sobre", close: "Fechar" }
+    en: { listenWord: "🔊 Hear the word", listenText: "🔊 Hear the text", readMore: "📖 Read more about", close: "Close", compare: "Think of it like this:", definitionOf: "Definition of" },
+    pt: { listenWord: "🔊 Ouvir palavra", listenText: "🔊 Ouvir texto", readMore: "📖 Ler mais sobre", close: "Fechar", compare: "Pensa nisto como:", definitionOf: "Definição de" }
 };
+
+function dictionarySlug(articleBody) {
+    if (articleBody.dataset && articleBody.dataset.dictionaryArticle) {
+        return articleBody.dataset.dictionaryArticle;
+    }
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    let slug = parts[parts.length - 1] || '';
+    if (slug === 'index.html') slug = parts[parts.length - 2] || '';
+    return slug;
+}
+
+function markTerm(element, key, lang) {
+    element.classList.add('smart-term');
+    element.dataset.key = key;
+    element.setAttribute('tabindex', '0');
+    element.setAttribute('role', 'button');
+    element.setAttribute('aria-label', uiTexts[lang].definitionOf + ' ' + key);
+}
 
 function initDictionary() {
     if (typeof curOLODictionary === 'undefined') return;
@@ -22,70 +205,76 @@ function initDictionary() {
         document.body.appendChild(popup);
     }
 
-    const articleBody = document.querySelector('.article-body');
-    if (articleBody) {
-        
-        // ESCUDO DE PROTEÇÃO: Ignora títulos, links e referências
+    const lang = getCurrentLang();
+    document.querySelectorAll('.article-body').forEach(articleBody => {
+        const selectedKeys = (curOLODictionarySelection[dictionarySlug(articleBody)] || [])
+            .filter(key => curOLODictionary[key]);
+        if (!selectedKeys.length) return;
+
+        // ESCUDO DE PROTEÇÃO: ignora títulos, links, fontes, legendas e
+        // caixas de comparação; a palavra é sublinhada no texto corrido.
         const ignoreSelectors = [
-            'a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 
-            'button', 'script', 'style', 'noscript', 
+            'a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+            'button', 'script', 'style', 'noscript', 'figcaption',
             '.article-title', '.article-subtitle', '.article-section-heading',
             '.article-category', '.article-sources', '.article-sources-list',
-            '.dict-popup', '.smart-term'
+            '.article-compare', '.dict-popup', '.smart-term'
         ];
 
         const walker = document.createTreeWalker(articleBody, NodeFilter.SHOW_TEXT, null, false);
         const textNodes = [];
         let node;
-
         while (node = walker.nextNode()) {
-            const parent = node.parentNode;
-            const shouldIgnore = ignoreSelectors.some(selector => parent.closest(selector));
-            if (shouldIgnore) continue;
-            
-            if (node.nodeValue.trim() !== '') {
-                textNodes.push(node);
-            }
+            if (node.nodeValue.trim() !== '') textNodes.push(node);
         }
 
-        // MAPEAMENTO DE VARIAÇÕES (Plurais, Feminino, etc.)
-        const wordMap = {}; 
-        for (const mainKey in curOLODictionary) {
+        // Só as palavras escolhidas para ESTE artigo (e as suas variantes)
+        const wordMap = {};
+        selectedKeys.forEach(mainKey => {
             wordMap[mainKey.toLowerCase()] = mainKey;
-            
-            if (curOLODictionary[mainKey].aliases) {
-                curOLODictionary[mainKey].aliases.forEach(alias => {
-                    wordMap[alias.toLowerCase()] = mainKey;
-                });
-            }
-        }
-
+            (curOLODictionary[mainKey].aliases || []).forEach(alias => {
+                wordMap[alias.toLowerCase()] = mainKey;
+            });
+        });
         const allSearchTerms = Object.keys(wordMap).sort((a, b) => b.length - a.length);
         const escapeRegExp = (string) => string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const regexPattern = `\\b(${allSearchTerms.map(escapeRegExp).join('|')})\\b`;
-        const masterRegex = new RegExp(regexPattern, 'gi');
+        const masterRegex = new RegExp(`\\b(${allSearchTerms.map(escapeRegExp).join('|')})\\b`, 'gi');
 
-        // APLICAÇÃO PERFEITA NO TEXTO CORRIDO
+        // Apenas a PRIMEIRA ocorrência de cada palavra é sublinhada.
+        const seen = new Set();
         textNodes.forEach(textNode => {
+            const parent = textNode.parentNode;
+            if (!parent || !parent.closest) return;
+            if (ignoreSelectors.some(selector => parent.closest(selector))) return;
+
+            // Palavras marcadas à mão no HTML (class="dict-term"): só contam
+            // se estiverem na seleção deste artigo e forem a 1ª ocorrência.
+            const manual = parent.closest('.dict-term');
+            if (manual) {
+                const key = manual.dataset.term;
+                if (selectedKeys.includes(key) && !seen.has(key)) {
+                    seen.add(key);
+                    markTerm(manual, key, lang);
+                }
+                return;
+            }
+
             const originalText = textNode.nodeValue;
-            
             const newHtml = originalText.replace(masterRegex, (match) => {
-                const lowerMatch = match.toLowerCase();
-                const mainKey = wordMap[lowerMatch];
-                
-                if (mainKey) {
-                    return `<span class="smart-term" data-key="${mainKey}">${match}</span>`;
+                const mainKey = wordMap[match.toLowerCase()];
+                if (mainKey && !seen.has(mainKey)) {
+                    seen.add(mainKey);
+                    return `<span class="smart-term" data-key="${mainKey}" tabindex="0" role="button" aria-label="${uiTexts[lang].definitionOf} ${mainKey}">${match}</span>`;
                 }
                 return match;
             });
-
             if (newHtml !== originalText) {
                 const template = document.createElement('template');
                 template.innerHTML = newHtml;
                 textNode.parentNode.replaceChild(template.content, textNode);
             }
         });
-    }
+    });
 
     // ---------------------------------------------------------------------
     // POSICIONAMENTO DO POP-UP (corrigido 2026-12-13)
@@ -186,6 +375,7 @@ function initDictionary() {
                 <div class="dict-phonetic">${data.phonetic}</div>
                 <div class="dict-pos">${data.pos}</div>
                 <p class="dict-definition">${data.definition}</p>
+                ${data.compare ? `<p class="dict-compare" style="border-left:3px solid #64ffda;padding-left:.6rem;margin:.6rem 0;font-style:italic;opacity:.92"><strong style="font-style:normal">${ui.compare}</strong> ${data.compare}</p>` : ''}
                 <div class="dict-more-container">
                     <button class="dict-more-toggle">
                         <span>${ui.readMore} ${key}</span>
@@ -205,6 +395,8 @@ function initDictionary() {
             }
 
             currentTerm = termElement;
+            popup.setAttribute('role', 'dialog');
+            popup.setAttribute('aria-label', ui.definitionOf + ' ' + key);
             popup.classList.add('is-active');
             positionPopup();
         }
@@ -224,10 +416,17 @@ function initDictionary() {
         }
     });
 
-    // Fechar com Escape (computador)
+    // Teclado: Enter/Espaço abre a palavra focada; Escape fecha e
+    // devolve o foco à palavra.
     document.addEventListener('keydown', function(e) {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.smart-term')) {
+            e.preventDefault();
+            e.target.closest('.smart-term').click();
+        }
         if (e.key === 'Escape' && popup.classList.contains('is-active')) {
+            const term = currentTerm;
             closePopup();
+            if (term) term.focus();
         }
     });
 
@@ -298,7 +497,7 @@ function playWordAudio(wordKey) {
     if (data.audioSrc && data.audioSrc.trim() !== "") {
         new Audio(data.audioSrc).play().catch(err => console.log("Erro áudio:", err));
     } else {
-        speakWithBestVoice(wordKey, lang);
+        speakWithBestVoice(wordKey === 'Cas9' ? 'Cas nine' : wordKey, lang);
     }
 }
 
@@ -309,7 +508,7 @@ function playTextAudio(wordKey) {
     if (data.audioSrc && data.audioSrc.trim() !== "") {
         new Audio(data.audioSrc).play().catch(err => console.log("Erro áudio:", err));
     } else {
-        const textToRead = `${data.definition}. ${data.extendedText}`;
+        const textToRead = `${data.definition}. ${data.compare ? data.compare + ' ' : ''}${data.extendedText}`;
         speakWithBestVoice(textToRead, lang);
     }
 }
