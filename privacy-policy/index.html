@@ -24,7 +24,7 @@
     <meta property="og:url" content="https://cur-olo.xyz/privacy-policy/">
     <meta property="og:image" content="https://cur-olo.xyz/logo/logo.png">
     <meta name="twitter:card" content="summary">
-    <link rel="stylesheet" href="../style.css?v=20261213-auditoria">
+    <link rel="stylesheet" href="../style.css?v=20261213-icones-b">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -50,6 +50,7 @@
                 </svg>
         
             </a>
+        <span class="curolo-brand-text">CurOLO</span>
             <button class="theme-toggle policy-theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme">
                 <span class="theme-icon moon-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
                 <span class="theme-icon sun-icon" aria-hidden="true" style="display: none;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
@@ -104,6 +105,7 @@
                         <li>light</li>
                     </ul>
                     <p>The homepage also stores the date of the last opening animation in local storage, so the opening curtain plays only once a day.</p>
+                    <p>CurOLO also uses local storage to remember the articles you save for later (shown in the "Saved for later" section on the homepage) and your preferred article text size. Saved articles are stored only in your browser on this device: they are not sent to CurOLO, they do not require an account, and they do not sync between devices. Clearing your browser's stored data for this website removes them.</p>
                     <p>CurOLO's mini games also use local storage to remember your game progress on this device, such as unlocked levels, stars, best score, statistics, achievements, and game settings (for example, sound and control preferences).</p>
                     <p>This information is stored locally in your browser and is not transmitted to CurOLO or used to identify you. You can remove this information at any time by clearing the stored data for the website through your browser settings.</p>
                     <p>CurOLO does not currently use sessionStorage.</p>
@@ -113,7 +115,7 @@
                     <h2>3. Cookies</h2>
                     <p>CurOLO and the third-party services it uses may set cookies or similar technologies in your browser.</p>
                     <p>Measurement cookies, such as those used by Google Analytics, help us understand how visitors use CurOLO. CurOLO does not currently use cookies for advertising, behavioral tracking, or user profiling.</p>
-                    <p>CurOLO also uses your browser's local storage to remember your preferred website theme (dark or light) and your mini-game progress and settings. This information is stored locally in your browser.</p>
+                    <p>CurOLO also uses your browser's local storage to remember your preferred website theme (dark or light), your saved articles and article text size, and your mini-game progress and settings. This information is stored locally in your browser.</p>
                     <p>You can control or delete cookies through your browser settings. Blocking measurement cookies may affect how accurately we can measure website use, but it should not prevent you from reading CurOLO articles. If our use of cookies changes in the future, this Privacy Policy will be updated to explain the relevant cookies, their purposes, and how they are used.</p>
                 </section>
 
@@ -201,14 +203,14 @@
     <footer class="footer">
         <div class="footer-content">
             <div class="footer-left">
-                <div class="footer-logo">
+                <a class="footer-logo" href="../" aria-label="CurOLO home">
                     <img width="320" height="306" src="../logo/logo.svg?v=20261213-dieta" alt="CurOLO Logo" class="footer-logo-image">
-                    <span class="footer-logo-text">CurOLO</span>
-                </div>
+                    <span class="footer-logo-text">CurOLO</span></a>
                 <p class="footer-tagline">Explore. Discover. Understand.</p>
             </div>
             <div class="footer-right">
                 <a href="../about/" class="footer-link">About</a>
+                <a href="../games/" class="footer-link">🎮 Games</a>
                 <a href="../privacy-policy/" class="footer-link" aria-current="page">Privacy Policy</a>
                 <a href="../Terms%20of%20Use/curiono-terms-of-use.html" class="footer-link">Terms of Use</a>
                 <a href="../contact/" class="footer-link">Contact</a>
@@ -223,8 +225,8 @@
         var sun = btn.querySelector('.sun-icon');
         function paint(theme) {
             var light = theme === 'light';
-            moon.style.display = light ? 'none' : '';
-            sun.style.display = light ? '' : 'none';
+            moon.style.display = light ? '' : 'none';
+            sun.style.display = light ? 'none' : '';
             btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
             btn.setAttribute('title', light ? 'Switch to dark mode' : 'Switch to light mode');
         }
@@ -237,5 +239,6 @@
         });
     })();
     </script>
+    <script src="../js/curolo-icons-b.js?v=20261213-icones-b"></script>
 </body>
 </html>

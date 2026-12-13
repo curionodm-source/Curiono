@@ -26,8 +26,8 @@
     <meta property="og:image" content="https://cur-olo.xyz/logo/logo.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="description" content="CurOLO explores history, science, nature, culture, and mysteries in clear, simple language, with complex words explained and pronounced as you read.">
-    <link rel="stylesheet" href="style.css?v=20261213-auditoria">
-    <link rel="stylesheet" href="category-layout.css?v=20261213-auditoria2">
+    <link rel="stylesheet" href="style.css?v=20261213-icones-b">
+    <link rel="stylesheet" href="category-layout.css?v=20261213-icones-b">
     <style>
     /* Cortina de abertura v2 — este CSS fica dentro da página para a cortina
        nunca ficar sem os seus estilos (a página e os estilos chegam juntos). */
@@ -156,13 +156,13 @@ html.sem-cortina #cortina { display: none; }
     <!-- ===== CABEÇALHO E LOGO ===== -->
     <header class="header header-non-sticky">
         <div class="header-content">
-            <div class="logo-section">
+            <a class="logo-section" href="./" aria-label="CurOLO home" style="text-decoration:none;color:inherit">
                 <img width="320" height="306" src="logo/logo.svg?v=20261213-dieta" alt="CurOLO Logo" class="logo-image">
                 <div class="logo-text">
                     <h1 class="logo-title">CurOLO</h1>
                     <p class="tagline">Explore. Discover. Understand.</p>
                 </div>
-            </div>
+            </a>
             
             <!-- ===== MENU HAMBÚRGUER MOBILE ===== -->
             <button
@@ -179,15 +179,18 @@ html.sem-cortina #cortina { display: none; }
             <!-- ===== NAVEGAÇÃO DESKTOP ===== -->
             <nav class="nav" id="main-navigation">
                 <button class="nav-filter active" data-category="all" aria-pressed="true">Home</button>
-                <button class="nav-filter" data-category="history" aria-pressed="false">History</button>
-                <button class="nav-filter" data-category="science" aria-pressed="false">Science</button>
-                <button class="nav-filter" data-category="culture" aria-pressed="false">Culture</button>
-                <button class="nav-filter" data-category="nature" aria-pressed="false">Nature</button>
-                <button class="nav-filter" data-category="technology" aria-pressed="false">Technology</button>
-                <button class="nav-filter" data-category="mysteries" aria-pressed="false">Mysteries</button>
+                <button class="nav-filter" data-category="history" aria-pressed="false">🏛 History</button>
+                <button class="nav-filter" data-category="science" aria-pressed="false">🔬 Science</button>
+                <button class="nav-filter" data-category="culture" aria-pressed="false">🎭 Culture</button>
+                <button class="nav-filter" data-category="nature" aria-pressed="false">🌿 Nature</button>
+                <button class="nav-filter" data-category="technology" aria-pressed="false">💻 Technology</button>
+                <button class="nav-filter" data-category="mysteries" aria-pressed="false">🔮 Mysteries</button>
                 <a class="nav-filter nav-games-link" href="games/">🎮 Games</a>
             </nav>
 
+            <button class="curolo-icon-btn" type="button" data-curolo-search aria-label="Search articles" title="Search">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+            </button>
             <!-- Botão de luz normal (lua/sol), junto ao Mini Games -->
             <button class="theme-toggle home-theme-toggle" id="homeThemeToggle" type="button" aria-label="Switch theme" title="Switch theme">
                 <span class="theme-icon moon-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
@@ -201,8 +204,8 @@ html.sem-cortina #cortina { display: none; }
                 var sun = btn.querySelector('.sun-icon');
                 function paint(theme) {
                     var light = theme === 'light';
-                    moon.style.display = light ? 'none' : '';
-                    sun.style.display = light ? '' : 'none';
+                    moon.style.display = light ? '' : 'none';
+                    sun.style.display = light ? 'none' : '';
                     btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
                     btn.setAttribute('title', light ? 'Switch to dark mode' : 'Switch to light mode');
                 }
@@ -269,6 +272,8 @@ html.sem-cortina #cortina { display: none; }
                 <a href="articles/curiosity-of-the-day/" class="sidebar-button" id="curiosidade-link">Learn more</a>
             </div>
         </section>
+
+        <section id="curolo-saved-section" aria-label="Saved articles" hidden></section>
 
         <!-- ===== ESTATÍSTICAS ===== -->
         <section class="stats-strip revelar" aria-label="CurOLO in numbers">
@@ -652,14 +657,14 @@ html.sem-cortina #cortina { display: none; }
     <footer class="footer revelar">
         <div class="footer-content">
             <div class="footer-left">
-                <div class="footer-logo">
+                <a class="footer-logo" href="" aria-label="CurOLO home">
                     <img width="320" height="306" src="logo/logo.svg?v=20261213-dieta" alt="CurOLO Logo" class="footer-logo-image">
-                    <span class="footer-logo-text">CurOLO</span>
-                </div>
+                    <span class="footer-logo-text">CurOLO</span></a>
                 <p class="footer-tagline">Explore. Discover. Understand.</p>
             </div>
             <div class="footer-right">
                 <a href="about/" class="footer-link">About</a>
+                <a href="games/" class="footer-link">🎮 Games</a>
                 <a href="privacy-policy/" class="footer-link">Privacy Policy</a>
                 <a href="Terms of Use/curiono-terms-of-use.html" class="footer-link">Terms of Use</a>
                 <a href="contact/" class="footer-link">Contact</a>
@@ -1042,5 +1047,6 @@ html.sem-cortina #cortina { display: none; }
     <script src="js/confete.js?v=20261213-auditoria" defer></script>
     <script src="js/cartoes-3d.js?v=20261213-auditoria" defer></script>
     <script src="js/mergulho-oceano.js?v=20261213-auditoria" defer></script>
-  </body>
+      <script src="js/curolo-icons-b.js?v=20261213-icones-b"></script>
+</body>
 </html>
