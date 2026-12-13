@@ -559,39 +559,9 @@
   }
  ],
  "technology/living-brain-biocomputers": [
-  {
-   "q": "What was DishBrain made of, according to the article?",
-   "opts": [
-    "About 800,000 living brain cells on a silicon chip with microelectrodes",
-    "A robot brain made only of silicon",
-    "Brain cells frozen inside a computer",
-    "A chip that copies a whole human brain"
-   ],
-   "ok": 0,
-   "feed": "DishBrain placed approximately 800,000 living brain cells, derived from human stem cells, onto a chip with thousands of microelectrodes."
-  },
-  {
-   "q": "How did researchers reward and punish the cells while they played Pong?",
-   "opts": [
-    "Food when they hit the ball, darkness when they missed",
-    "A predictable electrical frequency for a hit, chaotic random noise for a miss",
-    "Music for a hit, silence for a miss",
-    "Nothing; the cells received no feedback"
-   ],
-   "ok": 1,
-   "feed": "Hits brought a clear, predictable frequency, while misses brought chaotic electrical noise the neurons worked to avoid."
-  },
-  {
-   "q": "How much power does the article say the human brain operates on?",
-   "opts": [
-    "Megawatts, like AI supercomputers",
-    "About 2,000 watts",
-    "It uses no power at all",
-    "About 20 watts"
-   ],
-   "ok": 3,
-   "feed": "The human brain operates on just 20 watts, while modern AI supercomputers require megawatts."
-  }
+  {"q":"What did DishBrain show?","opts":["Neurons proved consciousness","Neuron cultures showed apparent learning in a Pong-like game","A whole brain grew on a chip","Cells replaced laptops"],"ok":1,"feed":"DishBrain cultures showed apparent learning within minutes in a simulated Pong world."},
+  {"q":"How did neurons receive game information?","opts":["They watched a screen","Electrical stimulation patterns from electrodes","Sound only","They read text"],"ok":1,"feed":"Software translated ball position into electrical stimulation patterns."},
+  {"q":"What is a brain organoid?","opts":["A whole human brain","A tiny lab-grown tissue resembling part of an organ","A robot","A silicon chip"],"ok":1,"feed":"An organoid is tiny lab-grown tissue, not a whole brain."}
  ]
 };
     var path = window.location.pathname;
