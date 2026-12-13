@@ -654,19 +654,19 @@
    "q": "What did Jennifer Doudna and Emmanuelle Charpentier show in 2012?",
    "opts": [
     "That CRISPR only works in bacteria",
-    "That CRISPR could be programmed to cut any DNA sequence",
+    "That CRISPR could be programmed to cut a chosen DNA sequence",
     "That genes cannot be edited safely",
     "That viruses use CRISPR to attack humans"
    ],
    "ok": 1,
-   "feed": "In 2012 they showed CRISPR could be programmed to cut any DNA sequence, work that earned the 2020 Nobel Prize in Chemistry."
+   "feed": "In 2012 they showed CRISPR could be programmed to cut a chosen DNA sequence, work that earned the 2020 Nobel Prize in Chemistry."
   },
   {
    "q": "How does the article say CRISPR crops can differ from traditional genetic modification?",
    "opts": [
     "They need no water to grow",
     "They always contain foreign DNA",
-    "They can be made with precise changes without introducing foreign DNA",
+    "Some can be made with precise changes without foreign DNA remaining",
     "They cannot be eaten by people"
    ],
    "ok": 2,
