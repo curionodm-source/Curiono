@@ -569,39 +569,9 @@
   }
  ],
  "science/what-would-happen-if-you-walked-on-the-moon": [
-  {
-   "q": "If you weigh 70 kg on Earth, about how heavy would you feel on the Moon, according to the article?",
-   "opts": [
-    "About 35 kg",
-    "About 11.5 kg",
-    "About 70 kg, the same",
-    "About 6 kg"
-   ],
-   "ok": 1,
-   "feed": "The Moon's gravity is one-sixth of Earth's, so 70 kg on Earth would feel like about 11.5 kg there."
-  },
-  {
-   "q": "What did Apollo astronauts report lunar dust smelled like?",
-   "opts": [
-    "Sea salt",
-    "Burnt sugar",
-    "Gunpowder",
-    "Fresh rain"
-   ],
-   "ok": 2,
-   "feed": "Apollo astronauts reported that lunar dust smelled like gunpowder after they removed their helmets."
-  },
-  {
-   "q": "What temperature range does the article give for the Moon's equatorial regions?",
-   "opts": [
-    "From -50°C at night to 50°C during the day",
-    "From 0°C at night to 100°C during the day",
-    "It stays near -20°C all the time",
-    "From -173°C at night to 127°C during the day"
-   ],
-   "ok": 3,
-   "feed": "Without an atmosphere to regulate temperature, the Moon can swing from -173°C at night to 127°C during the day."
-  }
+  {"q":"If you weigh 60 kg on Earth, about how heavy would you feel on the Moon?","opts":["About 60 kg","About 30 kg","About 10 kg","Weightless"],"ok":2,"feed":"Moon gravity is about one-sixth of Earth's, so 60 kg would feel like about 10 kg."},
+  {"q":"Why can lunar footprints last for a very long time?","opts":["Rain freezes them","There is almost no wind or rain to erase them","The dust is wet","Astronauts cover them"],"ok":1,"feed":"With almost no atmosphere, there is no wind or rain to quickly erase footprints."},
+  {"q":"Why is bending difficult in a lunar spacesuit?","opts":["The suit is pressurized and resists bending","Moon gravity pulls joints straight","The boots are magnetic","The suit has no joints"],"ok":0,"feed":"Pressure keeps the astronaut alive, but it also makes the suit resist bending."}
  ],
  "science/why-earth-is-the-only-known-planet-with-life": [
   {
