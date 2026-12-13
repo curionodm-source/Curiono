@@ -334,6 +334,7 @@
                 if (dist2(fx, fy, spawn.x, spawn.y) < 150 * 150) continue;
                 if (dist2(fx, fy, nest.x, nest.y) < 215 * 215) continue;
                 if (pointInObstacle(fx, fy, 36)) continue;
+                if (fy > PLAY.y + PLAY.h - 118 && (fx < PLAY.x + 175 || fx > PLAY.x + PLAY.w - 175)) continue;
                 var edge = 1e9, fok = true;
                 for (var z = 0; z < zones.length; z++) {
                     var zd = Math.sqrt(dist2(fx, fy, zones[z].x, zones[z].y)) - zones[z].r;
@@ -362,7 +363,8 @@
             while (items.length < itemCount && guard++ < 400) {
                 var ix2 = rand(PLAY.x + 50, PLAY.x + PLAY.w - 50);
                 var iy2 = rand(PLAY.y + 50, PLAY.y + PLAY.h - 50);
-                var iok = dist2(ix2, iy2, spawn.x, spawn.y) > 160 * 160 && dist2(ix2, iy2, nest.x, nest.y) > 165 * 165 && !pointInObstacle(ix2, iy2, 50);
+                var iok = dist2(ix2, iy2, spawn.x, spawn.y) > 160 * 160 && dist2(ix2, iy2, nest.x, nest.y) > 165 * 165 && !pointInObstacle(ix2, iy2, 50)
+                    && !(iy2 > PLAY.y + PLAY.h - 118 && (ix2 < PLAY.x + 175 || ix2 > PLAY.x + PLAY.w - 175));
                 for (var iz = 0; iz < zones.length && iok; iz++) {
                     if (dist2(ix2, iy2, zones[iz].x, zones[iz].y) < (zones[iz].r + 46) * (zones[iz].r + 46)) iok = false;
                 }
