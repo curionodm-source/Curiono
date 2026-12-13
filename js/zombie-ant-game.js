@@ -33,25 +33,56 @@
         }
     } catch (e) {}
 
-    // types: wanderer | patroller | chaser | guardian
+    // types: wanderer (patrols) | patroller | chaser | guardian | infected
+    // Each level introduces one main idea instead of only adding more enemies.
     var LEVELS = [
-        { name: 'First Steps',       food: 4,  zones: 2, zr: 74, zspeed: 0,  time: 55, types: [] },
-        { name: 'The Sweet Trail',   food: 5,  zones: 3, zr: 76, zspeed: 34, time: 68, types: ['wanderer'] },
-        { name: 'Spore Field',       food: 6,  zones: 3, zr: 86, zspeed: 42, time: 78, types: ['patroller'] },
-        { name: 'The Rotten Log',    food: 6,  zones: 4, zr: 84, zspeed: 44, time: 82, types: ['chaser', 'wanderer'] },
-        { name: 'Zombie Patrol',     food: 7,  zones: 4, zr: 90, zspeed: 50, time: 92, types: ['patroller', 'chaser'] },
-        { name: 'Narrow Paths',      food: 7,  zones: 5, zr: 88, zspeed: 52, time: 96, types: ['guardian', 'patroller', 'chaser'] },
-        { name: 'The Fungus Garden', food: 8,  zones: 5, zr: 96, zspeed: 58, time: 108, types: ['guardian', 'chaser', 'chaser'] },
-        { name: 'Night Forage',      food: 8,  zones: 6, zr: 90, zspeed: 60, time: 112, types: ['guardian', 'guardian', 'patroller', 'chaser'] },
-        { name: 'The Infected Heart',food: 9,  zones: 6, zr: 86, zspeed: 66, time: 122, types: ['chaser', 'chaser', 'guardian', 'patroller'] },
-        { name: 'The Last Harvest',  food: 10, zones: 7, zr: 84, zspeed: 72, time: 138, types: ['guardian', 'chaser', 'patroller'], boss: true }
+        { name: 'First Steps',       food: 4,  zones: 1, zr: 58, zspeed: 0,  time: 55,  types: [], obstacles: 0, covers: 0, vegetation: 0, fungus: 0 },
+        { name: 'The Sweet Trail',   food: 5,  zones: 2, zr: 68, zspeed: 34, time: 68,  types: ['wanderer'], obstacles: 0, covers: 0, vegetation: 0, fungus: 0 },
+        { name: 'Spore Field',       food: 6,  zones: 3, zr: 82, zspeed: 40, time: 80,  types: ['patroller'], obstacles: 0, covers: 0, vegetation: 0, fungus: 0 },
+        { name: 'The Rotten Log',    food: 6,  zones: 4, zr: 82, zspeed: 42, time: 88,  types: ['patroller', 'wanderer'], obstacles: 3, covers: 0, vegetation: 0, fungus: 0 },
+        { name: 'Zombie Patrol',     food: 7,  zones: 4, zr: 86, zspeed: 55, time: 96,  types: ['chaser', 'patroller'], obstacles: 3, covers: 0, vegetation: 0, fungus: 0 },
+        { name: 'Narrow Paths',      food: 7,  zones: 4, zr: 86, zspeed: 53, time: 102, types: ['guardian', 'patroller', 'chaser'], obstacles: 4, covers: 2, vegetation: 1, fungus: 0 },
+        { name: 'The Fungus Garden', food: 8,  zones: 5, zr: 80, zspeed: 57, time: 114, types: ['infected', 'chaser', 'guardian'], obstacles: 3, covers: 2, vegetation: 1, fungus: 1 },
+        { name: 'Night Forage',      food: 8,  zones: 5, zr: 78, zspeed: 61, time: 118, types: ['guardian', 'patroller', 'chaser', 'infected'], obstacles: 4, covers: 2, vegetation: 1, fungus: 1 },
+        { name: 'The Infected Heart',food: 9,  zones: 6, zr: 72, zspeed: 66, time: 130, types: ['chaser', 'chaser', 'infected', 'patroller'], obstacles: 4, covers: 2, vegetation: 2, fungus: 1, smart: 1 },
+        { name: 'The Last Harvest',  food: 10, zones: 6, zr: 70, zspeed: 70, time: 144, types: ['guardian', 'chaser', 'infected', 'patroller'], obstacles: 4, covers: 2, vegetation: 2, fungus: 1, smart: 1, boss: true }
     ];
-
     var state = 'menu';
     var level = 1, score = 0, hearts = 3, timeLeft = 0, bannerT = 0, elapsed = 0;
     var player, foods, zones, zombies, particles, floaters, bgCanvas;
     var bgLevel = 1;
     var IMG = {};
+    var SPRITES = {};
+    function makeSprite(k) {
+        if (SPRITES[k] || !imgReady(k)) return;
+        try {
+            var im = IMG[k];
+            var maxSide = k === 'queen' ? 512 : 384;
+            var scale = Math.min(1, maxSide / Math.max(im.naturalWidth, im.naturalHeight));
+            var c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(im.naturalWidth * scale));
+            c.height = Math.max(1, Math.round(im.naturalHeight * scale));
+            var g = c.getContext('2d');
+            g.drawImage(im, 0, 0, c.width, c.height);
+            var box = { x: 0, y: 0, w: c.width, h: c.height };
+            try {
+                var data = g.getImageData(0, 0, c.width, c.height).data;
+                var minX = c.width, minY = c.height, maxX = -1, maxY = -1;
+                for (var yy = 0; yy < c.height; yy++) {
+                    for (var xx = 0; xx < c.width; xx++) {
+                        if (data[(yy * c.width + xx) * 4 + 3] > 12) {
+                            if (xx < minX) minX = xx;
+                            if (yy < minY) minY = yy;
+                            if (xx > maxX) maxX = xx;
+                            if (yy > maxY) maxY = yy;
+                        }
+                    }
+                }
+                if (maxX >= minX && maxY >= minY) box = { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
+            } catch (e) {}
+            SPRITES[k] = { canvas: c, x: box.x, y: box.y, w: box.w, h: box.h, iw: c.width, ih: c.height };
+        } catch (e) {}
+    }
     (function loadImages() {
         var files = {
             lina: '/images/game/lina.svg', zombie: '/images/game/zombie.svg', queen: '/images/game/queen.svg',
@@ -64,7 +95,7 @@
         };
         Object.keys(files).forEach(function (k) {
             var im = new Image();
-            im.onload = function () { if (k === 'floor' && bgCanvas) renderBackground(bgLevel); };
+            im.onload = function () { if (['lina', 'zombie', 'queen', 'fungus'].indexOf(k) >= 0) makeSprite(k); if (k === 'floor' && bgCanvas) renderBackground(bgLevel); };
             im.src = files[k];
             IMG[k] = im;
         });
@@ -72,6 +103,15 @@
     function imgReady(k) { var im = IMG[k]; return im && im.complete && im.naturalWidth > 0; }
     function drawImgFit(k, cx, cy, maxW, maxH) {
         var im = IMG[k];
+        var sprite = SPRITES[k];
+        if (sprite) {
+            var ss = Math.min(maxW / sprite.iw, maxH / sprite.ih);
+            var sw = sprite.iw * ss, sh = sprite.ih * ss;
+            ctx.drawImage(sprite.canvas, sprite.x, sprite.y, sprite.w, sprite.h,
+                cx - sw / 2 + sprite.x * ss, cy - sh / 2 + sprite.y * ss,
+                sprite.w * ss, sprite.h * ss);
+            return { w: sw, h: sh };
+        }
         var s = Math.min(maxW / im.naturalWidth, maxH / im.naturalHeight);
         var w = im.naturalWidth * s, h = im.naturalHeight * s;
         ctx.drawImage(im, cx - w / 2, cy - h / 2, w, h);
@@ -82,7 +122,9 @@
     var sprintT = 0, sprintCd = 0, damageTaken = false, lastStars = 0;
     var combo = 0, comboT = 0, levelT = 0;
     var scoreAtLevelStart = 0, levelTimeTotal = 55, countdownT = 0, freezeT = 0, saveT = 0, runStartLevel = 1;
-    var carrying = null, obstacles = [], queenPhase = 1, deathCause = '';
+    var carrying = null, obstacles = [], covers = [], patches = [], pulses = [], queenPhase = 1, deathCause = '';
+    var speedT = 0, exposure = 0, hidden = false, coverEnergy = 1, coverRestT = 0, dangerLevel = 0, completingT = 0;
+    var objectiveKinds = [], objectiveTotals = {}, objectiveDone = {}, ambientT = 0;
     var nest = { x: PLAY.x + 54, y: PLAY.y + PLAY.h / 2 };
     var FOOD_INFO = {
         crumb: { points: 20, speed: 1, label: 'Crumb' },
@@ -207,17 +249,20 @@
     function rand(a, b) { return a + Math.random() * (b - a); }
     function dist2(ax, ay, bx, by) { var dx = ax - bx, dy = ay - by; return dx * dx + dy * dy; }
 
-    function levelObstacles(n) {
-        var layouts = {
-            4: [{ x: 315, y: 238, w: 190, h: 36, type: 'log' }, { x: 565, y: 350, w: 36, h: 145, type: 'log' }],
-            5: [{ x: 285, y: 150, w: 82, h: 48, type: 'rock' }, { x: 500, y: 390, w: 92, h: 50, type: 'rock' }, { x: 430, y: 255, w: 150, h: 32, type: 'log' }],
-            6: [{ x: 292, y: 86, w: 34, h: 205, type: 'log' }, { x: 505, y: 292, w: 34, h: 220, type: 'log' }],
-            7: [{ x: 255, y: 210, w: 76, h: 46, type: 'rock' }, { x: 475, y: 350, w: 84, h: 48, type: 'rock' }, { x: 390, y: 130, w: 150, h: 32, type: 'log' }],
-            8: [{ x: 270, y: 365, w: 86, h: 48, type: 'rock' }, { x: 470, y: 175, w: 165, h: 34, type: 'log' }, { x: 585, y: 390, w: 36, h: 125, type: 'log' }],
-            9: [{ x: 270, y: 252, w: 34, h: 235, type: 'log' }, { x: 520, y: 86, w: 34, h: 220, type: 'log' }, { x: 390, y: 285, w: 78, h: 48, type: 'rock' }],
-            10: [{ x: 300, y: 118, w: 170, h: 34, type: 'log' }, { x: 330, y: 422, w: 180, h: 34, type: 'log' }]
-        };
-        return (layouts[n] || []).map(function (o) { return Object.assign({}, o); });
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function angleDiff(a, b) {
+        var d = a - b;
+        while (d > Math.PI) d -= Math.PI * 2;
+        while (d < -Math.PI) d += Math.PI * 2;
+        return d;
+    }
+    function rectsOverlap(a, b, pad) {
+        pad = pad || 0;
+        return a.x - pad < b.x + b.w && a.x + a.w + pad > b.x && a.y - pad < b.y + b.h && a.y + a.h + pad > b.y;
+    }
+    function circleRectDist2(x, y, o) {
+        var cx = clamp(x, o.x, o.x + o.w), cy = clamp(y, o.y, o.y + o.h);
+        return dist2(x, y, cx, cy);
     }
     function pointInObstacle(x, y, pad) {
         pad = pad || 0;
@@ -227,70 +272,393 @@
         }
         return false;
     }
+    function coverAt(x, y) {
+        for (var i = covers.length - 1; i >= 0; i--) {
+            var c = covers[i];
+            var nx = (x - c.x) / (c.w / 2), ny = (y - c.y) / (c.h / 2);
+            if (nx * nx + ny * ny <= 1) return c;
+        }
+        return null;
+    }
+    function pointNearCover(x, y, pad) {
+        for (var i = 0; i < covers.length; i++) {
+            var c = covers[i];
+            var nx = (x - c.x) / (c.w / 2 + pad), ny = (y - c.y) / (c.h / 2 + pad);
+            if (nx * nx + ny * ny <= 1) return true;
+        }
+        return false;
+    }
+    function segmentHitsRect(x1, y1, x2, y2, o, pad) {
+        var minX = o.x - pad, maxX = o.x + o.w + pad, minY = o.y - pad, maxY = o.y + o.h + pad;
+        var dx = x2 - x1, dy = y2 - y1, t0 = 0, t1 = 1;
+        function clip(pv, qv) {
+            if (Math.abs(pv) < 0.00001) return qv >= 0;
+            var r = qv / pv;
+            if (pv < 0) { if (r > t1) return false; if (r > t0) t0 = r; }
+            else { if (r < t0) return false; if (r < t1) t1 = r; }
+            return true;
+        }
+        return clip(-dx, x1 - minX) && clip(dx, maxX - x1) && clip(-dy, y1 - minY) && clip(dy, maxY - y1);
+    }
+    function hasLineOfSight(x1, y1, x2, y2, pad) {
+        for (var i = 0; i < obstacles.length; i++) {
+            if (segmentHitsRect(x1, y1, x2, y2, obstacles[i], pad || 0)) return false;
+        }
+        return true;
+    }
     function resolveObstacles(ent, radius) {
-        obstacles.forEach(function (o) {
-            var cx = Math.max(o.x, Math.min(o.x + o.w, ent.x));
-            var cy = Math.max(o.y, Math.min(o.y + o.h, ent.y));
-            var dx = ent.x - cx, dy = ent.y - cy;
-            var d2 = dx * dx + dy * dy;
-            if (d2 > radius * radius) return;
-            if (d2 > 0.01) {
-                var d = Math.sqrt(d2);
-                ent.x = cx + dx / d * radius;
-                ent.y = cy + dy / d * radius;
-            } else {
-                var left = ent.x - o.x, right = o.x + o.w - ent.x;
-                var top = ent.y - o.y, bottom = o.y + o.h - ent.y;
-                var m = Math.min(left, right, top, bottom);
-                if (m === left) ent.x = o.x - radius;
-                else if (m === right) ent.x = o.x + o.w + radius;
-                else if (m === top) ent.y = o.y - radius;
-                else ent.y = o.y + o.h + radius;
+        var hit = null;
+        for (var pass = 0; pass < 3; pass++) {
+            for (var i = 0; i < obstacles.length; i++) {
+                var o = obstacles[i];
+                var cx = clamp(ent.x, o.x, o.x + o.w);
+                var cy = clamp(ent.y, o.y, o.y + o.h);
+                var dx = ent.x - cx, dy = ent.y - cy;
+                var d2 = dx * dx + dy * dy;
+                if (d2 > radius * radius) continue;
+                if (d2 > 0.01) {
+                    var d = Math.sqrt(d2);
+                    ent.x = cx + dx / d * radius;
+                    ent.y = cy + dy / d * radius;
+                    hit = { x: dx / d, y: dy / d };
+                } else {
+                    var left = ent.x - o.x, right = o.x + o.w - ent.x;
+                    var top = ent.y - o.y, bottom = o.y + o.h - ent.y;
+                    var m = Math.min(left, right, top, bottom);
+                    if (m === left) { ent.x = o.x - radius; hit = { x: -1, y: 0 }; }
+                    else if (m === right) { ent.x = o.x + o.w + radius; hit = { x: 1, y: 0 }; }
+                    else if (m === top) { ent.y = o.y - radius; hit = { x: 0, y: -1 }; }
+                    else { ent.y = o.y + o.h + radius; hit = { x: 0, y: 1 }; }
+                }
             }
-        });
+            ent.x = clamp(ent.x, PLAY.x + radius, PLAY.x + PLAY.w - radius);
+            ent.y = clamp(ent.y, PLAY.y + radius, PLAY.y + PLAY.h - radius);
+        }
+        return hit;
+    }
+    // Move in small substeps so fast movement and knockback cannot tunnel
+    // through a log, root, or rock between two frames.
+    function moveEntity(ent, dx, dy, radius) {
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        var steps = Math.max(1, Math.ceil(dist / 7));
+        var hit = null;
+        for (var i = 0; i < steps; i++) {
+            ent.x += dx / steps;
+            ent.y += dy / steps;
+            ent.x = clamp(ent.x, PLAY.x + radius, PLAY.x + PLAY.w - radius);
+            ent.y = clamp(ent.y, PLAY.y + radius, PLAY.y + PLAY.h - radius);
+            var h = resolveObstacles(ent, radius);
+            if (h) hit = h;
+        }
+        return hit;
     }
 
-    // ---------- validação do mapa (BFS): todos os alimentos alcançáveis ----------
-    function mapIsFair(spawn, zoneList, foodList) {
-        var cell = 20;
+    // Small A* grid used only when a zombie/queen cannot see its target.
+    // Reused typed arrays keep pathfinding cheap and allocation-light.
+    var NAV_CELL = 32;
+    var NAV_COLS = Math.ceil(PLAY.w / NAV_CELL), NAV_ROWS = Math.ceil(PLAY.h / NAV_CELL);
+    var navG = new Float32Array(NAV_COLS * NAV_ROWS);
+    var navFrom = new Int16Array(NAV_COLS * NAV_ROWS);
+    var navClosed = new Uint8Array(NAV_COLS * NAV_ROWS);
+    function navIndex(x, y) {
+        var cx = clamp(Math.floor((x - PLAY.x) / NAV_CELL), 0, NAV_COLS - 1);
+        var cy = clamp(Math.floor((y - PLAY.y) / NAV_CELL), 0, NAV_ROWS - 1);
+        return cy * NAV_COLS + cx;
+    }
+    function navPoint(idx, out) {
+        out.x = PLAY.x + (idx % NAV_COLS) * NAV_CELL + NAV_CELL / 2;
+        out.y = PLAY.y + Math.floor(idx / NAV_COLS) * NAV_CELL + NAV_CELL / 2;
+        return out;
+    }
+    function navBlocked(idx, radius) {
+        var x = PLAY.x + (idx % NAV_COLS) * NAV_CELL + NAV_CELL / 2;
+        var y = PLAY.y + Math.floor(idx / NAV_COLS) * NAV_CELL + NAV_CELL / 2;
+        for (var i = 0; i < obstacles.length; i++) {
+            if (circleRectDist2(x, y, obstacles[i]) < radius * radius) return true;
+        }
+        return false;
+    }
+    var NAV_DIRS = [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[1,-1,1.414],[-1,1,1.414],[-1,-1,1.414]];
+    function nearestNavFree(idx, radius) {
+        if (!navBlocked(idx, radius)) return idx;
+        var cx = idx % NAV_COLS, cy = Math.floor(idx / NAV_COLS);
+        for (var ring = 1; ring < 6; ring++) {
+            for (var oy = -ring; oy <= ring; oy++) {
+                for (var ox = -ring; ox <= ring; ox++) {
+                    if (Math.max(Math.abs(ox), Math.abs(oy)) !== ring) continue;
+                    var nx = cx + ox, ny = cy + oy;
+                    if (nx < 0 || ny < 0 || nx >= NAV_COLS || ny >= NAV_ROWS) continue;
+                    var ni = ny * NAV_COLS + nx;
+                    if (!navBlocked(ni, radius)) return ni;
+                }
+            }
+        }
+        return idx;
+    }
+    function findPath(sx, sy, tx, ty, radius, out) {
+        out.length = 0;
+        if (hasLineOfSight(sx, sy, tx, ty, Math.min(10, radius * 0.35))) return out;
+        var start = nearestNavFree(navIndex(sx, sy), radius);
+        var goal = nearestNavFree(navIndex(tx, ty), radius);
+        navG.fill(Infinity); navFrom.fill(-1); navClosed.fill(0);
+        var open = [start];
+        navG[start] = 0;
+        var gx = goal % NAV_COLS, gy = Math.floor(goal / NAV_COLS);
+        var dirs = NAV_DIRS;
+        while (open.length) {
+            var bestI = 0, bestF = Infinity;
+            for (var oi = 0; oi < open.length; oi++) {
+                var idx0 = open[oi];
+                var f = navG[idx0] + Math.hypot((idx0 % NAV_COLS) - gx, Math.floor(idx0 / NAV_COLS) - gy);
+                if (f < bestF) { bestF = f; bestI = oi; }
+            }
+            var cur = open.splice(bestI, 1)[0];
+            if (cur === goal) break;
+            if (navClosed[cur]) continue;
+            navClosed[cur] = 1;
+            var cx = cur % NAV_COLS, cy = Math.floor(cur / NAV_COLS);
+            for (var d = 0; d < dirs.length; d++) {
+                var nx = cx + dirs[d][0], ny = cy + dirs[d][1];
+                if (nx < 0 || ny < 0 || nx >= NAV_COLS || ny >= NAV_ROWS) continue;
+                var ni = ny * NAV_COLS + nx;
+                if (navClosed[ni] || navBlocked(ni, radius)) continue;
+                if (dirs[d][0] && dirs[d][1] &&
+                    (navBlocked(cy * NAV_COLS + nx, radius) || navBlocked(ny * NAV_COLS + cx, radius))) continue;
+                var px = PLAY.x + nx * NAV_CELL + NAV_CELL / 2;
+                var py = PLAY.y + ny * NAV_CELL + NAV_CELL / 2;
+                var cover = coverAt(px, py);
+                var cost = dirs[d][2] * (cover && cover.type === 'vegetation' ? 2.4 : 1);
+                for (var zi = 0; zi < zones.length; zi++) {
+                    if (dist2(px, py, zones[zi].x, zones[zi].y) < zones[zi].r * zones[zi].r) cost *= 3.2;
+                }
+                for (var pai = 0; pai < patches.length; pai++) {
+                    if (patches[pai].t > 0.7 && dist2(px, py, patches[pai].x, patches[pai].y) < patches[pai].r * patches[pai].r) cost *= 2.2;
+                }
+                var ng = navG[cur] + cost;
+                if (ng < navG[ni]) {
+                    navG[ni] = ng;
+                    navFrom[ni] = cur;
+                    open.push(ni);
+                }
+            }
+        }
+        if (navFrom[goal] === -1 && goal !== start) return out;
+        var rev = [];
+        var at = goal;
+        while (at !== -1 && at !== start) { rev.push(at); at = navFrom[at]; }
+        for (var i = rev.length - 1; i >= 0; i--) out.push(rev[i]);
+        return out;
+    }
+    var navTmp = { x: 0, y: 0 };
+    function pathTarget(ent, tx, ty, radius, dt) {
+        ent.repathT = Math.max(0, (ent.repathT || 0) - dt);
+        var targetMoved = dist2(tx, ty, ent.pathTx || 0, ent.pathTy || 0) > 52 * 52;
+        if (hasLineOfSight(ent.x, ent.y, tx, ty, Math.min(10, radius * 0.35))) {
+            if (ent.path) ent.path.length = 0;
+            ent.pathTx = tx; ent.pathTy = ty; ent.pathFinal = true;
+            navTmp.x = tx; navTmp.y = ty;
+            return navTmp;
+        }
+        if (!ent.path) ent.path = [];
+        if (ent.repathT <= 0 || (targetMoved && ent.repathT <= 0.12)) {
+            findPath(ent.x, ent.y, tx, ty, radius, ent.path);
+            ent.pathI = 0;
+            ent.pathTx = tx; ent.pathTy = ty;
+            ent.repathT = 0.38 + Math.random() * 0.25;
+        }
+        while (ent.pathI < ent.path.length) {
+            navPoint(ent.path[ent.pathI], navTmp);
+            var skip = false;
+            if (ent.pathI + 1 < ent.path.length) {
+                var nextIdx = ent.path[ent.pathI + 1];
+                var nextX = PLAY.x + (nextIdx % NAV_COLS) * NAV_CELL + NAV_CELL / 2;
+                var nextY = PLAY.y + Math.floor(nextIdx / NAV_COLS) * NAV_CELL + NAV_CELL / 2;
+                skip = hasLineOfSight(ent.x, ent.y, nextX, nextY, 6);
+            }
+            if (dist2(ent.x, ent.y, navTmp.x, navTmp.y) < 24 * 24 || skip) ent.pathI++;
+            else break;
+        }
+        if (ent.pathI < ent.path.length) {
+            navPoint(ent.path[ent.pathI], navTmp);
+            ent.pathFinal = false;
+            return navTmp;
+        }
+        ent.pathFinal = true;
+        navTmp.x = tx; navTmp.y = ty;
+        return navTmp;
+    }
+
+    function fallbackObstacles(n) {
+        var layouts = {
+            4: [{ x: 330, y: 210, w: 170, h: 34, type: 'log' }, { x: 565, y: 350, w: 36, h: 140, type: 'root' }, { x: 285, y: 410, w: 84, h: 48, type: 'rock' }],
+            5: [{ x: 285, y: 150, w: 82, h: 48, type: 'rock' }, { x: 500, y: 390, w: 92, h: 50, type: 'rock' }, { x: 420, y: 255, w: 150, h: 30, type: 'root' }],
+            6: [{ x: 292, y: 86, w: 34, h: 190, type: 'log' }, { x: 505, y: 300, w: 34, h: 205, type: 'root' }, { x: 370, y: 430, w: 86, h: 48, type: 'rock' }, { x: 610, y: 130, w: 130, h: 32, type: 'log' }],
+            7: [{ x: 255, y: 210, w: 76, h: 46, type: 'rock' }, { x: 475, y: 350, w: 84, h: 48, type: 'rock' }, { x: 390, y: 130, w: 150, h: 30, type: 'root' }],
+            8: [{ x: 270, y: 365, w: 86, h: 48, type: 'rock' }, { x: 470, y: 175, w: 165, h: 34, type: 'log' }, { x: 585, y: 390, w: 36, h: 125, type: 'root' }, { x: 330, y: 110, w: 130, h: 30, type: 'root' }],
+            9: [{ x: 270, y: 252, w: 34, h: 220, type: 'root' }, { x: 520, y: 86, w: 34, h: 205, type: 'log' }, { x: 390, y: 285, w: 78, h: 48, type: 'rock' }, { x: 610, y: 420, w: 130, h: 32, type: 'log' }],
+            10: [{ x: 300, y: 118, w: 170, h: 34, type: 'log' }, { x: 330, y: 422, w: 180, h: 34, type: 'root' }, { x: 560, y: 250, w: 84, h: 48, type: 'rock' }, { x: 250, y: 285, w: 34, h: 135, type: 'root' }]
+        };
+        return (layouts[n] || []).map(function (o) { return Object.assign({ solid: true, seed: Math.random() * 6.28 }, o); });
+    }
+    function obstacleCandidate(n, i) {
+        var types = ['log', 'rock', 'root'];
+        var type = types[(n + i) % types.length];
+        var vertical = Math.random() < (n === 6 ? 0.55 : 0.34);
+        var w, h;
+        if (type === 'rock') { w = rand(72, 98); h = rand(44, 58); }
+        else if (vertical) { w = rand(30, 38); h = rand(118, n === 6 ? 215 : 175); }
+        else { w = rand(125, 190); h = type === 'root' ? rand(24, 32) : rand(30, 38); }
+        return {
+            x: rand(245, PLAY.x + PLAY.w - w - 42),
+            y: rand(PLAY.y + 42, PLAY.y + PLAY.h - h - 42),
+            w: w, h: h, type: type, solid: true, seed: rand(0, 6.28)
+        };
+    }
+    function generateObstacles(n, L) {
+        if (!L.obstacles) return [];
+        for (var attempt = 0; attempt < 45; attempt++) {
+            var list = [];
+            var guard = 0;
+            while (list.length < L.obstacles && guard++ < 260) {
+                var o = obstacleCandidate(n, list.length);
+                var cx = o.x + o.w / 2, cy = o.y + o.h / 2;
+                if (dist2(cx, cy, nest.x, nest.y) < 230 * 230) continue;
+                if (cy > PLAY.y + PLAY.h - 125 && (cx < PLAY.x + 190 || cx > PLAY.x + PLAY.w - 190)) continue;
+                var ok = true;
+                for (var i = 0; i < list.length && ok; i++) if (rectsOverlap(o, list[i], 48)) ok = false;
+                if (ok) list.push(o);
+            }
+            if (list.length < L.obstacles) continue;
+            var saved = obstacles;
+            obstacles = list;
+            var fair = mapIsFair({ x: PLAY.x + 118, y: PLAY.y + PLAY.h / 2 }, [], [nest]);
+            obstacles = saved;
+            if (fair) return list;
+        }
+        return fallbackObstacles(n);
+    }
+    function generateCovers(n, L, zoneList) {
+        zoneList = zoneList || [];
+        var list = [];
+        var wanted = [];
+        for (var i = 0; i < L.covers; i++) wanted.push(i % 2 ? 'tunnel' : 'leaf');
+        for (var v = 0; v < L.vegetation; v++) wanted.push('vegetation');
+        wanted.forEach(function (type, idx) {
+            var placed = false;
+            for (var attempt = 0; attempt < 150 && !placed; attempt++) {
+                var w = type === 'vegetation' ? rand(104, 130) : rand(96, 118);
+                var h = type === 'vegetation' ? rand(68, 88) : rand(56, 74);
+                var c = {
+                    x: rand(PLAY.x + 205, PLAY.x + PLAY.w - 76),
+                    y: rand(PLAY.y + 72, PLAY.y + PLAY.h - 72),
+                    w: w, h: h, type: type, seed: rand(0, 6.28)
+                };
+                if (dist2(c.x, c.y, nest.x, nest.y) < 205 * 205) continue;
+                if (c.y > PLAY.y + PLAY.h - 118 && (c.x < PLAY.x + 185 || c.x > PLAY.x + PLAY.w - 185)) continue;
+                var ok = true;
+                obstacles.forEach(function (o) {
+                    if (circleRectDist2(c.x, c.y, o) < 48 * 48) ok = false;
+                });
+                zoneList.forEach(function (zone) {
+                    if (dist2(c.x, c.y, zone.x, zone.y) < Math.pow(zone.r + 46, 2)) ok = false;
+                });
+                list.forEach(function (other) {
+                    if (dist2(c.x, c.y, other.x, other.y) < 92 * 92) ok = false;
+                });
+                if (ok && mapIsFair({ x: PLAY.x + 118, y: PLAY.y + PLAY.h / 2 }, zoneList, [nest, c])) { list.push(c); placed = true; }
+            }
+            if (!placed) {
+                var fallbackCover = null, fallbackScore = -Infinity;
+                for (var fy = 112; fy <= 500; fy += 32) {
+                    for (var fx = 248; fx <= 716; fx += 34) {
+                        var fc = { x: fx, y: fy, w: 108, h: 68, type: type, seed: idx * 1.7 };
+                        if (dist2(fx, fy, nest.x, nest.y) < 178 * 178) continue;
+                        if (!mapIsFair({ x: PLAY.x + 118, y: PLAY.y + PLAY.h / 2 }, zoneList, [nest, fc])) continue;
+                        var clear = 160;
+                        list.forEach(function (other) { clear = Math.min(clear, Math.sqrt(dist2(fx, fy, other.x, other.y))); });
+                        obstacles.forEach(function (o) { clear = Math.min(clear, Math.sqrt(circleRectDist2(fx, fy, o)) + 24); });
+                        zoneList.forEach(function (zone) { clear = Math.min(clear, Math.sqrt(dist2(fx, fy, zone.x, zone.y)) - zone.r + 18); });
+                        if (clear > fallbackScore) { fallbackScore = clear; fallbackCover = fc; }
+                    }
+                }
+                list.push(fallbackCover || { x: 285, y: 150, w: 108, h: 68, type: type, seed: idx * 1.7 });
+            }
+        });
+        return list;
+    }
+
+    // ---------- validação do mapa (BFS): ninho, alimentos, itens e esconderijos alcançáveis ----------
+    function reachableGrid(spawn, zoneList) {
+        var cell = 16;
         var cols = Math.ceil(PLAY.w / cell), rows = Math.ceil(PLAY.h / cell);
         function blocked(cx, cy) {
             var x = PLAY.x + cx * cell + cell / 2, y = PLAY.y + cy * cell + cell / 2;
             for (var i = 0; i < zoneList.length; i++) {
                 var z = zoneList[i];
-                if (dist2(x, y, z.x, z.y) < (z.r + 12) * (z.r + 12)) return true;
+                if (dist2(x, y, z.x, z.y) < (z.r + 6) * (z.r + 6)) return true;
             }
-            return pointInObstacle(x, y, 16);
+            return pointInObstacle(x, y, 22);
         }
-        var scx = Math.floor((spawn.x - PLAY.x) / cell), scy = Math.floor((spawn.y - PLAY.y) / cell);
-        var seen = {}, queue = [[scx, scy]];
-        seen[scx + ',' + scy] = true;
-        while (queue.length) {
-            var cur = queue.shift();
-            var dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-            for (var d = 0; d < 4; d++) {
-                var nx = cur[0] + dirs[d][0], ny = cur[1] + dirs[d][1];
-                if (nx < 0 || ny < 0 || nx >= cols || ny >= rows) continue;
-                var key = nx + ',' + ny;
-                if (seen[key] || blocked(nx, ny)) continue;
-                seen[key] = true;
-                queue.push([nx, ny]);
-            }
-        }
-        for (var f = 0; f < foodList.length; f++) {
-            var fx = Math.floor((foodList[f].x - PLAY.x) / cell);
-            var fy = Math.floor((foodList[f].y - PLAY.y) / cell);
-            var ok = false;
-            for (var ox = -1; ox <= 1 && !ok; ox++) {
-                for (var oy = -1; oy <= 1 && !ok; oy++) {
-                    if (seen[(fx + ox) + ',' + (fy + oy)]) ok = true;
+        var scx = clamp(Math.floor((spawn.x - PLAY.x) / cell), 0, cols - 1);
+        var scy = clamp(Math.floor((spawn.y - PLAY.y) / cell), 0, rows - 1);
+        var seen = new Uint8Array(cols * rows);
+        if (!blocked(scx, scy)) {
+            var queue = [scy * cols + scx];
+            seen[queue[0]] = 1;
+            for (var head = 0; head < queue.length; head++) {
+                var cur = queue[head], cx = cur % cols, cy = Math.floor(cur / cols);
+                var dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+                for (var d = 0; d < 4; d++) {
+                    var nx = cx + dirs[d][0], ny = cy + dirs[d][1];
+                    if (nx < 0 || ny < 0 || nx >= cols || ny >= rows) continue;
+                    var ni = ny * cols + nx;
+                    if (seen[ni] || blocked(nx, ny)) continue;
+                    seen[ni] = 1;
+                    queue.push(ni);
                 }
             }
-            if (!ok) return false;
         }
+        return { seen: seen, cell: cell, cols: cols, rows: rows };
+    }
+    function gridCanReach(grid, target) {
+        var fx = clamp(Math.floor((target.x - PLAY.x) / grid.cell), 0, grid.cols - 1);
+        var fy = clamp(Math.floor((target.y - PLAY.y) / grid.cell), 0, grid.rows - 1);
+        return !!grid.seen[fy * grid.cols + fx];
+    }
+    var fairGridCache = null;
+    function mapIsFair(spawn, zoneList, targets) {
+        var zoneSig = zoneList.length + ':' + zoneList.reduce(function (sum, z) { return sum + z.x + z.y * 3 + z.r * 7; }, 0).toFixed(2);
+        var obstacleSig = obstacles.length + ':' + obstacles.reduce(function (sum, o) { return sum + o.x + o.y * 3 + o.w * 5 + o.h * 7; }, 0).toFixed(2);
+        var grid;
+        if (fairGridCache && fairGridCache.spawnX === spawn.x && fairGridCache.spawnY === spawn.y &&
+            fairGridCache.zoneSig === zoneSig && fairGridCache.obstacleSig === obstacleSig) {
+            grid = fairGridCache.grid;
+        } else {
+            grid = reachableGrid(spawn, zoneList);
+            fairGridCache = { spawnX: spawn.x, spawnY: spawn.y, zoneSig: zoneSig, obstacleSig: obstacleSig, grid: grid };
+        }
+        for (var i = 0; i < targets.length; i++) if (!gridCanReach(grid, targets[i])) return false;
         return true;
     }
 
+    function refreshObjectiveCache() {
+        objectiveKinds = [];
+        objectiveTotals = {};
+        objectiveDone = {};
+        (foods || []).forEach(function (f) {
+            if (!objectiveTotals[f.kind]) { objectiveKinds.push(f.kind); objectiveTotals[f.kind] = 0; objectiveDone[f.kind] = 0; }
+            objectiveTotals[f.kind]++;
+            if (f.taken) objectiveDone[f.kind]++;
+        });
+    }
+    function validPoint(x, y, zoneList, pad) {
+        if (x < PLAY.x + 42 || x > PLAY.x + PLAY.w - 42 || y < PLAY.y + 42 || y > PLAY.y + PLAY.h - 42) return false;
+        if (pointInObstacle(x, y, pad || 34) || pointNearCover(x, y, 8)) return false;
+        for (var i = 0; i < zoneList.length; i++) {
+            if (dist2(x, y, zoneList[i].x, zoneList[i].y) < Math.pow(zoneList[i].r + 34, 2)) return false;
+        }
+        return true;
+    }
     function setupLevel(n) {
         var L = LEVELS[n - 1];
         hearts = 3;
@@ -299,114 +667,246 @@
         sprintT = 0; sprintCd = 0; damageTaken = false;
         combo = 0; comboT = 0; levelT = 0; saveT = 0;
         carrying = null; queenPhase = 1; deathCause = '';
-        obstacles = levelObstacles(n);
-        rings = []; queen = null;
-        particles = [];
-        floaters = [];
+        speedT = 0; exposure = 0; hidden = false; coverEnergy = 1; coverRestT = 0;
+        dangerLevel = 0; completingT = 0; shake = 0; hurtFlash = 0; startleT = 0; freezeT = 0;
+        patches = []; pulses = []; rings = []; queen = null;
+        particles = []; floaters = [];
+        clearInputs();
+        obstacles = generateObstacles(n, L);
+        covers = [];
         player = {
-            x: PLAY.x + 118, y: PLAY.y + PLAY.h / 2, vx: 0, vy: 0,
-            angle: 0, phase: 0, inv: 0, moving: false
+            x: PLAY.x + 118, y: PLAY.y + PLAY.h / 2, vx: 0, vy: 0, kbx: 0, kby: 0,
+            angle: 0, phase: 0, inv: 0, moving: false, speed: 0, cover: null, coverWarned: false
         };
         var spawn = { x: player.x, y: player.y };
         var attempt = 0, placed = false;
-        while (!placed && attempt < 600) {
+        var itemPlan = {
+            3: ['leaf'], 4: ['crystal'], 5: ['speed'], 6: ['leaf'],
+            7: ['flower', 'speed'], 8: ['water', 'leaf'], 9: ['speed', 'crystal'], 10: ['flower', 'leaf']
+        };
+        var plannedItems = itemPlan[n] || [];
+        while (!placed && attempt < 20) {
             attempt++;
+            if (attempt > 1) obstacles = generateObstacles(n, L);
+            covers = [];
             zones = [];
             var guard = 0;
-            while (zones.length < L.zones && guard++ < 400) {
-                var zx = rand(PLAY.x + 175, PLAY.x + PLAY.w - 85);
-                var zy = rand(PLAY.y + 88, PLAY.y + PLAY.h - 88);
-                var zr = L.zr * rand(0.85, 1.1);
-                var ok = dist2(zx, zy, spawn.x, spawn.y) > 240 * 240 && dist2(zx, zy, nest.x, nest.y) > 235 * 235 && !pointInObstacle(zx, zy, 24);
+            while (zones.length < L.zones && guard++ < 520) {
+                var zx = rand(PLAY.x + 205, PLAY.x + PLAY.w - 82);
+                var zy = rand(PLAY.y + 82, PLAY.y + PLAY.h - 82);
+                var zr = L.zr * rand(0.86, 1.08);
+                var ok = dist2(zx, zy, spawn.x, spawn.y) > 245 * 245 &&
+                    dist2(zx, zy, nest.x, nest.y) > 240 * 240 &&
+                    covers.every(function (cover) {
+                        return dist2(zx, zy, cover.x, cover.y) > Math.pow(zr + Math.max(cover.w, cover.h) * 0.62, 2);
+                    });
+                obstacles.forEach(function (o) {
+                    if (circleRectDist2(zx, zy, o) < 36 * 36) ok = false;
+                });
                 for (var i = 0; i < zones.length && ok; i++) {
-                    var need = (zr + zones[i].r) * 0.74;
+                    var need = (zr + zones[i].r) * 0.68;
                     if (dist2(zx, zy, zones[i].x, zones[i].y) < need * need) ok = false;
                 }
-                if (ok) zones.push({ x: zx, y: zy, r: zr, rBase: zr, seed: rand(0, 6.28) });
+                if (ok) {
+                    var zoneCandidate = {
+                        x: zx, y: zy, r: zr, rBase: zr, seed: rand(0, 6.28),
+                        burstT: rand(4.5, 9), burstPhase: 0
+                    };
+                    // Reject a zone immediately if it would seal the nest or a hideout.
+                    if (mapIsFair(spawn, zones.concat([zoneCandidate]), [nest])) {
+                        zones.push(zoneCandidate);
+                    }
+                }
             }
-            foods = [];
+            if (zones.length < L.zones) continue;
+            covers = generateCovers(n, L, zones);
+            if (!mapIsFair(spawn, zones, [nest].concat(covers))) continue;
+            var reachGrid = reachableGrid(spawn, zones);
             var kinds = ['berry', 'honey', 'crumb', 'mushroom', 'fruit', 'aphid', 'sugar'];
-            // comida em lugares mais difíceis: longe do ninho, perto das zonas e dos cantos
-            var cand = [];
-            for (var ci = 0; ci < 320; ci++) {
-                var fx = rand(PLAY.x + 40, PLAY.x + PLAY.w - 40);
-                var fy = rand(PLAY.y + 40, PLAY.y + PLAY.h - 40);
-                if (dist2(fx, fy, spawn.x, spawn.y) < 150 * 150) continue;
-                if (dist2(fx, fy, nest.x, nest.y) < 215 * 215) continue;
-                if (pointInObstacle(fx, fy, 36)) continue;
-                if (fy > PLAY.y + PLAY.h - 118 && (fx < PLAY.x + 175 || fx > PLAY.x + PLAY.w - 175)) continue;
-                var edge = 1e9, fok = true;
-                for (var z = 0; z < zones.length; z++) {
-                    var zd = Math.sqrt(dist2(fx, fy, zones[z].x, zones[z].y)) - zones[z].r;
-                    if (zd < 34) { fok = false; break; }
-                    if (zd < edge) edge = zd;
+            // Retry only food/items on a good map instead of rebuilding everything.
+            for (var objectiveAttempt = 0; objectiveAttempt < 36 && !placed; objectiveAttempt++) {
+                foods = [];
+                var cand = [];
+                for (var ci = 0; ci < 650; ci++) {
+                    var fx = rand(PLAY.x + 42, PLAY.x + PLAY.w - 42);
+                    var fy = rand(PLAY.y + 42, PLAY.y + PLAY.h - 42);
+                    if (dist2(fx, fy, spawn.x, spawn.y) < 125 * 125) continue;
+                    if (dist2(fx, fy, nest.x, nest.y) < 170 * 170) continue;
+                    if (pointInObstacle(fx, fy, 34) || pointNearCover(fx, fy, 14)) continue;
+                    if (!gridCanReach(reachGrid, { x: fx, y: fy })) continue;
+                    if (fy > PLAY.y + PLAY.h - 118 && (fx < PLAY.x + 175 || fx > PLAY.x + PLAY.w - 175)) continue;
+                    var edge = 1e9, fok = true;
+                    for (var z = 0; z < zones.length; z++) {
+                        var zd = Math.sqrt(dist2(fx, fy, zones[z].x, zones[z].y)) - zones[z].r;
+                        if (zd < 30) { fok = false; break; }
+                        if (zd < edge) edge = zd;
+                    }
+                    if (!fok) continue;
+                    var dNest = Math.sqrt(dist2(fx, fy, nest.x, nest.y));
+                    var edgeBonus = Math.max(0, 205 - edge) * 0.95;
+                    var corner = Math.max(0, fx - (PLAY.x + PLAY.w * 0.55)) * 0.42 +
+                        Math.max(0, Math.abs(fy - (PLAY.y + PLAY.h / 2)) - PLAY.h * 0.28) * 0.6;
+                    cand.push({ x: fx, y: fy, score: dNest * 0.5 + edgeBonus + corner + rand(0, 150) });
                 }
-                if (!fok) continue;
-                var dNest = Math.sqrt(dist2(fx, fy, nest.x, nest.y));
-                var edgeBonus = Math.max(0, 210 - edge) * 1.15;
-                var corner = Math.max(0, fx - (PLAY.x + PLAY.w * 0.55)) * 0.5
-                    + Math.max(0, Math.abs(fy - (PLAY.y + PLAY.h / 2)) - PLAY.h * 0.28) * 0.7;
-                cand.push({ x: fx, y: fy, score: dNest * 0.55 + edgeBonus + corner + rand(0, 110) });
-            }
-            cand.sort(function (a, b) { return b.score - a.score; });
-            for (var cj = 0; cj < cand.length && foods.length < L.food; cj++) {
-                var cnd = cand[cj], spaced = true;
-                for (var f = 0; f < foods.length; f++) {
-                    if (dist2(cnd.x, cnd.y, foods[f].x, foods[f].y) < 64 * 64) { spaced = false; break; }
+                cand.sort(function (a, b) { return b.score - a.score; });
+                [64, 56, 48, 40].forEach(function (spacing) {
+                    for (var cj = 0; cj < cand.length && foods.length < L.food; cj++) {
+                        var cnd = cand[cj], spaced = true;
+                        for (var f = 0; f < foods.length; f++) {
+                            if (dist2(cnd.x, cnd.y, foods[f].x, foods[f].y) < spacing * spacing) { spaced = false; break; }
+                        }
+                        if (spaced) foods.push({ x: cnd.x, y: cnd.y, kind: kinds[foods.length % kinds.length], taken: false, seed: rand(0, 6.28) });
+                    }
+                });
+                items = [];
+                guard = 0;
+                while (items.length < plannedItems.length && guard++ < 340) {
+                    var ix2 = rand(PLAY.x + 52, PLAY.x + PLAY.w - 52);
+                    var iy2 = rand(PLAY.y + 52, PLAY.y + PLAY.h - 52);
+                    var iok = dist2(ix2, iy2, spawn.x, spawn.y) > 160 * 160 &&
+                        dist2(ix2, iy2, nest.x, nest.y) > 145 * 145 &&
+                        !pointInObstacle(ix2, iy2, 38) && !pointNearCover(ix2, iy2, 16) &&
+                        gridCanReach(reachGrid, { x: ix2, y: iy2 }) &&
+                        !(iy2 > PLAY.y + PLAY.h - 118 && (ix2 < PLAY.x + 175 || ix2 > PLAY.x + PLAY.w - 175));
+                    zones.forEach(function (zone) {
+                        if (dist2(ix2, iy2, zone.x, zone.y) < Math.pow(zone.r + 34, 2)) iok = false;
+                    });
+                    foods.concat(items).forEach(function (other) {
+                        if (dist2(ix2, iy2, other.x, other.y) < 48 * 48) iok = false;
+                    });
+                    if (iok) items.push({ x: ix2, y: iy2, kind: plannedItems[items.length], taken: false, seed: rand(0, 6.28) });
                 }
-                if (spaced) foods.push({ x: cnd.x, y: cnd.y, kind: kinds[foods.length % kinds.length], taken: false, seed: rand(0, 6.28) });
+                placed = foods.length === L.food && items.length === plannedItems.length;
             }
-            items = [];
-            var itemKinds = ['leaf', 'crystal', 'flower', 'water'];
-            var itemCount = n >= 7 ? 2 : (n >= 3 ? 1 : 0);
-            guard = 0;
-            while (items.length < itemCount && guard++ < 400) {
-                var ix2 = rand(PLAY.x + 50, PLAY.x + PLAY.w - 50);
-                var iy2 = rand(PLAY.y + 50, PLAY.y + PLAY.h - 50);
-                var iok = dist2(ix2, iy2, spawn.x, spawn.y) > 160 * 160 && dist2(ix2, iy2, nest.x, nest.y) > 165 * 165 && !pointInObstacle(ix2, iy2, 50)
-                    && !(iy2 > PLAY.y + PLAY.h - 118 && (ix2 < PLAY.x + 175 || ix2 > PLAY.x + PLAY.w - 175));
-                for (var iz = 0; iz < zones.length && iok; iz++) {
-                    if (dist2(ix2, iy2, zones[iz].x, zones[iz].y) < (zones[iz].r + 46) * (zones[iz].r + 46)) iok = false;
-                }
-                if (iok) items.push({ x: ix2, y: iy2, kind: itemKinds[(n + items.length) % 4], taken: false, seed: rand(0, 6.28) });
-            }
-            placed = zones.length === L.zones && foods.length === L.food && mapIsFair(spawn, zones, foods.concat(items));
+            if (placed) placed = mapIsFair(spawn, zones, [nest].concat(foods, items, covers));
         }
+        if (!placed) {
+            // Guaranteed fair fallback: keep every level feature, shrink infection
+            // only if needed, and never start with an impossible map.
+            obstacles = fallbackObstacles(n);
+            covers = [];
+            var zoneSpots = [[390, 215], [390, 395], [590, 304], [690, 150], [690, 460], [505, 130]];
+            zones = zoneSpots.slice(0, L.zones).map(function (spot, i) {
+                var r = Math.min(L.zr, 64);
+                return { x: spot[0], y: spot[1], r: r, rBase: r, seed: i * 1.31, burstT: 6 + i, burstPhase: 0 };
+            });
+            covers = generateCovers(n, L, zones);
+            var foodSpots = [[655, 125], [705, 475], [555, 300], [430, 120], [430, 485], [285, 165], [285, 445], [625, 215], [625, 400], [505, 500]];
+            var kinds2 = ['berry', 'honey', 'crumb', 'mushroom', 'fruit', 'aphid', 'sugar'];
+            foods = foodSpots.slice(0, L.food).map(function (spot, i) {
+                return { x: spot[0], y: spot[1], kind: kinds2[i % kinds2.length], taken: false, seed: i * 0.83 };
+            });
+            items = plannedItems.map(function (kind, i) {
+                return { x: i ? 315 : 715, y: 300, kind: kind, taken: false, seed: i * 2.1 };
+            });
+            for (var shrink = 0; shrink < 22 && !mapIsFair(spawn, zones, [nest].concat(foods, items, covers)); shrink++) {
+                zones.forEach(function (zone) { zone.r *= 0.88; zone.rBase = zone.r; });
+                if (shrink >= 6 && obstacles.length) obstacles = obstacles.slice(0, obstacles.length - 1);
+            }
+            if (!mapIsFair(spawn, zones, [nest].concat(foods, items, covers))) {
+                obstacles = [];
+                zones.forEach(function (zone) { zone.r = Math.min(zone.r, 26); zone.rBase = zone.r; });
+            }
+        }
+        refreshObjectiveCache();
         zombies = L.types.map(function (type, i) {
-            var zx, zy, tries = 0;
-            do {
-                zx = rand(PLAY.x + 320, PLAY.x + PLAY.w - 60);
-                zy = rand(PLAY.y + 60, PLAY.y + PLAY.h - 60);
-                tries++;
-            } while (tries < 80 && (dist2(zx, zy, spawn.x, spawn.y) < 300 * 300 || pointInObstacle(zx, zy, 34)));
+            var zx = PLAY.x + PLAY.w - 90, zy = PLAY.y + 90 + i * 92, tries = 0, valid = false;
+            var bestSpawn = null, bestSpawnScore = -Infinity;
+            while (!valid && tries++ < 320) {
+                var candX = rand(PLAY.x + 330, PLAY.x + PLAY.w - 58);
+                var candY = rand(PLAY.y + 58, PLAY.y + PLAY.h - 58);
+                var hardOk = dist2(candX, candY, spawn.x, spawn.y) > 300 * 300 &&
+                    dist2(candX, candY, nest.x, nest.y) > 290 * 290 &&
+                    !pointInObstacle(candX, candY, 38) && !pointNearCover(candX, candY, 8);
+                if (!hardOk) continue;
+                var nearestObjective = Infinity;
+                foods.concat(items).forEach(function (other) {
+                    nearestObjective = Math.min(nearestObjective, Math.sqrt(dist2(candX, candY, other.x, other.y)));
+                });
+                var zoneClear = Infinity;
+                zones.forEach(function (zone) {
+                    zoneClear = Math.min(zoneClear, Math.sqrt(dist2(candX, candY, zone.x, zone.y)) - zone.r);
+                });
+                var scoreSpawn = Math.min(nearestObjective, 110) + Math.min(zoneClear, 70);
+                if (scoreSpawn > bestSpawnScore) {
+                    bestSpawnScore = scoreSpawn;
+                    bestSpawn = { x: candX, y: candY };
+                }
+                valid = nearestObjective > 82 && zoneClear > 34;
+                if (valid) { zx = candX; zy = candY; }
+            }
+            if (!valid && bestSpawn) { zx = bestSpawn.x; zy = bestSpawn.y; }
             var home = null;
             if (type === 'guardian' && zones.length) {
                 home = zones[i % zones.length];
-                zx = Math.max(PLAY.x + 44, Math.min(PLAY.x + PLAY.w - 44, home.x + home.r + 34));
-                zy = Math.max(PLAY.y + 44, Math.min(PLAY.y + PLAY.h - 44, home.y));
-            }
-            var waypoints = [];
-            if (type === 'patroller') {
-                for (var w = 0; w < 3; w++) {
-                    var wx = rand(PLAY.x + 200, PLAY.x + PLAY.w - 60);
-                    var wy = rand(PLAY.y + 60, PLAY.y + PLAY.h - 60);
-                    if (pointInObstacle(wx, wy, 42)) wy = PLAY.y + PLAY.h / 2;
-                    waypoints.push({ x: wx, y: wy });
+                for (var a = 0; a < 16; a++) {
+                    var ang = a / 16 * Math.PI * 2 + i;
+                    var hx = clamp(home.x + Math.cos(ang) * (home.r + 42), PLAY.x + 44, PLAY.x + PLAY.w - 44);
+                    var hy = clamp(home.y + Math.sin(ang) * (home.r + 42), PLAY.y + 44, PLAY.y + PLAY.h - 44);
+                    if (validPoint(hx, hy, zones, 36) && dist2(hx, hy, spawn.x, spawn.y) > 295 * 295 &&
+                        foods.concat(items).every(function (other) { return dist2(hx, hy, other.x, other.y) > 76 * 76; })) { zx = hx; zy = hy; break; }
                 }
             }
+            var waypoints = [];
+            if (type === 'patroller' || type === 'chaser') {
+                [150, 105, 64].forEach(function (spacing) {
+                    var wpGuard = 0;
+                    while (waypoints.length < 3 && wpGuard++ < 240) {
+                        var wx = rand(PLAY.x + 235, PLAY.x + PLAY.w - 62);
+                        var wy = rand(PLAY.y + 62, PLAY.y + PLAY.h - 62);
+                        if (!validPoint(wx, wy, zones, 40)) continue;
+                        if (waypoints.some(function (wp) { return dist2(wx, wy, wp.x, wp.y) < spacing * spacing; })) continue;
+                        waypoints.push({ x: wx, y: wy });
+                    }
+                });
+                var wpFallbacks = [{ x: zx, y: zy }, { x: 390, y: 145 }, { x: 660, y: 460 }, { x: 660, y: 145 }, { x: 390, y: 460 }];
+                wpFallbacks.forEach(function (wp) {
+                    if (waypoints.length < 3 && validPoint(wp.x, wp.y, zones, 34) &&
+                        !waypoints.some(function (other) { return dist2(wp.x, wp.y, other.x, other.y) < 70 * 70; })) {
+                        waypoints.push(wp);
+                    }
+                });
+                while (waypoints.length < 3) waypoints.push({ x: zx, y: zy });
+            }
             var zombieStart = { x: zx, y: zy };
-            resolveObstacles(zombieStart, 30);
+            resolveObstacles(zombieStart, 24);
             return {
-                x: zombieStart.x, y: zombieStart.y, type: type, home: home, waypoints: waypoints, wp: 0,
-                tx: zx, ty: zy, wait: 0, angle: rand(0, 6.28), phase: rand(0, 6.28),
-                mode: 'calm', alertT: 0, orbit: rand(0, 6.28)
+                x: zombieStart.x, y: zombieStart.y, vx: 0, vy: 0, type: type, home: home,
+                homeX: zombieStart.x, homeY: zombieStart.y, waypoints: waypoints, wp: 0,
+                tx: zombieStart.x, ty: zombieStart.y, wait: rand(0, 0.7), pauseT: 0,
+                angle: rand(0, 6.28), phase: rand(0, 6.28), mode: 'patrol', alertT: 0,
+                orbit: rand(0, 6.28), lastSeenX: zombieStart.x, lastSeenY: zombieStart.y,
+                seenT: 0, loseT: 0, searchT: 0, returnT: 0, path: [], pathI: 0, pathTx: 0, pathTy: 0,
+                repathT: Math.random() * 0.35, stuckT: 0, lastX: zombieStart.x, lastY: zombieStart.y,
+                trailT: rand(2.2, 4.2), burstT: rand(1.2, 3.2), speedNow: 0, progressT: 0, progressX: zombieStart.x, progressY: zombieStart.y
             };
         });
         if (L.boss) {
+            var qs = [652, 304], queenBest = -Infinity;
+            for (var qy = 130; qy <= 480; qy += 35) {
+                for (var qx = 500; qx <= 690; qx += 38) {
+                    if (pointInObstacle(qx, qy, 62) || pointNearCover(qx, qy, 28)) continue;
+                    var qScore = Math.min(220, Math.sqrt(dist2(qx, qy, spawn.x, spawn.y)));
+                    foods.concat(items).forEach(function (other) {
+                        qScore += Math.min(130, Math.sqrt(dist2(qx, qy, other.x, other.y)));
+                    });
+                    zombies.forEach(function (other) {
+                        qScore += Math.min(110, Math.sqrt(dist2(qx, qy, other.x, other.y)));
+                    });
+                    zones.forEach(function (zone) {
+                        qScore += Math.min(90, Math.sqrt(dist2(qx, qy, zone.x, zone.y)) - zone.r);
+                    });
+                    if (qScore > queenBest) { queenBest = qScore; qs = [qx, qy]; }
+                }
+            }
             queen = {
-                x: PLAY.x + PLAY.w - 130, y: PLAY.y + PLAY.h / 2,
-                angle: Math.PI, phase: 0, ringT: 3.2, telegraph: 0, fallen: false
+                x: qs[0], y: qs[1], vx: 0, vy: 0, angle: Math.PI, phase: 0,
+                ringT: 3.2, telegraph: 0, fallen: false, path: [], pathI: 0,
+                pathTx: 0, pathTy: 0, repathT: 0, speedNow: 0,
+                homeX: qs[0], homeY: qs[1], lastSeenX: qs[0], lastSeenY: qs[1],
+                mode: 'patrol', loseT: 0, searchT: 0
             };
+            resolveObstacles(queen, 46);
         }
         renderBackground(n);
     }
@@ -538,6 +1038,7 @@
     }
     function sprintBtnPos() { return { x: settings.lefty ? 66 : W - 66, y: H - 140, r: 38 }; }
     function trySprint() {
+        if (level < 2) return;
         if (state === 'playing' && sprintCd <= 0 && sprintT <= 0) {
             sprintT = 2.5;
             stats.sprints++;
@@ -597,6 +1098,7 @@
     window.addEventListener('keydown', function (e) {
         if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].indexOf(e.key) >= 0) e.preventDefault();
         keys[e.key.toLowerCase()] = true;
+        if (e.repeat) return;
         if (e.key === ' ' || e.key === 'Enter') handleTap(W / 2, H / 2, true);
         if (e.key.toLowerCase() === 'p' || e.key === 'Escape') togglePause();
         if (e.key === 'Shift') trySprint();
@@ -855,13 +1357,17 @@
             });
         }
     }
+    function pulse(x, y, color, max) {
+        pulses.push({ x: x, y: y, r: 12, max: max || 58, t: 0, color: color || 'rgba(253,230,138,' });
+        if (pulses.length > 18) pulses.shift();
+    }
     function floater(x, y, text, color) {
         var half = Math.min(240, text.length * 5.2);
         x = Math.max(half + 8, Math.min(W - half - 8, x));
         floaters.push({ x: x, y: y, text: text, color: color || '#fef9c3', t: 0 });
     }
     function hurtPlayer(fromX, fromY) {
-        if (player.inv > 0) return;
+        if (player.inv > 0 || completingT > 0) return;
         hearts--;
         damageTaken = true;
         player.inv = 1.6;
@@ -874,8 +1380,9 @@
         var dx = player.x - fromX, dy = player.y - fromY;
         var d = Math.sqrt(dx * dx + dy * dy);
         if (d < 1) { dx = Math.cos(player.angle + Math.PI); dy = Math.sin(player.angle + Math.PI); d = 1; }
-        player.kbx = dx / d * 330;
-        player.kby = dy / d * 330;
+        player.kbx = dx / d * 285;
+        player.kby = dy / d * 285;
+        pulses.push({ x: player.x, y: player.y, r: 18, max: 64, t: 0, color: 'rgba(248,113,113,' });
         if (hearts <= 0) {
             deathCause = 'caught';
             state = 'gameover';
@@ -886,78 +1393,232 @@
 
     // ---------- IA das zombies ----------
     var AI = {
-        wanderer:  { detect: 105, chaseMul: 1.55 },
-        patroller: { detect: 125, chaseMul: 1.7 },
-        chaser:    { detect: 205, chaseMul: 1.95 },
-        guardian:  { detect: 175, chaseMul: 1.8 }
+        wanderer:  { detect: 118, chaseMul: 1.5,  memory: 1.8, turn: 3.4 },
+        patroller: { detect: 142, chaseMul: 1.62, memory: 2.4, turn: 3.8 },
+        chaser:    { detect: 218, chaseMul: 1.92, memory: 3.4, turn: 4.6 },
+        guardian:  { detect: 185, chaseMul: 1.78, memory: 2.8, turn: 4.1 },
+        infected:  { detect: 165, chaseMul: 1.72, memory: 2.6, turn: 4.9 }
     };
-    function updateZombie(z, dt, L) {
-        var dPlayer = Math.sqrt(dist2(z.x, z.y, player.x, player.y));
+    function zombieCanSee(z, L) {
         var ai = AI[z.type];
-        var detectR = ai.detect;
+        var dx = player.x - z.x, dy = player.y - z.y;
+        var d = Math.sqrt(dx * dx + dy * dy);
+        var detect = ai.detect * (L.smart && z.type === 'chaser' ? 1.12 : 1);
         if (z.type === 'guardian' && z.home) {
             var dHomePlayer = Math.sqrt(dist2(z.home.x, z.home.y, player.x, player.y));
-            if (dHomePlayer < z.home.r + 95) detectR = Math.max(detectR, 260);
+            if (dHomePlayer < z.home.r + 105) detect = Math.max(detect, 265);
         }
-        if (z.mode === 'calm' && dPlayer < detectR && player.inv <= 0) {
+        if (hidden) detect = Math.min(detect, z.mode === 'chase' ? 54 : 42);
+        if (sprintT > 0 && !hidden) detect *= 1.16;
+        if (d > detect) return false;
+        if (!hasLineOfSight(z.x, z.y, player.x, player.y, 4)) return false;
+        if (d < 72 || hidden) return true;
+        var facing = Math.abs(angleDiff(Math.atan2(dy, dx), z.angle));
+        return facing < (z.type === 'chaser' ? 1.28 : 1.08);
+    }
+    function randomPatrolTarget(z) {
+        for (var i = 0; i < 42; i++) {
+            var tx = rand(PLAY.x + 70, PLAY.x + PLAY.w - 70);
+            var ty = rand(PLAY.y + 62, PLAY.y + PLAY.h - 62);
+            if (validPoint(tx, ty, zones, 40) && dist2(tx, ty, nest.x, nest.y) > 190 * 190) {
+                z.tx = tx; z.ty = ty;
+                return;
+            }
+        }
+        z.tx = z.homeX; z.ty = z.homeY;
+    }
+    function steerZombie(z, tx, ty, speed, dt, turnRate) {
+        var target = pathTarget(z, tx, ty, 24, dt);
+        var dx = target.x - z.x, dy = target.y - z.y;
+        var d = Math.sqrt(dx * dx + dy * dy);
+        var desiredX = 0, desiredY = 0;
+        if (d > 4) {
+            var arrive = z.pathFinal ? clamp(d / 54, z.mode === 'chase' ? 0.58 : 0.22, 1) : 1;
+            desiredX = dx / d * speed * arrive;
+            desiredY = dy / d * speed * arrive;
+            var desiredAngle = Math.atan2(dy, dx);
+            var turn = clamp(angleDiff(desiredAngle, z.angle), -turnRate * dt, turnRate * dt);
+            z.angle += turn;
+        }
+        // Gentle separation prevents a stack of zombies becoming one unfair blob.
+        zombies.forEach(function (other) {
+            if (other === z) return;
+            var sx = z.x - other.x, sy = z.y - other.y;
+            var sd2 = sx * sx + sy * sy;
+            if (sd2 > 1 && sd2 < 58 * 58) {
+                var sd = Math.sqrt(sd2);
+                desiredX += sx / sd * 34;
+                desiredY += sy / sd * 34;
+            }
+        });
+        var cover = coverAt(z.x, z.y);
+        if (cover && cover.type === 'vegetation') { desiredX *= 0.62; desiredY *= 0.62; }
+        var accel = z.mode === 'chase' ? 620 : 430;
+        var dvx = desiredX - z.vx, dvy = desiredY - z.vy;
+        var dv = Math.sqrt(dvx * dvx + dvy * dvy);
+        var maxDv = accel * dt;
+        if (dv > maxDv && dv > 0) { dvx = dvx / dv * maxDv; dvy = dvy / dv * maxDv; }
+        z.vx += dvx; z.vy += dvy;
+        var beforeX = z.x, beforeY = z.y;
+        moveEntity(z, z.vx * dt, z.vy * dt, 24);
+        var moved = Math.sqrt(dist2(z.x, z.y, beforeX, beforeY));
+        z.speedNow = dt > 0 ? moved / dt : 0;
+        z.phase += moved * 0.082;
+        if (z.speedNow > 18 && Math.abs(angleDiff(Math.atan2(z.vy, z.vx), z.angle)) < 1.2) {
+            z.angle += angleDiff(Math.atan2(z.vy, z.vx), z.angle) * Math.min(1, dt * 7);
+        }
+        if (speed > 24 && d > 42 && moved < speed * dt * 0.22) {
+            z.stuckT += dt;
+            if (z.stuckT > 0.48) {
+                z.stuckT = 0;
+                z.repathT = 0;
+                z.path.length = 0;
+                if (z.mode === 'patrol' && (z.type === 'wanderer' || z.type === 'infected')) randomPatrolTarget(z);
+                var side = Math.sin(z.phase + elapsed) >= 0 ? 1 : -1;
+                z.vx += -Math.sin(z.angle) * side * 72;
+                z.vy += Math.cos(z.angle) * side * 72;
+            }
+        } else z.stuckT = Math.max(0, z.stuckT - dt * 2);
+        return d;
+    }
+    function updateZombie(z, dt, L) {
+        var ai = AI[z.type];
+        var dPlayer = Math.sqrt(dist2(z.x, z.y, player.x, player.y));
+        var sees = zombieCanSee(z, L);
+        if (sees) {
+            if (z.mode !== 'chase') {
+                z.alertT = 0.85;
+                startleT = Math.max(startleT, 0.32);
+                sfx('alert');
+                pulse(z.x, z.y - 34, 'rgba(253,224,71,', 42);
+            }
             z.mode = 'chase';
-            z.alertT = 0.85;
-            startleT = Math.max(startleT, 0.35);
-            sfx('alert');
-        } else if (z.mode === 'chase' && (dPlayer > 300 || player.inv > 0)) {
-            z.mode = 'calm';
+            z.lastSeenX = player.x; z.lastSeenY = player.y;
+            z.seenT += dt; z.loseT = 0;
+        } else if (z.mode === 'chase') {
+            z.loseT += dt;
+            var memory = ai.memory * (L.smart && z.type === 'chaser' ? 1.35 : 1);
+            if (z.loseT > memory || dPlayer > 430) {
+                z.mode = 'search';
+                z.searchT = z.type === 'chaser' ? 2.4 : 1.7;
+                z.alertT = 0.65;
+            }
         }
-        var tx = null, ty = null, speed = L.zspeed * DIFF[settings.difficulty].z;
+        var baseSpeed = L.zspeed * DIFF[settings.difficulty].z;
+        var tx = null, ty = null, speed = baseSpeed;
         if (z.mode === 'chase') {
-            tx = player.x; ty = player.y;
-            speed = Math.min(L.zspeed * ai.chaseMul * DIFF[settings.difficulty].z, 165);
-        } else if (z.type === 'guardian' && z.home) {
-            z.orbit += dt * 0.42;
-            tx = z.home.x + Math.cos(z.orbit) * (z.home.r + 36);
-            ty = z.home.y + Math.sin(z.orbit) * (z.home.r + 36);
-            speed = L.zspeed * 1.15 * DIFF[settings.difficulty].z;
-        } else if (z.type === 'patroller' && z.waypoints.length) {
-            var wp = z.waypoints[z.wp];
-            tx = wp.x; ty = wp.y;
-            if (dist2(z.x, z.y, tx, ty) < 26 * 26) {
-                z.wait += dt;
-                if (z.wait > 0.9) { z.wait = 0; z.wp = (z.wp + 1) % z.waypoints.length; }
+            tx = z.lastSeenX; ty = z.lastSeenY;
+            if (sees && (z.type === 'chaser' || L.smart)) {
+                var lead = L.smart ? 0.42 : 0.24;
+                tx = clamp(player.x + player.vx * lead, PLAY.x + 28, PLAY.x + PLAY.w - 28);
+                ty = clamp(player.y + player.vy * lead, PLAY.y + 28, PLAY.y + PLAY.h - 28);
+                if (pointInObstacle(tx, ty, 26)) { tx = player.x; ty = player.y; }
+            }
+            speed = Math.min(baseSpeed * ai.chaseMul, L.smart ? 174 : 166);
+            if (z.type === 'infected') {
+                z.burstT -= dt;
+                if (z.burstT < -0.72) z.burstT = rand(1.5, 3.1);
+                if (z.burstT < 0) speed *= 1.22;
+            }
+        } else if (z.mode === 'search') {
+            tx = z.lastSeenX; ty = z.lastSeenY;
+            speed = baseSpeed * 1.28;
+            if (dist2(z.x, z.y, tx, ty) < 34 * 34) {
+                z.searchT -= dt;
+                z.angle += dt * (z.type === 'infected' ? 2.5 : 1.7);
                 tx = null;
+                if (z.searchT <= 0) { z.mode = 'return'; z.returnT = 0; }
+            } else {
+                z.searchT -= dt;
+                if (z.searchT <= 0) { z.mode = 'return'; z.returnT = 0; }
+            }
+        } else if (z.mode === 'return') {
+            z.returnT += dt;
+            if (z.type === 'guardian' && z.home) { tx = z.homeX; ty = z.homeY; }
+            else if (z.waypoints.length) { tx = z.waypoints[z.wp].x; ty = z.waypoints[z.wp].y; }
+            else { tx = z.homeX; ty = z.homeY; }
+            speed = baseSpeed * 1.12;
+            if (dist2(z.x, z.y, tx, ty) < 38 * 38 || z.returnT > 7) { z.mode = 'patrol'; z.wait = rand(0.25, 0.8); tx = null; }
+        } else if (z.type === 'guardian' && z.home) {
+            z.orbit += dt * 0.4;
+            for (var oi = 0; oi < 8; oi++) {
+                var oa = z.orbit + oi * 0.55;
+                tx = clamp(z.home.x + Math.cos(oa) * (z.home.r + 42), PLAY.x + 42, PLAY.x + PLAY.w - 42);
+                ty = clamp(z.home.y + Math.sin(oa) * (z.home.r + 42), PLAY.y + 42, PLAY.y + PLAY.h - 42);
+                if (validPoint(tx, ty, zones, 34)) break;
+            }
+            speed = baseSpeed * 1.08;
+        } else if (z.type === 'patroller' || z.type === 'chaser') {
+            var wp = z.waypoints[z.wp] || { x: z.homeX, y: z.homeY };
+            tx = wp.x; ty = wp.y;
+            if (dist2(z.x, z.y, tx, ty) < 30 * 30) {
+                z.wait += dt;
+                tx = null;
+                if (z.wait > 0.95) { z.wait = 0; z.wp = (z.wp + 1) % z.waypoints.length; }
             }
         } else {
-            if (z.wait > 0) { z.wait -= dt; }
-            else if (dist2(z.x, z.y, z.tx, z.ty) < 24 * 24) {
-                z.tx = rand(PLAY.x + 60, PLAY.x + PLAY.w - 60);
-                z.ty = rand(PLAY.y + 50, PLAY.y + PLAY.h - 50);
-                z.wait = rand(0.3, 1.3);
-            } else { tx = z.tx; ty = z.ty; }
+            // Wanderer and infected: unpredictable routes, pauses, and sudden turns.
+            if (z.pauseT > 0) {
+                z.pauseT -= dt;
+                if (z.type === 'infected') z.angle += Math.sin(elapsed * 3.1 + z.phase) * dt * 1.8;
+            } else if (dist2(z.x, z.y, z.tx, z.ty) < 30 * 30 || z.wait > 7) {
+                randomPatrolTarget(z);
+                z.pauseT = z.type === 'infected' ? rand(0.15, 0.75) : rand(0.45, 1.35);
+                z.wait = 0;
+            } else {
+                tx = z.tx; ty = z.ty;
+                z.wait += dt;
+                if (z.type === 'infected') {
+                    z.burstT -= dt;
+                    if (z.burstT < -0.55) { z.burstT = rand(1.1, 2.8); if (Math.random() < 0.42) randomPatrolTarget(z); }
+                    if (z.burstT < 0) speed *= 1.3;
+                }
+            }
+        }
+        if (z.mode === 'patrol' && tx !== null) {
+            z.progressT += dt;
+            if (z.progressT > 4.2) {
+                if (dist2(z.x, z.y, z.progressX, z.progressY) < 20 * 20) {
+                    z.repathT = 0;
+                    z.path.length = 0;
+                    if (z.type === 'patroller' || z.type === 'chaser') z.wp = (z.wp + 1) % Math.max(1, z.waypoints.length);
+                    else if (z.type === 'guardian') z.orbit += 1.9;
+                    else randomPatrolTarget(z);
+                }
+                z.progressT = 0;
+                z.progressX = z.x;
+                z.progressY = z.y;
+            }
+        } else {
+            z.progressT = 0;
+            z.progressX = z.x;
+            z.progressY = z.y;
         }
         if (tx !== null) {
-            var dx = tx - z.x, dy = ty - z.y;
-            var d = Math.sqrt(dx * dx + dy * dy) || 1;
-            var wob = Math.sin(elapsed * 2.2 + z.phase) * (z.mode === 'chase' ? 0.06 : 0.22);
-            var ang = Math.atan2(dy, dx) + wob;
-            z.angle = ang;
-            var step = Math.min(speed * dt, d);
-            var beforeX = z.x, beforeY = z.y;
-            z.x += Math.cos(ang) * step;
-            z.y += Math.sin(ang) * step;
-            z.phase += dt * speed * 0.16;
-            z.x = Math.max(PLAY.x + 24, Math.min(PLAY.x + PLAY.w - 24, z.x));
-            z.y = Math.max(PLAY.y + 24, Math.min(PLAY.y + PLAY.h - 24, z.y));
-            resolveObstacles(z, 26);
-            var moved = Math.sqrt(dist2(z.x, z.y, beforeX, beforeY));
-            if (step > 0.5 && moved < step * 0.35 && obstacles.length) {
-                var side = Math.sin(z.phase * 0.7) >= 0 ? 1 : -1;
-                z.x += -Math.sin(ang) * side * speed * dt * 0.9;
-                z.y += Math.cos(ang) * side * speed * dt * 0.9;
-                z.x = Math.max(PLAY.x + 24, Math.min(PLAY.x + PLAY.w - 24, z.x));
-                z.y = Math.max(PLAY.y + 24, Math.min(PLAY.y + PLAY.h - 24, z.y));
-                resolveObstacles(z, 26);
+            steerZombie(z, tx, ty, speed, dt, ai.turn);
+        } else {
+            var damp = Math.exp(-7 * dt);
+            z.vx *= damp; z.vy *= damp;
+            moveEntity(z, z.vx * dt, z.vy * dt, 24);
+            z.speedNow = Math.sqrt(z.vx * z.vx + z.vy * z.vy);
+        }
+        if (z.type === 'infected' && z.speedNow > 24) {
+            z.trailT -= dt;
+            if (z.trailT <= 0) {
+                z.trailT = rand(3.4, 4.8);
+                var patchClear = dist2(z.x, z.y, nest.x, nest.y) > 150 * 150 &&
+                    !pointNearCover(z.x, z.y, 18) &&
+                    foods.concat(items).every(function (other) { return dist2(z.x, z.y, other.x, other.y) > 68 * 68; });
+                if (patchClear && patches.length < 12) {
+                    patches.push({ x: z.x, y: z.y, r: rand(34, 44), t: 0, life: 8, seed: rand(0, 6.28) });
+                    pulse(z.x, z.y, 'rgba(251,146,60,', 52);
+                } else if (!patchClear) {
+                    z.trailT = 0.45;
+                }
             }
         }
         if (z.alertT > 0) z.alertT -= dt;
-        if (dPlayer < 36) hurtPlayer(z.x, z.y);
+        if (dPlayer < 38 && (!hidden || dPlayer < 29)) hurtPlayer(z.x, z.y);
     }
 
     function updateQueen(dt) {
@@ -970,18 +1631,46 @@
             sfx('alert');
             burst(queen.x, queen.y - 40, '#fbbf24', 24, 150);
         }
-        if (d < 340 && player.inv <= 0) {
-            var ang = Math.atan2(player.y - queen.y, player.x - queen.x);
-            queen.angle = ang;
-            var speed = (d > 120 ? 96 : 58) * (1 + (queenPhase - 1) * 0.22) * DIFF[settings.difficulty].z;
-            queen.x += Math.cos(ang) * speed * dt;
-            queen.y += Math.sin(ang) * speed * dt;
-            queen.phase += dt * speed * 0.075;
+        var sees = d < (hidden ? 105 : 355) && hasLineOfSight(queen.x, queen.y, player.x, player.y, 8);
+        if (sees) {
+            queen.mode = 'chase';
+            queen.lastSeenX = player.x; queen.lastSeenY = player.y; queen.loseT = 0;
+        } else if (queen.mode === 'chase') {
+            queen.loseT += dt;
+            if (queen.loseT > 2.6) { queen.mode = 'search'; queen.searchT = 2.2; }
         }
-        queen.x = Math.max(PLAY.x + 56, Math.min(PLAY.x + PLAY.w - 56, queen.x));
-        queen.y = Math.max(PLAY.y + 56, Math.min(PLAY.y + PLAY.h - 56, queen.y));
-        resolveObstacles(queen, 48);
-        if (d < 64) hurtPlayer(queen.x, queen.y);
+        var queenTargetX = null, queenTargetY = null, queenSpeed = 0;
+        if (queen.mode === 'chase') {
+            queenTargetX = queen.lastSeenX; queenTargetY = queen.lastSeenY;
+            queenSpeed = (d > 125 ? 94 : 57) * (1 + (queenPhase - 1) * 0.2) * DIFF[settings.difficulty].z;
+        } else if (queen.mode === 'search') {
+            queen.searchT -= dt;
+            queenTargetX = queen.lastSeenX; queenTargetY = queen.lastSeenY;
+            queenSpeed = 72 * DIFF[settings.difficulty].z;
+            if (queen.searchT <= 0 || dist2(queen.x, queen.y, queenTargetX, queenTargetY) < 42 * 42) queen.mode = 'return';
+        } else if (queen.mode === 'return') {
+            queenTargetX = queen.homeX; queenTargetY = queen.homeY;
+            queenSpeed = 68 * DIFF[settings.difficulty].z;
+            if (dist2(queen.x, queen.y, queenTargetX, queenTargetY) < 44 * 44) queen.mode = 'patrol';
+        }
+        if (queenTargetX !== null) {
+            var speed = queenSpeed;
+            var target = pathTarget(queen, queenTargetX, queenTargetY, 42, dt);
+            var dx = target.x - queen.x, dy = target.y - queen.y;
+            var td = Math.sqrt(dx * dx + dy * dy) || 1;
+            queen.angle += clamp(angleDiff(Math.atan2(dy, dx), queen.angle), -2.5 * dt, 2.5 * dt);
+            var desiredX = dx / td * speed, desiredY = dy / td * speed;
+            queen.vx += clamp(desiredX - queen.vx, -360 * dt, 360 * dt);
+            queen.vy += clamp(desiredY - queen.vy, -360 * dt, 360 * dt);
+        } else {
+            var qdamp = Math.exp(-4.5 * dt);
+            queen.vx *= qdamp; queen.vy *= qdamp;
+        }
+        var beforeX = queen.x, beforeY = queen.y;
+        moveEntity(queen, queen.vx * dt, queen.vy * dt, 46);
+        queen.speedNow = dt > 0 ? Math.sqrt(dist2(queen.x, queen.y, beforeX, beforeY)) / dt : 0;
+        queen.phase += Math.sqrt(dist2(queen.x, queen.y, beforeX, beforeY)) * 0.045;
+        if (d < 66 && (!hidden || d < 44)) hurtPlayer(queen.x, queen.y);
         // ataque de anel de esporos
         if (queen.telegraph > 0) {
             queen.telegraph -= dt;
@@ -993,7 +1682,7 @@
             }
         } else {
             queen.ringT -= dt;
-            if (queen.ringT <= 0 && d < 300) {
+            if (queen.ringT <= 0 && d < 300 && !hidden) {
                 queen.telegraph = queenPhase >= 3 ? 0.7 : 0.85;
                 queen.ringT = queenPhase >= 3 ? 4.6 : (queenPhase === 2 ? 5.6 : 6.5);
                 sfx('alert');
@@ -1003,6 +1692,25 @@
         }
     }
 
+    function updateAmbient(dt) {
+        if (reduced || state !== 'playing') return;
+        ambientT -= dt;
+        if (ambientT > 0 || particles.length > 118) return;
+        ambientT = 0.16;
+        if (zones && zones.length && Math.random() < 0.72) {
+            var z = zones[Math.floor(Math.random() * zones.length)];
+            particles.push({
+                x: z.x + rand(-z.r * 0.65, z.r * 0.65), y: z.y + rand(-z.r * 0.45, z.r * 0.45),
+                vx: rand(-8, 8), vy: rand(-28, -13), life: 1.05, t: 0, color: '#fdba74', r: rand(1.5, 3)
+            });
+        } else if (zombies && zombies.length) {
+            var zb = zombies[Math.floor(Math.random() * zombies.length)];
+            particles.push({
+                x: zb.x + Math.cos(zb.angle) * 48, y: zb.y + Math.sin(zb.angle) * 48,
+                vx: rand(-7, 7), vy: rand(-24, -11), life: 0.85, t: 0, color: '#fdba74', r: rand(1.4, 2.8)
+            });
+        }
+    }
     function update(dt) {
         elapsed += dt;
         if (toast) { toast.t += dt; if (toast.t > 3.4) toast = null; }
@@ -1010,16 +1718,22 @@
         if (shake > 0) shake = Math.max(0, shake - dt * 26);
         if (hurtFlash > 0) hurtFlash = Math.max(0, hurtFlash - dt * 1.4);
         if (startleT > 0) startleT = Math.max(0, startleT - dt);
-        particles = particles.filter(function (p) {
-            p.t += dt;
-            p.x += p.vx * dt; p.y += p.vy * dt;
-            p.vy += 130 * dt;
-            return p.t < p.life;
-        });
-        floaters = floaters.filter(function (f) {
+        // In-place compaction avoids allocating new particle arrays every frame.
+        for (var pi = particles.length - 1; pi >= 0; pi--) {
+            var p = particles[pi];
+            p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 130 * dt;
+            if (p.t >= p.life) { particles[pi] = particles[particles.length - 1]; particles.pop(); }
+        }
+        for (var fi = floaters.length - 1; fi >= 0; fi--) {
+            var f = floaters[fi];
             f.t += dt; f.y -= 34 * dt;
-            return f.t < 1.15;
-        });
+            if (f.t >= 1.15) floaters.splice(fi, 1);
+        }
+        for (var ui = pulses.length - 1; ui >= 0; ui--) {
+            pulses[ui].t += dt;
+            pulses[ui].r += (pulses[ui].max - pulses[ui].r) * Math.min(1, dt * 7);
+            if (pulses[ui].t > 0.55) pulses.splice(ui, 1);
+        }
         if (freezeT > 0) { freezeT = Math.max(0, freezeT - dt); return; }
         if (state === 'banner') {
             bannerT += dt;
@@ -1034,6 +1748,13 @@
         if (state !== 'playing') return;
 
         var L = LEVELS[level - 1];
+        if (completingT > 0) {
+            completingT -= dt;
+            player.moving = false;
+            player.speed = 0;
+            if (completingT <= 0) state = 'leveldone';
+            return;
+        }
         stats.playTime += dt;
         levelT += dt;
         saveT += dt;
@@ -1043,82 +1764,131 @@
         var timeExpired = timeLeft <= 0;
         if (timeExpired) timeLeft = 0;
         if (player.inv > 0) player.inv -= dt;
+        if (speedT > 0) speedT -= dt;
+        updateAmbient(dt);
 
-        // movimento: aceleração suave, diagonal normalizada, inércia
+        // Terrain and hiding are decided from Lina's actual position/speed.
+        player.cover = coverAt(player.x, player.y);
+        var terrainMul = 1;
+        if (player.cover) {
+            terrainMul = player.cover.type === 'vegetation' ? 0.62 : (player.cover.type === 'tunnel' ? 0.84 : 0.92);
+        }
+        var inPatch = false;
+        for (var pai = patches.length - 1; pai >= 0; pai--) {
+            var patch = patches[pai];
+            patch.t += dt;
+            if (patch.t >= patch.life) { patches.splice(pai, 1); continue; }
+            if (patch.t > 0.7 && dist2(player.x, player.y, patch.x, patch.y) < Math.pow(patch.r - 6, 2)) inPatch = true;
+        }
+        if (inPatch) terrainMul = Math.min(terrainMul, 0.72);
+
+        // Input: keyboard is digital; joystick/drag keep analogue magnitude.
         var ix = 0, iy = 0;
         if (keys['arrowleft'] || keys['a']) ix -= 1;
         if (keys['arrowright'] || keys['d']) ix += 1;
         if (keys['arrowup'] || keys['w']) iy -= 1;
         if (keys['arrowdown'] || keys['s']) iy += 1;
-        if (joy.active && (Math.abs(joy.dx) > 0.14 || Math.abs(joy.dy) > 0.14)) {
-            ix = joy.dx;
-            iy = joy.dy;
+        if (joy.active) {
+            var joyLen = Math.sqrt(joy.dx * joy.dx + joy.dy * joy.dy);
+            if (joyLen > 0.14) {
+                var joyStrength = clamp((joyLen - 0.14) / 0.86, 0, 1);
+                ix = joy.dx / joyLen * joyStrength;
+                iy = joy.dy / joyLen * joyStrength;
+            } else { ix = 0; iy = 0; }
         } else if (pointer.down) {
             var pdx = pointer.x - player.x, pdy = pointer.y - player.y;
             var pd = Math.sqrt(pdx * pdx + pdy * pdy);
-            if (pd > 14) {
-                var strength = Math.min(1, pd / 90);
+            if (pd > 12) {
+                var strength = clamp((pd - 12) / 82, 0, 1);
                 ix = pdx / pd * strength;
                 iy = pdy / pd * strength;
             }
         }
         var il = Math.sqrt(ix * ix + iy * iy);
-        if (il > 1) { ix /= il; iy /= il; }
+        if (il > 1) { ix /= il; iy /= il; il = 1; }
         if (sprintT > 0) {
             sprintT -= dt;
-            if (Math.random() < 0.65) {
-                particles.push({ x: player.x + rand(-8, 8), y: player.y + rand(-6, 10), vx: -player.vx * 0.25, vy: rand(-14, 14), life: 0.42, t: 0, color: '#bae6fd', r: rand(2.4, 4.4) });
+            if (!reduced && Math.random() < 0.55 && particles.length < 130) {
+                particles.push({ x: player.x + rand(-8, 8), y: player.y + rand(-6, 10), vx: -player.vx * 0.22, vy: rand(-13, 13), life: 0.4, t: 0, color: '#bae6fd', r: rand(2.2, 4.2) });
             }
         }
         if (sprintCd > 0) sprintCd -= dt;
         var carryMul = carrying ? FOOD_INFO[carrying.kind].speed : 1;
-        var ACCEL = (sprintT > 0 ? 2400 : 1500) * (0.72 + carryMul * 0.28);
-        var MAXV = (sprintT > 0 ? 338 : 218) * carryMul;
-        player.vx += ix * ACCEL * dt;
-        player.vy += iy * ACCEL * dt;
-        var damp = Math.exp(-(il > 0.05 ? 2.1 : 5.2) * dt);
-        player.vx *= damp;
-        player.vy *= damp;
-        var spd = Math.sqrt(player.vx * player.vx + player.vy * player.vy);
-        if (spd > MAXV) {
-            player.vx = player.vx / spd * MAXV;
-            player.vy = player.vy / spd * MAXV;
-            spd = MAXV;
+        var maxSpeed = 218 * carryMul * terrainMul;
+        if (sprintT > 0) maxSpeed *= 1.48;
+        if (speedT > 0) maxSpeed *= 1.27;
+        maxSpeed = Math.min(maxSpeed, 365);
+        var desiredVx = ix * maxSpeed, desiredVy = iy * maxSpeed;
+        var currentSpeed = Math.sqrt(player.vx * player.vx + player.vy * player.vy);
+        var reversing = il > 0.05 && currentSpeed > 35 &&
+            (player.vx * ix + player.vy * iy) / currentSpeed < -0.25;
+        var accel = il > 0.05 ? (reversing ? 2050 : 1380) : 1780;
+        accel *= 0.78 + carryMul * 0.22;
+        var dvx = desiredVx - player.vx, dvy = desiredVy - player.vy;
+        var dv = Math.sqrt(dvx * dvx + dvy * dvy);
+        var maxDv = accel * dt;
+        if (dv > maxDv && dv > 0) { dvx = dvx / dv * maxDv; dvy = dvy / dv * maxDv; }
+        player.vx += dvx; player.vy += dvy;
+        var beforeX = player.x, beforeY = player.y;
+        var hit = moveEntity(player, (player.vx + player.kbx) * dt, (player.vy + player.kby) * dt, 22);
+        if (hit) {
+            var intoWall = player.vx * hit.x + player.vy * hit.y;
+            if (intoWall < 0) {
+                player.vx -= intoWall * hit.x;
+                player.vy -= intoWall * hit.y;
+            }
+            var kbInto = player.kbx * hit.x + player.kby * hit.y;
+            if (kbInto < 0) { player.kbx -= kbInto * hit.x; player.kby -= kbInto * hit.y; }
         }
-        player.x += (player.vx + (player.kbx || 0)) * dt;
-        player.y += (player.kby ? player.vy + player.kby : player.vy) * dt;
         if (player.kbx || player.kby) {
-            var kbDamp = Math.exp(-6 * dt);
+            var kbDamp = Math.exp(-6.5 * dt);
             player.kbx *= kbDamp; player.kby *= kbDamp;
             if (Math.abs(player.kbx) < 4) player.kbx = 0;
             if (Math.abs(player.kby) < 4) player.kby = 0;
         }
-        player.x = Math.max(PLAY.x + 22, Math.min(PLAY.x + PLAY.w - 22, player.x));
-        player.y = Math.max(PLAY.y + 22, Math.min(PLAY.y + PLAY.h - 22, player.y));
-        resolveObstacles(player, 24);
-        player.moving = spd > 24;
+        var travelled = Math.sqrt(dist2(player.x, player.y, beforeX, beforeY));
+        player.speed = dt > 0 ? travelled / dt : 0;
+        player.moving = player.speed > 18;
         if (player.moving) {
-            var target = Math.atan2(player.vy, player.vx);
-            var diff = target - player.angle;
-            while (diff > Math.PI) diff -= Math.PI * 2;
-            while (diff < -Math.PI) diff += Math.PI * 2;
-            player.angle += diff * Math.min(1, dt * 11);
-            player.phase += dt * spd * 0.085;
+            var targetAngle = Math.atan2(player.y - beforeY, player.x - beforeX);
+            var maxTurn = (player.speed < 70 ? 7.5 : 10.5) * dt;
+            player.angle += clamp(angleDiff(targetAngle, player.angle), -maxTurn, maxTurn);
+            player.phase += travelled * 0.082;
+        }
+        player.cover = coverAt(player.x, player.y);
+        hidden = !!(player.cover && coverEnergy > 0 && sprintT <= 0 &&
+            player.speed < (player.cover.type === 'vegetation' ? 150 : 208));
+        if (hidden) {
+            coverEnergy = Math.max(0, coverEnergy - dt / 4.2);
+            coverRestT = 0;
+            if (coverEnergy <= 0 && !player.coverWarned) {
+                player.coverWarned = true;
+                floater(player.x, player.y - 48, 'The leaves rustle!', '#fde68a');
+                pulse(player.x, player.y, 'rgba(253,230,138,', 70);
+            }
+        } else {
+            coverRestT += dt;
+            if (coverRestT > 0.8) coverEnergy = Math.min(1, coverEnergy + dt / 6);
+            if (coverEnergy > 0.35) player.coverWarned = false;
         }
 
         if (!carrying) {
-            foods.forEach(function (f) {
-                if (!carrying && !f.taken && dist2(player.x, player.y, f.x, f.y) < 36 * 36) {
-                    carrying = f;
+            for (var foi = 0; foi < foods.length; foi++) {
+                var food = foods[foi];
+                if (!food.taken && dist2(player.x, player.y, food.x, food.y) < 35 * 35) {
+                    carrying = food;
                     sfx('click');
-                    burst(f.x, f.y, '#fde68a', 8, 80);
-                    floater(f.x, f.y - 24, FOOD_INFO[f.kind].label + ' · to the nest!', '#fef9c3');
+                    burst(food.x, food.y, '#fde68a', 9, 82);
+                    pulse(food.x, food.y, 'rgba(253,230,138,', 54);
+                    floater(food.x, food.y - 26, FOOD_INFO[food.kind].label + ' · to the nest!', '#fef9c3');
+                    break;
                 }
-            });
+            }
         } else if (dist2(player.x, player.y, nest.x, nest.y) < 62 * 62) {
             var delivered = carrying;
             carrying = null;
             delivered.taken = true;
+            refreshObjectiveCache();
             stats.food++;
             combo = comboT > 0 ? combo + 1 : 1;
             comboT = 10;
@@ -1127,14 +1897,13 @@
             score += points + comboBonus;
             sfx('food');
             burst(nest.x, nest.y, '#86efac', 18, 120);
+            pulse(nest.x, nest.y, 'rgba(134,239,172,', 76);
             floater(nest.x + 18, nest.y - 46, '+' + points + (comboBonus ? ' · Combo ×' + combo : ''), '#bbf7d0');
             saveAll();
             if (foods.every(function (o) { return o.taken; })) {
                 var bonus = 100 + Math.round(timeLeft) * 5;
                 score += bonus;
-                lastStars = 1
-                    + (timeLeft >= levelTimeTotal * 0.35 ? 1 : 0)
-                    + (!damageTaken ? 1 : 0);
+                lastStars = 1 + (timeLeft >= levelTimeTotal * 0.35 ? 1 : 0) + (!damageTaken ? 1 : 0);
                 if (!stars[level] || lastStars > stars[level]) {
                     stars[level] = lastStars;
                     try { localStorage.setItem('forager-stars', JSON.stringify(stars)); } catch (e) {}
@@ -1155,20 +1924,24 @@
                 if (totalStars() >= 10) unlock('stars10');
                 saveAll();
                 track('forager_level_complete', { level: level, stars: lastStars, score: score, seconds: Math.round(levelT) });
-                state = 'leveldone';
+                completingT = reduced ? 0.25 : 0.85;
+                player.vx = 0; player.vy = 0; player.kbx = 0; player.kby = 0;
+                clearInputs();
                 sfx('done');
                 burst(player.x, player.y - 10, '#86efac', 34, 190);
                 burst(nest.x, nest.y - 10, '#fde68a', 24, 160);
+                pulse(player.x, player.y, 'rgba(134,239,172,', 96);
                 floater(player.x, player.y - 44, '+' + bonus + ' bonus', '#86efac');
             }
         }
         items.forEach(function (it) {
-            if (!it.taken && dist2(player.x, player.y, it.x, it.y) < 36 * 36) {
+            if (!it.taken && dist2(player.x, player.y, it.x, it.y) < 35 * 35) {
                 it.taken = true;
                 stats.items++;
                 if (stats.items >= 5) unlock('treasure');
                 saveAll();
                 sfx('food');
+                pulse(it.x, it.y, 'rgba(165,243,252,', 62);
                 if (it.kind === 'leaf') {
                     if (hearts < 3) { hearts++; floater(it.x, it.y - 20, '+1 ❤️', '#86efac'); }
                     else { score += 50; floater(it.x, it.y - 20, '+50', '#86efac'); }
@@ -1177,11 +1950,17 @@
                     score += 100;
                     floater(it.x, it.y - 20, '+100 💎', '#a5f3fc');
                     burst(it.x, it.y, '#a5f3fc', 18, 125);
+                } else if (it.kind === 'speed') {
+                    speedT = 6;
+                    score += 25;
+                    floater(it.x, it.y - 20, '⚡ Speed boost!', '#bae6fd');
+                    burst(it.x, it.y, '#bae6fd', 20, 135);
                 } else if (it.kind === 'flower') {
-                    score += 150;
-                    timeLeft += 5;
-                    floater(it.x, it.y - 20, '+150 · +5s 🌸', '#fde68a');
-                    burst(it.x, it.y, '#fde68a', 22, 140);
+                    score += 175;
+                    timeLeft += 6;
+                    if (hearts < 3 && level >= 7) hearts++;
+                    floater(it.x, it.y - 20, '🌸 Rare flower · +175 · +6s', '#fde68a');
+                    burst(it.x, it.y, '#fde68a', 24, 145);
                 } else {
                     timeLeft += 8;
                     floater(it.x, it.y - 20, '+8s 💧', '#93c5fd');
@@ -1189,24 +1968,61 @@
                 }
             }
         });
+
+        var sporeExposure = inPatch;
         zones.forEach(function (z) {
-            z.r = level >= 7 && !reduced ? z.rBase * (1 + Math.sin(elapsed * 1.35 + z.seed) * 0.1) : z.rBase;
-            if (dist2(player.x, player.y, z.x, z.y) < (z.r - 8) * (z.r - 8)) {
-                hurtPlayer(z.x, z.y);
+            z.r = L.fungus && !reduced ? z.rBase * (1 + Math.sin(elapsed * 1.25 + z.seed) * 0.07) : z.rBase;
+            if (L.fungus) {
+                z.burstT -= dt;
+                if (z.burstPhase === 0 && z.burstT <= 0.85) {
+                    z.burstPhase = 1;
+                    if (dist2(player.x, player.y, z.x, z.y) < Math.pow(z.r + 95, 2)) sfx('alert');
+                } else if (z.burstPhase === 1 && z.burstT <= 0) {
+                    z.burstPhase = 2;
+                    z.burstT = 1.25;
+                    burst(z.x, z.y, '#fdba74', 18, 125);
+                    pulse(z.x, z.y, 'rgba(251,146,60,', z.r + 42);
+                } else if (z.burstPhase === 2 && z.burstT <= 0) {
+                    z.burstPhase = 0;
+                    z.burstT = rand(6.5, 10.5);
+                }
             }
+            var dz = Math.sqrt(dist2(player.x, player.y, z.x, z.y));
+            if (dz < z.r - 12) hurtPlayer(z.x, z.y);
+            else if (z.burstPhase === 2 && dz < z.r + 34) sporeExposure = true;
         });
+        if (sporeExposure && player.inv <= 0) {
+            exposure += dt;
+            if (exposure > 0.72) {
+                exposure = 0;
+                floater(player.x, player.y - 48, 'Too many spores!', '#fdba74');
+                hurtPlayer(player.x + Math.cos(player.angle) * 24, player.y + Math.sin(player.angle) * 24);
+            }
+        } else exposure = Math.max(0, exposure - dt * 1.8);
+
         if (queen && !queen.fallen) updateQueen(dt);
-        rings = rings.filter(function (ring) {
+        for (var ri = rings.length - 1; ri >= 0; ri--) {
+            var ring = rings[ri];
             ring.r += 215 * dt;
-            var d = Math.sqrt(dist2(player.x, player.y, ring.x, ring.y));
-            if (!ring.hit && Math.abs(d - ring.r) < 17) {
+            var rd = Math.sqrt(dist2(player.x, player.y, ring.x, ring.y));
+            if (!ring.hit && Math.abs(rd - ring.r) < 16) {
                 ring.hit = true;
                 hurtPlayer(ring.x, ring.y);
             }
-            return ring.r < 205;
+            if (ring.r >= 205) rings.splice(ri, 1);
+        }
+        dangerLevel = 0;
+        zombies.forEach(function (z) {
+            updateZombie(z, dt, L);
+            var zd = Math.sqrt(dist2(z.x, z.y, player.x, player.y));
+            if (z.mode === 'chase') dangerLevel = Math.max(dangerLevel, clamp(1 - zd / 330, 0.35, 1));
+            else if (z.mode === 'search') dangerLevel = Math.max(dangerLevel, 0.45);
+            else if (zd < 118) dangerLevel = Math.max(dangerLevel, 0.3);
         });
-        zombies.forEach(function (z) { updateZombie(z, dt, L); });
-        if (timeExpired && state === 'playing') {
+        if (queen && !queen.fallen && dist2(queen.x, queen.y, player.x, player.y) < 300 * 300) {
+            dangerLevel = Math.max(dangerLevel, 0.72);
+        }
+        if (timeExpired && state === 'playing' && completingT <= 0) {
             deathCause = 'time';
             state = 'gameover';
             track('forager_game_over', { level: level, cause: deathCause, score: score });
@@ -1264,8 +2080,16 @@
         opts = opts || {};
         var antKey = opts.queen ? 'queen' : (zombie ? 'zombie' : 'lina');
         if (imgReady(antKey)) {
-            var im = IMG[antKey];
-            var ah = 108 * scale, aw = ah * im.naturalWidth / im.naturalHeight;
+            if (!SPRITES[antKey]) makeSprite(antKey);
+            var sprite = SPRITES[antKey];
+            var im = sprite ? sprite.canvas : IMG[antKey];
+            var srcX = sprite ? sprite.x : 0, srcY = sprite ? sprite.y : 0;
+            var srcW = sprite ? sprite.w : im.naturalWidth, srcH = sprite ? sprite.h : im.naturalHeight;
+            var fullW = sprite ? sprite.iw : im.naturalWidth, fullH = sprite ? sprite.ih : im.naturalHeight;
+            var ah = 108 * scale, aw = ah * fullW / fullH;
+            var cropW = aw * srcW / fullW, cropH = ah * srcH / fullH;
+            var cropCx = (srcX + srcW / 2 - fullW / 2) / fullW * aw;
+            var cropCy = (srcY + srcH / 2 - fullH / 2) / fullH * ah;
             var breathe2 = opts.idle ? 1 + Math.sin(elapsed * 2.6) * 0.018 : 1;
             ctx.save();
             ctx.translate(x, y);
@@ -1276,23 +2100,23 @@
             ctx.beginPath(); ctx.ellipse(2, 6, aw * 0.27, ah * 0.38, 0, 0, 6.29); ctx.fill();
             var ph = opts.idle ? elapsed * 3.2 : phase * 1.9;
             var amp = (opts.idle ? 0.9 : 2.6) * scale;
-            var cols = 16, rows = 22, tw = aw / cols, th = ah / rows;
+            // Fewer, larger tiles on small screens; same leg-wave identity.
+            var cols = 8;
+            var rows = 12;
+            var tw = cropW / cols, th = cropH / rows;
             for (var r2 = 0; r2 < rows; r2++) {
                 for (var c2 = 0; c2 < cols; c2++) {
                     var u = c2 / cols, v = r2 / rows;
                     var leg = Math.abs(u - 0.5) * 2;
                     var offX = Math.sin(ph - v * 6.5) * amp * (0.25 + leg * 1.5);
                     var offY = Math.cos(ph - v * 6.5 + (u < 0.5 ? 0 : Math.PI)) * amp * 0.8 * leg * leg;
-                    ctx.drawImage(im, u * im.naturalWidth, v * im.naturalHeight,
-                        im.naturalWidth / cols + 1, im.naturalHeight / rows + 1,
-                        -aw / 2 + c2 * tw + offX, -ah / 2 + r2 * th + offY, tw + 1.2, th + 1.2);
+                    ctx.drawImage(im, srcX + u * srcW, srcY + v * srcH,
+                        srcW / cols + 1, srcH / rows + 1,
+                        cropCx - cropW / 2 + c2 * tw + offX,
+                        cropCy - cropH / 2 + r2 * th + offY, tw + 1.2, th + 1.2);
                 }
             }
             ctx.restore();
-            if (zombie && !opts.queen && !reduced && Math.random() < 0.06) {
-                particles.push({ x: x + Math.cos(angle) * 52 * scale, y: y + Math.sin(angle) * 52 * scale,
-                    vx: rand(-8, 8), vy: rand(-26, -12), life: 0.9, t: 0, color: '#fdba74', r: rand(1.6, 3) });
-            }
             return;
         }
         var d = zombie ? ANT_ZOMBIE : ANT_HEALTHY;
@@ -1488,25 +2312,53 @@
             ctx.save();
             ctx.fillStyle = 'rgba(0,0,0,.28)';
             ctx.beginPath(); ctx.roundRect(o.x + 4, o.y + 7, o.w, o.h, 16); ctx.fill();
-            if (imgReady(o.type === 'log' ? 'log' : 'rock')) {
-                var oim = IMG[o.type === 'log' ? 'log' : 'rock'];
+            if ((o.type === 'log' || o.type === 'root') && imgReady('log')) {
+                var oim = IMG.log;
                 ctx.save();
                 ctx.translate(o.x + o.w / 2, o.y + o.h / 2);
-                if (o.type === 'log' && o.h > o.w) ctx.rotate(Math.PI / 2);
-                var ow = o.type === 'log' && o.h > o.w ? o.h : o.w;
-                var oh = o.type === 'log' && o.h > o.w ? o.w : o.h;
-                ctx.drawImage(oim, -ow / 2 - 4, -oh / 2 - 6, ow + 8, oh + 12);
+                if (o.h > o.w) ctx.rotate(Math.PI / 2);
+                var ow = o.h > o.w ? o.h : o.w;
+                var oh = o.h > o.w ? o.w : o.h;
+                if (o.type === 'root') {
+                    // A root is a darker, mossy crop of the same realistic bark,
+                    // never the flat brown plank used as a loading fallback.
+                    ctx.filter = 'brightness(.68) saturate(.78) contrast(1.12)';
+                    ctx.drawImage(oim, 52, 14, 336, 104, -ow / 2 - 5, -oh / 2 - 7, ow + 10, oh + 14);
+                    ctx.filter = 'brightness(.5) saturate(.7)';
+                    ctx.globalAlpha = 0.42;
+                    ctx.drawImage(oim, 120, 42, 250, 62, -ow / 2 + 4, -oh / 2 + 3, ow - 8, oh - 4);
+                    ctx.globalAlpha = 1;
+                    ctx.filter = 'none';
+                } else {
+                    ctx.drawImage(oim, -ow / 2 - 4, -oh / 2 - 6, ow + 8, oh + 12);
+                }
                 ctx.restore();
                 ctx.restore();
                 return;
             }
-            if (o.type === 'log') {
+            if (o.type === 'rock' && imgReady('rock')) {
+                var rim = IMG.rock;
+                ctx.drawImage(rim, o.x - 4, o.y - 6, o.w + 8, o.h + 12);
+                ctx.restore();
+                return;
+            }
+            if (o.type === 'log' || o.type === 'root') {
                 var lg = ctx.createLinearGradient(o.x, o.y, o.x, o.y + o.h);
                 lg.addColorStop(0, '#8a5a2b');
                 lg.addColorStop(0.5, '#65401d');
                 lg.addColorStop(1, '#3f2712');
                 ctx.fillStyle = lg;
                 ctx.beginPath(); ctx.roundRect(o.x, o.y, o.w, o.h, 16); ctx.fill();
+                if (o.type === 'root') {
+                    ctx.strokeStyle = 'rgba(62,36,16,.72)';
+                    ctx.lineWidth = 3;
+                    for (var rb = 0; rb < 5; rb++) {
+                        var rbx = o.x + o.w * (0.16 + rb * 0.17), rby = o.y + o.h / 2;
+                        ctx.beginPath(); ctx.moveTo(rbx, rby);
+                        ctx.quadraticCurveTo(rbx + Math.sin(o.seed + rb) * 18, rby + (rb % 2 ? 22 : -22), rbx + Math.cos(o.seed + rb) * 28, rby + (rb % 2 ? 18 : -18));
+                        ctx.stroke();
+                    }
+                }
                 ctx.strokeStyle = 'rgba(254,243,199,.28)';
                 ctx.lineWidth = 2;
                 var horizontal = o.w >= o.h;
@@ -1540,6 +2392,145 @@
             }
             ctx.restore();
         });
+    }
+
+    function drawCoverShape(c, overlay, forCache) {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(Math.sin(c.seed) * 0.16);
+        var pulseCover = hidden && player && player.cover === c;
+        if (!overlay) {
+            ctx.fillStyle = 'rgba(0,0,0,.24)';
+            ctx.beginPath(); ctx.ellipse(4, c.h * 0.34, c.w * 0.48, c.h * 0.2, 0, 0, 6.29); ctx.fill();
+        }
+        if (c.type === 'tunnel') {
+            if (imgReady('log')) {
+                ctx.save();
+                ctx.globalAlpha = overlay ? 0.72 : 1;
+                ctx.beginPath(); ctx.ellipse(0, 0, c.w / 2, c.h / 2, 0, 0, 6.29); ctx.clip();
+                ctx.filter = 'brightness(.82) saturate(.9) contrast(1.05)';
+                drawImgFit('log', 0, 0, c.w * 1.18, c.h * 1.55);
+                ctx.filter = 'none';
+                var shade = ctx.createRadialGradient(0, 0, c.w * 0.18, 0, 0, c.w * 0.58);
+                shade.addColorStop(0, 'rgba(0,0,0,0)');
+                shade.addColorStop(1, 'rgba(0,0,0,.42)');
+                ctx.fillStyle = shade;
+                ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+                ctx.restore();
+            } else {
+                var tg = ctx.createRadialGradient(-c.w * 0.18, -c.h * 0.2, 5, 0, 0, c.w * 0.55);
+                tg.addColorStop(0, overlay ? 'rgba(146,96,52,.72)' : '#8a5a2b');
+                tg.addColorStop(0.65, overlay ? 'rgba(101,64,29,.62)' : '#65401d');
+                tg.addColorStop(1, overlay ? 'rgba(63,39,18,.45)' : '#3f2712');
+                ctx.fillStyle = tg;
+                ctx.beginPath(); ctx.ellipse(0, 0, c.w / 2, c.h / 2, 0, 0, 6.29); ctx.fill();
+            }
+            ctx.fillStyle = overlay ? 'rgba(12,7,3,.58)' : '#120a04';
+            ctx.beginPath(); ctx.ellipse(-c.w * 0.22, 0, c.w * 0.17, c.h * 0.28, 0, 0, 6.29); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(c.w * 0.24, 0, c.w * 0.17, c.h * 0.28, 0, 0, 6.29); ctx.fill();
+            ctx.strokeStyle = 'rgba(254,243,199,.42)';
+            ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.ellipse(-c.w * 0.22, 0, c.w * 0.17, c.h * 0.28, 0, Math.PI, Math.PI * 1.85); ctx.stroke();
+            ctx.beginPath(); ctx.ellipse(c.w * 0.24, 0, c.w * 0.17, c.h * 0.28, 0, Math.PI, Math.PI * 1.85); ctx.stroke();
+        } else {
+            var leafCount = c.type === 'vegetation' ? 17 : 9;
+            for (var i = 0; i < leafCount; i++) {
+                var a = c.seed + i * 2.399;
+                var rr = (i % 5) / 5;
+                var lx = Math.cos(a) * c.w * 0.34 * rr;
+                var ly = Math.sin(a) * c.h * 0.34 * rr;
+                ctx.save();
+                ctx.translate(lx, ly);
+                ctx.rotate(a + Math.sin(elapsed * 1.4 + i) * (reduced ? 0 : 0.035));
+                ctx.globalAlpha = overlay ? 0.62 : 0.94;
+                if (imgReady('leaf')) {
+                    drawImgFit('leaf', 0, 0, c.w * (c.type === 'vegetation' ? 0.52 : 0.62), c.h * 0.72);
+                } else {
+                    ctx.fillStyle = i % 3 === 0 ? '#2f9e44' : (i % 3 === 1 ? '#1f7a38' : '#57b75e');
+                    ctx.beginPath(); ctx.ellipse(0, 0, c.w * (c.type === 'vegetation' ? 0.24 : 0.3), c.h * 0.22, 0, 0, 6.29); ctx.fill();
+                    ctx.strokeStyle = 'rgba(5,46,22,.45)';
+                    ctx.lineWidth = 1.6;
+                    ctx.beginPath(); ctx.moveTo(-c.w * 0.22, 0); ctx.lineTo(c.w * 0.22, 0); ctx.stroke();
+                }
+                ctx.restore();
+            }
+        }
+        if (!overlay && !forCache) {
+            ctx.globalAlpha = pulseCover ? 0.95 : 0.58;
+            ctx.strokeStyle = pulseCover ? '#bbf7d0' : 'rgba(187,247,208,.55)';
+            ctx.lineWidth = pulseCover ? 3 : 2;
+            ctx.setLineDash([8, 7]);
+            ctx.beginPath(); ctx.ellipse(0, 0, c.w / 2 + 4, c.h / 2 + 4, 0, 0, 6.29); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = 'rgba(240,253,244,.9)';
+            ctx.font = '800 11px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(c.type === 'tunnel' ? 'TUNNEL' : (c.type === 'vegetation' ? 'DENSE LEAVES' : 'HIDE'), 0, c.h / 2 + 17);
+        }
+        ctx.restore();
+    }
+    function drawCover(c, overlay) {
+        var imageKey = c.type === 'tunnel' ? 'log' : 'leaf';
+        if (overlay || !imgReady(imageKey)) { drawCoverShape(c, overlay, false); return; }
+        if (!c._cache) {
+            var cache = document.createElement('canvas');
+            cache.width = Math.ceil(c.w + 40);
+            cache.height = Math.ceil(c.h + 56);
+            var mainCtx = ctx;
+            ctx = cache.getContext('2d');
+            ctx.translate(cache.width / 2, cache.height / 2 - 10);
+            var ox = c.x, oy = c.y;
+            c.x = 0; c.y = 0;
+            drawCoverShape(c, false, true);
+            c.x = ox; c.y = oy;
+            ctx = mainCtx;
+            c._cache = cache;
+        }
+        ctx.drawImage(c._cache, c.x - c._cache.width / 2, c.y - c._cache.height / 2 + 10);
+        var pulseCover = hidden && player && player.cover === c;
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(Math.sin(c.seed) * 0.16);
+        ctx.globalAlpha = pulseCover ? 0.95 : 0.58;
+        ctx.strokeStyle = pulseCover ? '#bbf7d0' : 'rgba(187,247,208,.55)';
+        ctx.lineWidth = pulseCover ? 3 : 2;
+        ctx.setLineDash([8, 7]);
+        ctx.beginPath(); ctx.ellipse(0, 0, c.w / 2 + 4, c.h / 2 + 4, 0, 0, 6.29); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = 'rgba(240,253,244,.9)';
+        ctx.font = '800 11px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(c.type === 'tunnel' ? 'TUNNEL' : (c.type === 'vegetation' ? 'DENSE LEAVES' : 'HIDE'), 0, c.h / 2 + 17);
+        ctx.restore();
+    }
+    function drawPatch(patch) {
+        var fadeIn = clamp(patch.t / 0.7, 0, 1);
+        var fadeOut = clamp((patch.life - patch.t) / 1.4, 0, 1);
+        var a = Math.min(fadeIn, fadeOut);
+        ctx.save();
+        ctx.globalAlpha = a;
+        var g = ctx.createRadialGradient(patch.x, patch.y, 3, patch.x, patch.y, patch.r);
+        g.addColorStop(0, 'rgba(251,146,60,.42)');
+        g.addColorStop(0.68, 'rgba(234,88,12,.28)');
+        g.addColorStop(1, 'rgba(234,88,12,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(patch.x, patch.y, patch.r, 0, 6.29); ctx.fill();
+        ctx.strokeStyle = patch.t < 0.7 ? 'rgba(253,224,71,.9)' : 'rgba(251,146,60,.72)';
+        ctx.lineWidth = 2.4;
+        ctx.setLineDash([7, 6]);
+        ctx.lineDashOffset = reduced ? 0 : -elapsed * 14;
+        ctx.beginPath(); ctx.arc(patch.x, patch.y, patch.r - 5, 0, 6.29); ctx.stroke();
+        ctx.setLineDash([]);
+        for (var i = 0; i < 7; i++) {
+            var ang = patch.seed + i * 2.4;
+            ctx.fillStyle = 'rgba(255,237,213,.75)';
+            ctx.beginPath();
+            ctx.arc(patch.x + Math.cos(ang) * patch.r * 0.48, patch.y + Math.sin(ang) * patch.r * 0.4, 2.2, 0, 6.29);
+            ctx.fill();
+        }
+        ctx.restore();
     }
 
     function drawFood(f) {
@@ -1612,8 +2603,17 @@
         ctx.beginPath(); ctx.arc(0, 0, 34, 0, 6.29); ctx.fill();
         ctx.fillStyle = 'rgba(0,0,0,.25)';
         ctx.beginPath(); ctx.ellipse(0, 15 - bob, 12, 4.2, 0, 0, 6.29); ctx.fill();
-        if (imgReady(it.kind)) {
-            drawImgFit(it.kind, 0, 0, 50, 50);
+        var itemImg = it.kind === 'speed' ? 'sugar' : it.kind;
+        if (imgReady(itemImg)) {
+            drawImgFit(itemImg, 0, 0, 50, 50);
+            if (it.kind === 'speed') {
+                ctx.fillStyle = '#075985';
+                ctx.beginPath(); ctx.arc(16, -16, 11, 0, 6.29); ctx.fill();
+                ctx.fillStyle = '#e0f2fe';
+                ctx.font = '900 15px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('⚡', 16, -10.5);
+            }
             if (it.kind === 'leaf' || it.kind === 'flower') {
                 ctx.fillStyle = it.kind === 'leaf' ? '#14532d' : '#92400e';
                 ctx.beginPath(); ctx.arc(15, -15, 9, 0, 6.29); ctx.fill();
@@ -1625,7 +2625,10 @@
             ctx.restore();
             return;
         }
-        if (it.kind === 'leaf') {
+        if (it.kind === 'speed') {
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath(); ctx.moveTo(4, -20); ctx.lineTo(-9, 3); ctx.lineTo(-1, 3); ctx.lineTo(-5, 20); ctx.lineTo(11, -4); ctx.lineTo(2, -4); ctx.closePath(); ctx.fill();
+        } else if (it.kind === 'leaf') {
             ctx.rotate(-0.6);
             ctx.fillStyle = '#22c55e';
             ctx.beginPath(); ctx.ellipse(0, 0, 9, 16, 0, 0, 6.29); ctx.fill();
@@ -1671,7 +2674,7 @@
         ctx.restore();
     }
 
-    function drawZone(z) {
+    function drawZoneShape(z, baseOnly) {
         var pulse = reduced ? 0 : Math.sin(elapsed * 2.1 + z.seed) * 4;
         var r = z.r + pulse;
         var g = ctx.createRadialGradient(z.x, z.y, 6, z.x, z.y, r);
@@ -1685,10 +2688,25 @@
             ctx.globalAlpha = 0.96;
             drawImgFit('fungus', z.x, z.y, r * 2.05, r * 2.05);
             ctx.restore();
-            if (!reduced && Math.random() < 0.16) {
-                particles.push({ x: z.x + rand(-r * 0.7, r * 0.7), y: z.y + rand(-r * 0.5, r * 0.5),
-                    vx: rand(-9, 9), vy: rand(-30, -14), life: 1.1, t: 0, color: '#fdba74', r: rand(1.6, 3.2) });
-            }
+        }
+        if (!baseOnly && z.burstPhase === 1) {
+            ctx.save();
+            ctx.globalAlpha = 0.45 + Math.sin(elapsed * 16) * 0.25;
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 3.4;
+            ctx.setLineDash([9, 8]);
+            ctx.beginPath(); ctx.arc(z.x, z.y, r + 34, 0, 6.29); ctx.stroke();
+            ctx.restore();
+        } else if (!baseOnly && z.burstPhase === 2) {
+            ctx.save();
+            ctx.globalAlpha = 0.34;
+            ctx.fillStyle = '#fb923c';
+            ctx.beginPath(); ctx.arc(z.x, z.y, r + 34, 0, 6.29); ctx.fill();
+            ctx.globalAlpha = 0.85;
+            ctx.strokeStyle = '#fdba74';
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(z.x, z.y, r + 34, 0, 6.29); ctx.stroke();
+            ctx.restore();
         }
         ctx.strokeStyle = 'rgba(190,242,100,.45)';
         ctx.lineWidth = 2.6;
@@ -1697,6 +2715,62 @@
         ctx.beginPath(); ctx.arc(z.x, z.y, r - 10, 0, 6.29); ctx.stroke();
         ctx.setLineDash([]);
         // esporos a subir
+        if (!baseOnly && !reduced) {
+            for (var s = 0; s < 9; s++) {
+                var ph = (elapsed * 0.16 + s / 9 + z.seed) % 1;
+                var sa = z.seed + s * 2.4;
+                var sx = z.x + Math.cos(sa) * z.r * 0.55 + Math.sin(elapsed + s) * 7;
+                var sy = z.y + Math.sin(sa) * z.r * 0.4 - ph * 52;
+                ctx.globalAlpha = (1 - ph) * 0.65;
+                ctx.fillStyle = '#d9f99d';
+                ctx.beginPath(); ctx.arc(sx, sy, 2.3, 0, 6.29); ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+        }
+    }
+
+    function drawZone(z) {
+        if (!imgReady('fungus')) { drawZoneShape(z, false); return; }
+        if (!z._cache) {
+            var size = Math.ceil(z.rBase * 2 + 96);
+            var cache = document.createElement('canvas');
+            cache.width = size;
+            cache.height = size;
+            var mainCtx = ctx;
+            ctx = cache.getContext('2d');
+            ctx.translate(size / 2, size / 2);
+            var ox = z.x, oy = z.y, orad = z.r;
+            z.x = 0; z.y = 0; z.r = z.rBase;
+            drawZoneShape(z, true);
+            z.x = ox; z.y = oy; z.r = orad;
+            ctx = mainCtx;
+            z._cache = cache;
+            z._cacheSize = size;
+        }
+        var scale = z.r / z.rBase;
+        var drawSize = z._cacheSize * scale;
+        ctx.drawImage(z._cache, z.x - drawSize / 2, z.y - drawSize / 2, drawSize, drawSize);
+        // Dynamic burst ring and rising spores stay live above the cached base.
+        var r = z.r + (reduced ? 0 : Math.sin(elapsed * 2.1 + z.seed) * 4);
+        if (z.burstPhase === 1) {
+            ctx.save();
+            ctx.globalAlpha = 0.45 + Math.sin(elapsed * 16) * 0.25;
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 3.4;
+            ctx.setLineDash([9, 8]);
+            ctx.beginPath(); ctx.arc(z.x, z.y, r + 34, 0, 6.29); ctx.stroke();
+            ctx.restore();
+        } else if (z.burstPhase === 2) {
+            ctx.save();
+            ctx.globalAlpha = 0.34;
+            ctx.fillStyle = '#fb923c';
+            ctx.beginPath(); ctx.arc(z.x, z.y, r + 34, 0, 6.29); ctx.fill();
+            ctx.globalAlpha = 0.85;
+            ctx.strokeStyle = '#fdba74';
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(z.x, z.y, r + 34, 0, 6.29); ctx.stroke();
+            ctx.restore();
+        }
         if (!reduced) {
             for (var s = 0; s < 9; s++) {
                 var ph = (elapsed * 0.16 + s / 9 + z.seed) % 1;
@@ -1718,9 +2792,7 @@
         var compact = canvasScale < 0.68;
         ctx.font = compact ? '800 21px Inter, sans-serif' : '700 18px Inter, sans-serif';
         ctx.textAlign = 'left';
-        var objKinds = ['berry', 'honey', 'crumb', 'mushroom', 'fruit', 'aphid', 'sugar'].filter(function (k) {
-            return foods && foods.some(function (f) { return f.kind === k; });
-        });
+        var objKinds = objectiveKinds;
         ctx.fillText((compact || objKinds.length > 5) ? 'Lv ' + level : 'Level ' + level + ' · ' + LEVELS[level - 1].name, 16, 37);
         ctx.textAlign = 'right';
         var heartsStr = '';
@@ -1735,22 +2807,39 @@
         ctx.font = '800 17px Inter, sans-serif';
         ctx.fillText(Math.ceil(timeLeft) + 's', W - 12, 37);
         drawObjectiveChips(objKinds);
+        var status = [];
+        if (hidden) status.push('🍃 Hidden ' + Math.ceil(coverEnergy * 4.2) + 's');
+        else if (player && player.cover && coverEnergy < 0.98) status.push('🍃 Cover ' + Math.round(coverEnergy * 100) + '%');
+        if (speedT > 0) status.push('⚡ Speed ' + Math.ceil(speedT) + 's');
+        if (exposure > 0.08) status.push('☠️ Spores!');
+        if (status.length && state === 'playing') {
+            ctx.save();
+            ctx.font = '800 14px Inter, sans-serif';
+            var label = status.join('   ·   ');
+            var sw = ctx.measureText(label).width + 34;
+            ctx.fillStyle = exposure > 0.08 ? 'rgba(124,45,18,.88)' : 'rgba(4,47,46,.86)';
+            ctx.beginPath(); ctx.roundRect(W / 2 - sw / 2, queen ? 104 : 64, sw, 32, 12); ctx.fill();
+            ctx.fillStyle = '#f0fdf4';
+            ctx.textAlign = 'center';
+            ctx.fillText(label, W / 2, queen ? 125 : 85);
+            ctx.restore();
+        }
     }
 
     function drawObjectiveChips(kinds) {
         if (!kinds.length) return;
-        var chipW = Math.min(66, 400 / kinds.length);
+        var chipW = Math.min(54, 356 / kinds.length);
         var groupW = kinds.length * chipW + 92;
-        var gx = Math.max(138, (W - groupW) / 2 - 6);
+        var gx = Math.max(112, (W - groupW) / 2 - 18);
         kinds.forEach(function (k, i) {
-            var total = foods.filter(function (f) { return f.kind === k; }).length;
-            var done = foods.filter(function (f) { return f.kind === k && f.taken; }).length;
+            var total = objectiveTotals[k] || 0;
+            var done = objectiveDone[k] || 0;
             var cx = gx + i * chipW;
-            if (imgReady(k)) drawImgFit(k, cx + 15, 29, 32, 34);
+            if (imgReady(k)) drawImgFit(k, cx + 13, 29, 29, 32);
             ctx.textAlign = 'left';
             ctx.font = '800 15.5px Inter, sans-serif';
             ctx.fillStyle = done >= total ? '#8df0ab' : '#eaffef';
-            ctx.fillText(done + '/' + total + (done >= total ? '✓' : ''), cx + 33, 35);
+            ctx.fillText(done + '/' + total + (done >= total ? '✓' : ''), cx + 29, 35);
         });
         var nestX = gx + kinds.length * chipW + 22;
         if (imgReady('nest')) {
@@ -1774,15 +2863,15 @@
         var got = deliveredCount();
         var frac = 1 - got / foods.length;
         ctx.fillStyle = 'rgba(4,26,18,.78)';
-        ctx.beginPath(); ctx.roundRect(W / 2 - 190, 64, 380, 34, 12); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(W / 2 - 210, 64, 420, 34, 12); ctx.fill();
         ctx.fillStyle = '#fde68a';
         ctx.font = '700 14px Inter, sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText('👑 Queen’s grip · Phase ' + queenPhase, W / 2 - 176, 86);
+        ctx.fillText('👑 Queen’s grip · Phase ' + queenPhase, W / 2 - 196, 86);
         ctx.fillStyle = 'rgba(255,255,255,.18)';
-        ctx.beginPath(); ctx.roundRect(W / 2 - 36, 74, 212, 13, 6.5); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(W / 2 + 14, 74, 178, 13, 6.5); ctx.fill();
         ctx.fillStyle = queen.fallen ? '#4ade80' : '#f59e0b';
-        ctx.beginPath(); ctx.roundRect(W / 2 - 36, 74, 212 * frac, 13, 6.5); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(W / 2 + 14, 74, 178 * frac, 13, 6.5); ctx.fill();
     }
 
     function menuVeil() {
@@ -1878,18 +2967,13 @@
         buttons = [];
         ctx.save();
         if (shake > 0) ctx.translate(rand(-shake, shake), rand(-shake, shake));
-        if (imgReady('floor')) {
-            var fim2 = IMG.floor;
-            var fs2 = Math.max(W / fim2.naturalWidth, H / fim2.naturalHeight);
-            ctx.drawImage(fim2, (W - fim2.naturalWidth * fs2) / 2, (H - fim2.naturalHeight * fs2) / 2,
-                fim2.naturalWidth * fs2, fim2.naturalHeight * fs2);
-            ctx.fillStyle = (typeof level !== 'undefined' && level >= 8) ? 'rgba(4,18,14,.55)' : 'rgba(8,26,16,.30)';
-            ctx.fillRect(0, 0, W, H);
-        } else if (bgCanvas) ctx.drawImage(bgCanvas, 0, 0);
+        if (bgCanvas) ctx.drawImage(bgCanvas, 0, 0);
         else { ctx.fillStyle = '#123524'; ctx.fillRect(0, 0, W, H); }
 
         var menuLike = ['menu', 'levels', 'settings', 'stats', 'story', 'confirmreset'].indexOf(state) >= 0;
         if (!menuLike) {
+        covers.forEach(function (c) { drawCover(c, false); });
+        patches.forEach(drawPatch);
         drawObstacles();
         if (zones) zones.forEach(drawZone);
         drawNest();
@@ -1930,7 +3014,7 @@
             }
         }
         if (zombies) zombies.forEach(function (z) {
-            var typeColors = { wanderer: '#a3e635', patroller: '#38bdf8', chaser: '#f87171', guardian: '#c084fc' };
+            var typeColors = { wanderer: '#a3e635', patroller: '#38bdf8', chaser: '#f87171', guardian: '#c084fc', infected: '#fb923c' };
             ctx.save();
             ctx.globalAlpha = z.mode === 'chase' ? 0.9 : 0.45;
             ctx.strokeStyle = typeColors[z.type] || '#fff';
@@ -1938,19 +3022,19 @@
             ctx.setLineDash(z.mode === 'chase' ? [7, 6] : []);
             ctx.beginPath(); ctx.ellipse(z.x, z.y + 28, 38, 13, 0, 0, 6.29); ctx.stroke();
             ctx.restore();
-            drawAntTop(z.x, z.y, z.angle, z.phase, true, 1, 1.02, { idle: z.mode === 'calm' && z.wait > 0 });
-            if (z.alertT > 0) {
+            drawAntTop(z.x, z.y, z.angle, z.phase, true, 1, z.type === 'infected' ? 1.08 : 1.02, { idle: z.mode === 'patrol' && (z.wait > 0 || z.pauseT > 0) });
+            if (z.alertT > 0 || z.mode === 'search') {
                 ctx.save();
-                ctx.globalAlpha = Math.min(1, z.alertT / 0.4);
-                ctx.fillStyle = '#fde047';
+                ctx.globalAlpha = z.mode === 'search' ? 0.9 : Math.min(1, z.alertT / 0.4);
+                ctx.fillStyle = z.mode === 'search' ? '#bae6fd' : '#fde047';
                 ctx.font = '900 30px Inter, sans-serif';
                 ctx.textAlign = 'center';
-                ctx.fillText('!', z.x, z.y - 86 + Math.sin(elapsed * 14) * 2.5);
+                ctx.fillText(z.mode === 'search' ? '?' : '!', z.x, z.y - 86 + Math.sin(elapsed * 14) * 2.5);
                 ctx.restore();
             }
         });
         if (player) {
-            var alpha = player.inv > 0 ? (reduced ? 0.65 : (Math.sin(elapsed * 22) > 0 ? 0.35 : 0.85)) : 1;
+            var alpha = player.inv > 0 ? (reduced ? 0.65 : (Math.sin(elapsed * 22) > 0 ? 0.35 : 0.85)) : (hidden ? 0.72 : 1);
             var lean = player.moving ? Math.max(-1, Math.min(1, (player.vx * Math.cos(player.angle) + player.vy * Math.sin(player.angle)) / 218)) : 0;
             drawAntTop(player.x, player.y, player.angle, player.phase, false, alpha, 1.12, {
                 idle: !player.moving, lean: lean, startle: startleT > 0
@@ -1979,6 +3063,24 @@
                     ctx.restore();
                 }
             }
+        }
+        pulses.forEach(function (pulseItem) {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, 1 - pulseItem.t / 0.55) * 0.85;
+            ctx.strokeStyle = pulseItem.color + '1)';
+            ctx.lineWidth = 3.2;
+            ctx.beginPath(); ctx.arc(pulseItem.x, pulseItem.y, pulseItem.r, 0, 6.29); ctx.stroke();
+            ctx.restore();
+        });
+        if (player && player.cover) drawCover(player.cover, true);
+        if (dangerLevel > 0.28 && state === 'playing' && !reduced) {
+            ctx.save();
+            var dangerG = ctx.createRadialGradient(W / 2, H / 2, H * 0.34, W / 2, H / 2, H * 0.86);
+            dangerG.addColorStop(0, 'rgba(220,38,38,0)');
+            dangerG.addColorStop(1, 'rgba(220,38,38,' + (dangerLevel * 0.28) + ')');
+            ctx.fillStyle = dangerG;
+            ctx.fillRect(0, 0, W, H);
+            ctx.restore();
         }
         }
         if (level === 8 && player && ['banner', 'playing', 'countdown', 'paused'].indexOf(state) >= 0) {
@@ -2048,7 +3150,7 @@
             ctx.fillStyle = '#f0fdf4';
             ctx.font = '600 16.5px Inter, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(touchUI && !expanded ? '🕹️ Carry food to the NEST · tap ⛶ to play bigger' : '🕹️ Pick up food · carry it to the NEST · avoid ☠️ zones', W / 2, H - 36);
+            ctx.fillText(touchUI && !expanded ? '🕹️ Carry food to the NEST · tap ⛶ to play bigger' : '🕹️ Pick up food · carry it to the NEST · avoid the ☠️ zone', W / 2, H - 36);
             ctx.restore();
         }
 
@@ -2241,8 +3343,8 @@
             });
             var rules = [
                 { img: 'berry', title: 'Gather food', text: 'heavy fruit is worth more, but slows Lina down' },
-                { img: 'fungus', title: 'Avoid the fungus', text: 'never touch the glowing infected zones' },
-                { img: 'nest', title: 'Feed the colony', text: 'carry each piece to the nest · ❤️❤️❤️ per level' }
+                { img: 'fungus', title: 'Avoid the fungus', text: 'zones, spores, and zombie trails can hurt Lina' },
+                { img: 'nest', title: 'Feed the colony', text: 'hide under leaves · carry food home · ❤️❤️❤️' }
             ];
             rules.forEach(function (r, i) {
                 var ry = 252 + i * 58;
@@ -2293,16 +3395,16 @@
             ctx.fillStyle = '#fde68a';
             ctx.fillText('⭐ Finish   ⭐⭐ Fast   ⭐⭐⭐ No damage', W / 2, H / 2 + 52);
             var tips = {
-                1: 'Pick up one food at a time and carry it home.',
-                2: '⚡ New: a wandering zombie. Tap ⚡ to sprint!',
-                3: '🔵 New: a patroller follows a route. Special items help you.',
-                4: '🔴 New: a chaser hunts you. Logs block everyone.',
-                5: 'Rocks and logs can break a zombie’s chase.',
-                6: '🟣 New: a guardian circles its infected zone.',
-                7: '☠️ In the Fungus Garden, infected zones breathe in and out.',
-                8: '🌙 Night Forage: stay in Lina’s light and follow the food sparks.',
-                9: 'The Infected Heart is crowded — plan your route home.',
-                10: '👑 The Queen grows angrier as the harvest reaches the nest.'
+                1: 'Learn the trail: pick up one food at a time and carry it home.',
+                2: '⚡ New: a wandering zombie. Tap ⚡ to sprint past it!',
+                3: '🔵 New: a patroller follows a route. Watch where it turns.',
+                4: '🪵 New: logs, roots, and rocks block Lina and zombies.',
+                5: '🔴 New: a faster chaser hunts you. Break its line of sight!',
+                6: '🍃 New: hide under big leaves or in tunnels — but not forever.',
+                7: '🟠 New: infected zombies leave spore trails. Fungus zones burst!',
+                8: '🌙 Night Forage: dense leaves slow everyone and hide Lina.',
+                9: '🧠 The chasers remember longer and cut off your route.',
+                10: '👑 Final harvest: every danger, plus the Infected Queen.'
             };
             ctx.fillStyle = '#bae6fd';
             ctx.font = '600 17px Inter, sans-serif';
@@ -2311,7 +3413,8 @@
                 var itemTips = {
                     leaf: '🍃 Leaf: +1 heart (or +50 points).',
                     crystal: '💎 Crystal: +100 points.',
-                    flower: '🌸 Golden flower: +150 points and +5 seconds.',
+                    speed: '⚡ Sugar rush: faster for 6 seconds.',
+                    flower: '🌸 Rare flower: +175 points, +6 seconds, maybe +1 heart.',
                     water: '💧 Water drop: +8 seconds.'
                 };
                 ctx.fillStyle = '#bbf7d0';
@@ -2338,18 +3441,26 @@
             ctx.font = '600 18px Inter, sans-serif';
             ctx.fillText('Get ready…', W / 2, H / 2 + 58);
         } else if (state === 'paused') {
-            panel('Paused', ['Take a breath, little forager.'], 452, 54, 440);
-            addButton(W / 2 - 140, 230, 280, 54, '▶  Keep playing', startCountdown, true);
-            addButton(W / 2 - 140, 296, 280, 48, muted ? '🔇 Sound: Off' : '🔊 Sound: On', function () {
+            panel('Paused', ['Take a breath, little forager.'], 452, 54, 452);
+            addButton(W / 2 - 140, 218, 280, 50, '▶  Keep playing', startCountdown, true);
+            addButton(W / 2 - 140, 278, 280, 46, '↻  Restart level', function () {
+                score = scoreAtLevelStart;
+                restoreAttempt();
+                snapshotAttempt();
+                setupLevel(level);
+                state = 'banner';
+                bannerT = 0;
+            }, false);
+            addButton(W / 2 - 140, 334, 280, 46, muted ? '🔇 Sound: Off' : '🔊 Sound: On', function () {
                 muted = !muted;
                 settings.sound = !muted;
                 saveAll();
             }, false);
-            addButton(W / 2 - 140, 356, 280, 48, '⚙️  Settings', function () {
+            addButton(W / 2 - 140, 390, 280, 46, '⚙️  Settings', function () {
                 settingsFrom = 'pause';
                 state = 'settings';
             }, false);
-            addButton(W / 2 - 140, 416, 280, 48, '🏠  Menu', function () { state = 'menu'; }, false);
+            addButton(W / 2 - 140, 446, 280, 46, '🏠  Menu', function () { state = 'menu'; }, false);
         } else if (state === 'leveldone') {
             panel('Level complete! 🎉', [], 430);
             ctx.textAlign = 'center';
@@ -2488,9 +3599,40 @@
     }
 
     setupLevel(1);
+    try {
+        if (/[?&]foragerTest=1(?:&|$)/.test(window.location.search || '') && /^(localhost|127\.0\.0\.1|)$/.test(window.location.hostname || '')) {
+            window.__zombieAntTest = {
+                snapshot: function () {
+                    return {
+                        state: state, level: level, score: score, hearts: hearts, timeLeft: timeLeft,
+                        player: player, foods: foods, items: items, zones: zones, zombies: zombies,
+                        obstacles: obstacles, covers: covers, patches: patches, queen: queen,
+                        carrying: carrying, hidden: hidden, coverEnergy: coverEnergy, speedT: speedT,
+                        exposure: exposure, dangerLevel: dangerLevel, completingT: completingT,
+                        unlocked: unlocked, stars: stars, best: best, particles: particles
+                    };
+                },
+                setupLevel: function (n) { level = n; setupLevel(n); state = 'playing'; },
+                startRun: startRun,
+                setState: function (next) { state = next; },
+                setKeys: function (next) { keys = Object.assign({}, next || {}); },
+                setPlayer: function (x, y) { player.x = x; player.y = y; player.vx = 0; player.vy = 0; },
+                hurtPlayer: hurtPlayer,
+                mapIsFair: mapIsFair,
+                findPath: findPath,
+                moveEntity: moveEntity,
+                hasLineOfSight: hasLineOfSight,
+                update: update,
+                draw: draw,
+                levels: LEVELS,
+                play: PLAY,
+                nest: nest
+            };
+        }
+    } catch (e) {}
     var last = performance.now();
     function frame(now) {
-        var dt = Math.min(0.05, (now - last) / 1000);
+        var dt = Math.min(0.04, Math.max(0, (now - last) / 1000));
         last = now;
         if (state !== 'paused') update(dt);
         draw();
