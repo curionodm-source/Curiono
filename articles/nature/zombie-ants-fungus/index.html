@@ -14,7 +14,8 @@
     <meta charset="UTF-8">
     <script>
     (function() {
-        const savedTheme = localStorage.getItem('curOLO-theme');
+        let savedTheme = null;
+        try { savedTheme = localStorage.getItem('curOLO-theme'); } catch (e) { savedTheme = null; }
         const theme = savedTheme || 'dark'; // CurOLO opens dark by default; a saved choice wins
         document.documentElement.setAttribute('data-theme', theme);
     })();
@@ -29,15 +30,18 @@
     <meta property="og:description" content="A fungus does not need the ant’s brain to steer its body to the perfect place to die.">
     <meta property="og:url" content="https://cur-olo.xyz/articles/nature/zombie-ants-fungus/">
     <meta property="og:image" content="https://cur-olo.xyz/articles/nature/zombie-ants-fungus/cover.svg?v=20261213-fotos">
+    <meta property="og:image:type" content="image/svg+xml">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="771">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="../../../style.css?v=20261213-fotos">
+    <link rel="stylesheet" href="../../../style.css?v=20261213-auditoria">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="icon" href="../../../logo/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../../../logo/logo.png">
     <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "Article", "headline": "The Mind-Controlling Fungus: Nature's Real-Life Zombies", "description": "Deep in the rainforest, a microscopic parasite turns ants into remote-controlled vehicles. Science explains how this terrifying biological hijacking…", "image": ["https://cur-olo.xyz/articles/nature/zombie-ants-fungus/cover.svg?v=20261213-fotos"], "author": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/"}, "publisher": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/", "logo": {"@type": "ImageObject", "url": "https://cur-olo.xyz/logo/logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cur-olo.xyz/articles/nature/zombie-ants-fungus/"}, "inLanguage": "en", "datePublished": "2026-10-22", "dateModified": "2026-12-13"}
+    {"@context": "https://schema.org", "@type": "Article", "headline": "The Mind-Controlling Fungus: Nature's Real-Life Zombies", "description": "A fungus does not need the ant’s brain to steer its body to the perfect place to die.", "image": ["https://cur-olo.xyz/articles/nature/zombie-ants-fungus/cover.svg?v=20261213-fotos"], "author": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/"}, "publisher": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/", "logo": {"@type": "ImageObject", "url": "https://cur-olo.xyz/logo/logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cur-olo.xyz/articles/nature/zombie-ants-fungus/"}, "inLanguage": "en", "datePublished": "2026-10-22", "dateModified": "2026-12-13"}
     </script>
 </head>
 <body>
@@ -90,14 +94,10 @@
                         <h3 class="article-related-title">Related Reads</h3>
                         
                         <div class="article-related-item">
-                            <div class="article-related-thumb">
-                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/nature/tardigrades-nature-survivors/cover-card.svg?v=20261213-dieta" alt="Tardigrades: Nature's Ultimate Survivors">
-                            </div>
-                            <div class="article-related-content">
-                                <span class="article-related-category">NATURE</span>
-                                <a href="../../../articles/nature/tardigrades-nature-survivors/" class="article-related-link">Tardigrades: Nature's Ultimate Survivors</a>
-                            <span class="related-credito">Image: Schokraie et al., CC BY 2.5</span>
-                            </div>
+                            <div class="article-related-thumb"><img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/nature/bizarre-animal-facts/cover-card.svg?v=20261213-dieta" alt="Bizarre Biology: 10 Shocking Animal Superpowers Proven by Science"></div>
+                            <div class="article-related-content"><span class="article-related-category">NATURE</span>
+                            <a href="../../../articles/nature/bizarre-animal-facts/" class="article-related-link">Bizarre Biology: 10 Shocking Animal Superpowers Proven by Science</a>
+                            <span class="related-credito">Photo: Diego Delso, CC BY-SA 4.0</span></div>
                         </div>
                         
                         <div class="article-related-item">
@@ -146,12 +146,12 @@
     </footer>
 
     <!-- ===== ATIVAÇÃO DO DICIONÁRIO ===== -->
-    <script src="../../../js/dictionary-data.js?v=20261213-dicionario-limpo"></script>
-    <script src="../../../js/dictionary-engine.js?v=20261213-dicionario-limpo"></script>
+    <script src="../../../js/dictionary-data.js?v=20261213-auditoria"></script>
+    <script src="../../../js/dictionary-engine.js?v=20261213-auditoria"></script>
 
     <!-- ===== ATIVAÇÃO DO NOVO METODO DE ATUALIZAÇÃO CABEÇALHO DO ARTIGOS ===== -->
-    <script src="../../../js/article-header.js?v=20261213-fotos"></script>
-    <script src="../../../js/article-quiz.js?v=20261213-fungo"></script>
+    <script src="../../../js/article-header.js?v=20261213-auditoria"></script>
+    <script src="../../../js/article-quiz.js?v=20261213-auditoria"></script>
 
      <!-- ===== ATIVAÇÃO Barra de progresso ===== -->
     <script src="../../../js/reading-progress.js"></script>

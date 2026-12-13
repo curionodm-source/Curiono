@@ -15,7 +15,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('curOLO-theme');
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem('curOLO-theme'); } catch (e) { savedTheme = null; }
             const theme = savedTheme || 'dark'; // CurOLO opens dark by default; a saved choice wins
             document.documentElement.setAttribute('data-theme', theme);
         })();
@@ -29,15 +30,18 @@
     <meta property="og:description" content="Smaller than a grain of sand, water bears can pause life, endure space, and wake when water returns.">
     <meta property="og:url" content="https://cur-olo.xyz/articles/nature/tardigrades-nature-survivors/">
     <meta property="og:image" content="https://cur-olo.xyz/articles/nature/tardigrades-nature-survivors/cover.svg?v=20261213-fotos">
+    <meta property="og:image:type" content="image/svg+xml">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="771">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="../../../style.css?v=20261213-fotos">
+    <link rel="stylesheet" href="../../../style.css?v=20261213-auditoria">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="icon" href="../../../logo/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../../../logo/logo.png">
     <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "Article", "headline": "Tardigrades: Nature's Ultimate Survivors", "description": "Also known as water bears, these microscopic creatures can survive boiling water, freezing temperatures, and even the vacuum of space.", "image": ["https://cur-olo.xyz/articles/nature/tardigrades-nature-survivors/cover.svg?v=20261213-fotos"], "author": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/"}, "publisher": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/", "logo": {"@type": "ImageObject", "url": "https://cur-olo.xyz/logo/logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cur-olo.xyz/articles/nature/tardigrades-nature-survivors/"}, "inLanguage": "en", "datePublished": "2026-10-15", "dateModified": "2026-12-13"}
+    {"@context": "https://schema.org", "@type": "Article", "headline": "Tardigrades: Nature's Ultimate Survivors", "description": "Smaller than a grain of sand, water bears can pause life, endure space, and wake when water returns.", "image": ["https://cur-olo.xyz/articles/nature/tardigrades-nature-survivors/cover.svg?v=20261213-fotos"], "author": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/"}, "publisher": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/", "logo": {"@type": "ImageObject", "url": "https://cur-olo.xyz/logo/logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cur-olo.xyz/articles/nature/tardigrades-nature-survivors/"}, "inLanguage": "en", "datePublished": "2026-10-15", "dateModified": "2026-12-13"}
     </script>
 </head>
 <body>
@@ -83,36 +87,28 @@
                         <h3 class="article-related-title">Related Reads</h3>
                         
                         <div class="article-related-item">
-                            <div class="article-related-thumb">
-                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/science/why-earth-is-the-only-known-planet-with-life/cover-card.svg?v=20261213-dieta" alt="Why Earth Is the Only Known Planet with Life">
-                            </div>
-                            <div class="article-related-content">
-                                <span class="article-related-category">SCIENCE</span>
-                                <a href="../../../articles/science/why-earth-is-the-only-known-planet-with-life/" class="article-related-link">Why Earth Is the Only Known Planet with Life</a>
-                            <span class="related-credito">Photo: NASA, public domain</span>
-                            </div>
+                            <div class="article-related-thumb"><img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/nature/immortal-jellyfish-turritopsis/cover-card.svg?v=20261213-dieta" alt="The Immortal Jellyfish: How One Tiny Creature Cheats Death"></div>
+                            <div class="article-related-content"><span class="article-related-category">NATURE</span>
+                            <a href="../../../articles/nature/immortal-jellyfish-turritopsis/" class="article-related-link">The Immortal Jellyfish: How One Tiny Creature Cheats Death</a>
+                            <span class="related-credito">Photo: Dr. Karen J. Osborn, CC0</span></div>
                         </div>
                         
                         <div class="article-related-item">
                             <div class="article-related-thumb">
-                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/science/what-would-happen-if-you-walked-on-the-moon/cover-card.svg?v=20261213-dieta" alt="What Would Happen If You Walked on the Moon?">
+                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/science/fish-with-no-red-blood/cover-card.svg?v=20261213-dieta" alt="The Fish with No Red Blood">
                             </div>
                             <div class="article-related-content">
                                 <span class="article-related-category">SCIENCE</span>
-                                <a href="../../../articles/science/what-would-happen-if-you-walked-on-the-moon/" class="article-related-link">What Would Happen If You Walked on the Moon?</a>
-                            <span class="related-credito">Photo: NASA, public domain</span>
+                                <a href="../../../articles/science/fish-with-no-red-blood/" class="article-related-link">The Fish with No Red Blood</a>
+                            <span class="related-credito">Photo: Valerie Loeb / NOAA, public domain</span>
                             </div>
                         </div>
                         
                         <div class="article-related-item">
-                            <div class="article-related-thumb">
-                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/history/how-were-the-pyramids-really-built/cover-card.svg?v=20261213-dieta" alt="How Were the Pyramids Really Built?">
-                            </div>
-                            <div class="article-related-content">
-                                <span class="article-related-category">HISTORY</span>
-                                <a href="../../../articles/history/how-were-the-pyramids-really-built/" class="article-related-link">How Were the Pyramids Really Built?</a>
-                            <span class="related-credito">Photo: Ricardo Liberato, CC BY-SA 2.0</span>
-                            </div>
+                            <div class="article-related-thumb"><img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/nature/zombie-ants-fungus/cover-card.svg?v=20261213-dieta" alt="The Mind-Controlling Fungus: Nature's Real-Life Zombies"></div>
+                            <div class="article-related-content"><span class="article-related-category">NATURE</span>
+                            <a href="../../../articles/nature/zombie-ants-fungus/" class="article-related-link">The Mind-Controlling Fungus: Nature's Real-Life Zombies</a>
+                            <span class="related-credito">Photo: Hughes and Pontoppidan, CC BY 2.5</span></div>
                         </div>
                     </div>
                 </aside>
@@ -139,12 +135,12 @@
     </footer>
 
     <!-- ===== ATIVAÇÃO DO DICIONÁRIO ===== -->
-    <script src="../../../js/dictionary-data.js?v=20261213-dicionario-limpo"></script>
-    <script src="../../../js/dictionary-engine.js?v=20261213-dicionario-limpo"></script>
+    <script src="../../../js/dictionary-data.js?v=20261213-auditoria"></script>
+    <script src="../../../js/dictionary-engine.js?v=20261213-auditoria"></script>
 
     <!-- ===== ATIVAÇÃO DO NOVO METODO DE ATUALIZAÇÃO CABEÇALHO DO ARTIGOS ===== -->
-    <script src="../../../js/article-header.js?v=20261213-fotos"></script>
-    <script src="../../../js/article-quiz.js?v=20261213-tardigrade"></script>
+    <script src="../../../js/article-header.js?v=20261213-auditoria"></script>
+    <script src="../../../js/article-quiz.js?v=20261213-auditoria"></script>
 
     <script src="../../../js/reading-progress.js"></script>
 </body>

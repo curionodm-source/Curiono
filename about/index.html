@@ -24,7 +24,7 @@
     <meta property="og:url" content="https://cur-olo.xyz/about/">
     <meta property="og:image" content="https://cur-olo.xyz/logo/logo.png">
     <meta name="twitter:card" content="summary">
-    <link rel="stylesheet" href="../style.css?v=20261213-fotos">
+    <link rel="stylesheet" href="../style.css?v=20261213-auditoria">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -32,7 +32,8 @@
     <link rel="apple-touch-icon" href="../logo/logo.png">
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('curOLO-theme');
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem('curOLO-theme'); } catch (e) {}
             const theme = savedTheme || 'dark'; // CurOLO opens dark by default; a saved choice wins
             document.documentElement.setAttribute('data-theme', theme);
         })();
@@ -41,7 +42,7 @@
 <body class="about-page">
     <!-- ===== BOTÃO VOLTAR ===== -->
     <div class="about-back-nav">
-        <a href="../" class="about-back-button">
+        <a href="../" class="about-back-button" aria-label="Home" title="Home">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
                 <polyline points="9 22 9 12 15 12 15 22"></polyline>
@@ -97,7 +98,7 @@
 
         <div class="about-section">
           <h2 class="about-section-title">More Than Articles</h2>
-          <p class="about-section-text">CurOLO is built for wandering. Roll the dice and land on a story you would never have searched for. Check the curiosity of the day, test yourself in a lightning quiz, dive to the bottom of the ocean, or play a mini game inspired by the article you just read.</p>
+          <p class="about-section-text">CurOLO is built for wandering. Roll the dice and land on a story you would never have searched for. Check the curiosity of the day, finish each article with a short "Did You Catch That?" quiz, dive to the bottom of the ocean, or play a mini game inspired by the article you just read.</p>
           <p class="about-section-text">You might arrive looking for one subject and leave having discovered something completely different. That is the moment CurOLO is here for.</p>
         </div>
 

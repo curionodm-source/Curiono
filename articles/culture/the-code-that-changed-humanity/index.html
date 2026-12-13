@@ -16,7 +16,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('curOLO-theme');
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem('curOLO-theme'); } catch (e) { savedTheme = null; }
             const theme = savedTheme || 'dark'; // CurOLO opens dark by default; a saved choice wins
             document.documentElement.setAttribute('data-theme', theme);
         })();
@@ -30,9 +31,12 @@
     <meta property="og:description" content="From clay tablets to smartphones, writing changed how people remember, learn, govern, and share ideas.">
     <meta property="og:url" content="https://cur-olo.xyz/articles/culture/the-code-that-changed-humanity/">
     <meta property="og:image" content="https://cur-olo.xyz/articles/culture/the-code-that-changed-humanity/cover.svg?v=20261213-fotos">
+    <meta property="og:image:type" content="image/svg+xml">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="771">
     <meta name="twitter:card" content="summary_large_image">
     <meta property="article:modified_time" content="2026-12-13">
-    <link rel="stylesheet" href="../../../style.css?v=20261213-fotos">
+    <link rel="stylesheet" href="../../../style.css?v=20261213-auditoria">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -187,7 +191,7 @@
     <li><a href="https://sites.utexas.edu/dsb/tokens/from-accounting-to-writing/" target="_blank" rel="noopener">University of Texas at Austin — From Accounting to Writing</a></li>
     <li><a href="https://www.britishmuseum.org/blog/introducing-assyrians" target="_blank" rel="noopener">The British Museum — Introducing the Assyrians</a></li>
     <li><a href="https://www.metmuseum.org/essays/papyrus-in-ancient-egypt" target="_blank" rel="noopener">The Metropolitan Museum of Art — Papyrus in Ancient Egypt</a></li>
-    <li><a href="http://www.metmuseum.org/toah/hd/chcl/hd_chcl.htm" target="_blank" rel="noopener">The Metropolitan Museum of Art — Chinese Calligraphy</a></li>
+    <li><a href="https://www.metmuseum.org/toah/hd/chcl/hd_chcl.htm" target="_blank" rel="noopener">The Metropolitan Museum of Art — Chinese Calligraphy</a></li>
     <li><a href="https://maya.nmai.si.edu/calendar/reading-calendar-glyphs" target="_blank" rel="noopener">Smithsonian National Museum of the American Indian — Reading the Calendar Glyphs</a></li>
     <li><a href="https://www.britannica.com/topic/Maya-hieroglyphic-writing" target="_blank" rel="noopener">Encyclopaedia Britannica — Maya Hieroglyphic Writing</a></li>
     <li><a href="https://www.britishmuseum.org/blog/everything-you-ever-wanted-know-about-rosetta-stone" target="_blank" rel="noopener">The British Museum — The Rosetta Stone</a></li>
@@ -219,24 +223,20 @@
                         
                         <div class="article-related-item">
                             <div class="article-related-thumb">
-                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/technology/crispr-the-gene-revolution/cover-card.svg?v=20261213-dieta" alt="CRISPR: The Gene Revolution">
+                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/technology/dna-data-storage/cover-card.svg?v=20261213-dieta" alt="DNA Data Storage: A Tiny Archive That Could Last for Centuries">
                             </div>
                             <div class="article-related-content">
                                 <span class="article-related-category">TECHNOLOGY</span>
-                                <a href="../../../articles/technology/crispr-the-gene-revolution/" class="article-related-link">CRISPR: The Gene Revolution</a>
-                            <span class="related-credito">Photo: Diane A. Reid, public domain</span>
+                                <a href="../../../articles/technology/dna-data-storage/" class="article-related-link">DNA Data Storage: A Tiny Archive That Could Last for Centuries</a>
+                            <span class="related-credito">Photo: Konrad Förstner, CC0</span>
                             </div>
                         </div>
                         
                         <div class="article-related-item">
-                            <div class="article-related-thumb">
-                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/science/why-earth-is-the-only-known-planet-with-life/cover-card.svg?v=20261213-dieta" alt="Why Earth Is the Only Known Planet with Life">
-                            </div>
-                            <div class="article-related-content">
-                                <span class="article-related-category">SCIENCE</span>
-                                <a href="../../../articles/science/why-earth-is-the-only-known-planet-with-life/" class="article-related-link">Why Earth Is the Only Known Planet with Life</a>
-                            <span class="related-credito">Photo: NASA, public domain</span>
-                            </div>
+                            <div class="article-related-thumb"><img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/technology/living-brain-biocomputers/cover-card.svg?v=20261213-dieta" alt="Living Biocomputers: Human Brain Cells Grown on Microchips"></div>
+                            <div class="article-related-content"><span class="article-related-category">TECHNOLOGY</span>
+                            <a href="../../../articles/technology/living-brain-biocomputers/" class="article-related-link">Living Biocomputers: Human Brain Cells Grown on Microchips</a>
+                            <span class="related-credito">Photo: ZEISS Microscopy, CC BY 2.0</span></div>
                         </div>
                     </div>
                 </aside>
@@ -267,12 +267,12 @@
     
 
     <!-- ===== ATIVAÇÃO DO DICIONÁRIO ===== -->
-    <script src="../../../js/dictionary-data.js?v=20261213-dicionario-limpo"></script>
-    <script src="../../../js/dictionary-engine.js?v=20261213-dicionario-limpo"></script>
+    <script src="../../../js/dictionary-data.js?v=20261213-auditoria"></script>
+    <script src="../../../js/dictionary-engine.js?v=20261213-auditoria"></script>
 
     <!-- ===== ATIVAÇÃO DO NOVO METODO DE ATUALIZAÇÃO CABEÇALHO DO ARTIGOS ===== -->
-    <script src="../../../js/article-header.js?v=20261213-fotos"></script>
-    <script src="../../../js/article-quiz.js?v=20261212-quiz"></script>
+    <script src="../../../js/article-header.js?v=20261213-auditoria"></script>
+    <script src="../../../js/article-quiz.js?v=20261213-auditoria"></script>
 
     <script src="../../../js/reading-progress.js"></script>
 </body>

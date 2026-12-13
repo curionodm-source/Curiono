@@ -15,7 +15,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('curOLO-theme');
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem('curOLO-theme'); } catch (e) { savedTheme = null; }
             const theme = savedTheme || 'dark'; // CurOLO opens dark by default; a saved choice wins
             document.documentElement.setAttribute('data-theme', theme);
         })();
@@ -29,15 +30,18 @@
     <meta property="og:description" content="Ships and planes really were lost there—but storms, currents, reefs, and human error explain more than portals.">
     <meta property="og:url" content="https://cur-olo.xyz/articles/mysteries/bermuda-triangle-myth-or-reality/">
     <meta property="og:image" content="https://cur-olo.xyz/articles/mysteries/bermuda-triangle-myth-or-reality/cover.svg?v=20261213-fotos">
+    <meta property="og:image:type" content="image/svg+xml">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="771">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="../../../style.css?v=20261213-fotos">
+    <link rel="stylesheet" href="../../../style.css?v=20261213-auditoria">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="icon" href="../../../logo/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../../../logo/logo.png">
     <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "Article", "headline": "The Bermuda Triangle: Myth or Reality?", "description": "Disappearances, strange events, and what science has to say about one of the world's most infamous ocean regions.", "image": ["https://cur-olo.xyz/articles/mysteries/bermuda-triangle-myth-or-reality/cover.svg?v=20261213-fotos"], "author": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/"}, "publisher": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/", "logo": {"@type": "ImageObject", "url": "https://cur-olo.xyz/logo/logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cur-olo.xyz/articles/mysteries/bermuda-triangle-myth-or-reality/"}, "inLanguage": "en", "datePublished": "2026-05-05", "dateModified": "2026-12-13"}
+    {"@context": "https://schema.org", "@type": "Article", "headline": "The Bermuda Triangle: Myth or Reality?", "description": "Ships and planes really were lost there—but storms, currents, reefs, and human error explain more than portals.", "image": ["https://cur-olo.xyz/articles/mysteries/bermuda-triangle-myth-or-reality/cover.svg?v=20261213-fotos"], "author": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/"}, "publisher": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/", "logo": {"@type": "ImageObject", "url": "https://cur-olo.xyz/logo/logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cur-olo.xyz/articles/mysteries/bermuda-triangle-myth-or-reality/"}, "inLanguage": "en", "datePublished": "2026-05-05", "dateModified": "2026-12-13"}
     </script>
 </head>
 <body>
@@ -91,9 +95,17 @@
                     </div>
                 </div>
                 
-                <!-- ===== LEITURAS RELACIONADAS ===== -->
+                <!-- ===== BARRA LATERAL (RELATED READS) ===== -->
+                <aside class="article-sidebar">
                     <div class="article-related">
                         <h3 class="article-related-title">Related Reads</h3>
+                        
+                        <div class="article-related-item">
+                            <div class="article-related-thumb"><img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/mysteries/the-wow-signal-mystery/cover-card.svg?v=20261213-dieta" alt="The Wow! Signal"></div>
+                            <div class="article-related-content"><span class="article-related-category">MYSTERIES</span>
+                            <a href="../../../articles/mysteries/the-wow-signal-mystery/" class="article-related-link">The Wow! Signal: A Message from the Stars?</a>
+                            <span class="related-credito">Credit: Big Ear / NAAPO, public domain</span></div>
+                        </div>
                         
                         <div class="article-related-item">
                             <div class="article-related-thumb">
@@ -108,23 +120,12 @@
                         
                         <div class="article-related-item">
                             <div class="article-related-thumb">
-                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/history/machu-picchu-lost-city-of-the-incas/cover-card.svg?v=20261213-dieta" alt="Machu Picchu: Lost City of the Incas">
+                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/science/fish-with-no-red-blood/cover-card.svg?v=20261213-dieta" alt="The Fish with No Red Blood">
                             </div>
                             <div class="article-related-content">
-                                <span class="article-related-category">HISTORY</span>
-                                <a href="../../../articles/history/machu-picchu-lost-city-of-the-incas/" class="article-related-link">Machu Picchu: Lost City of the Incas</a>
-                            <span class="related-credito">Photo: Diego Delso, CC BY-SA 4.0</span>
-                            </div>
-                        </div>
-                        
-                        <div class="article-related-item">
-                            <div class="article-related-thumb">
-                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/technology/crispr-the-gene-revolution/cover-card.svg?v=20261213-dieta" alt="CRISPR: The Gene Revolution">
-                            </div>
-                            <div class="article-related-content">
-                                <span class="article-related-category">TECHNOLOGY</span>
-                                <a href="../../../articles/technology/crispr-the-gene-revolution/" class="article-related-link">CRISPR: The Gene Revolution</a>
-                            <span class="related-credito">Photo: Diane A. Reid, public domain</span>
+                                <span class="article-related-category">SCIENCE</span>
+                                <a href="../../../articles/science/fish-with-no-red-blood/" class="article-related-link">The Fish with No Red Blood</a>
+                            <span class="related-credito">Photo: Valerie Loeb / NOAA, public domain</span>
                             </div>
                         </div>
                     </div>
@@ -156,12 +157,12 @@
     
 
     <!-- ===== ATIVAÇÃO DO DICIONÁRIO ===== -->
-    <script src="../../../js/dictionary-data.js?v=20261213-dicionario-limpo"></script>
-    <script src="../../../js/dictionary-engine.js?v=20261213-dicionario-limpo"></script>
+    <script src="../../../js/dictionary-data.js?v=20261213-auditoria"></script>
+    <script src="../../../js/dictionary-engine.js?v=20261213-auditoria"></script>
 
     <!-- ===== ATIVAÇÃO DO NOVO METODO DE ATUALIZAÇÃO CABEÇALHO DO ARTIGOS ===== -->
-    <script src="../../../js/article-header.js?v=20261213-fotos"></script>
-    <script src="../../../js/article-quiz.js?v=20261213-bermudas"></script>
+    <script src="../../../js/article-header.js?v=20261213-auditoria"></script>
+    <script src="../../../js/article-quiz.js?v=20261213-auditoria"></script>
     <script src="../../../js/reading-progress.js"></script>
 </body>
 </html>

@@ -26,7 +26,8 @@
     <meta property="og:image" content="https://cur-olo.xyz/logo/logo.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="description" content="CurOLO explores history, science, nature, culture, and mysteries in clear, simple language, with complex words explained and pronounced as you read.">
-    <link rel="stylesheet" href="style.css?v=20261213-fotos">
+    <link rel="stylesheet" href="style.css?v=20261213-auditoria">
+    <link rel="stylesheet" href="category-layout.css?v=20261213-auditoria">
     <style>
     /* Cortina de abertura v2 — este CSS fica dentro da página para a cortina
        nunca ficar sem os seus estilos (a página e os estilos chegam juntos). */
@@ -114,7 +115,8 @@ html.sem-cortina #cortina { display: none; }
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('curOLO-theme');
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem('curOLO-theme'); } catch (e) {}
             const theme = savedTheme || 'dark'; // CurOLO opens dark by default; a saved choice wins
             document.documentElement.setAttribute('data-theme', theme);
             // Curtain once a day: only on the first homepage entry of the day.
@@ -135,8 +137,6 @@ html.sem-cortina #cortina { display: none; }
     {"@context": "https://schema.org", "@type": "WebSite", "name": "CurOLO", "url": "https://cur-olo.xyz/", "description": "CurOLO explores history, science, nature, culture, and mysteries in clear, simple language.", "publisher": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/", "logo": {"@type": "ImageObject", "url": "https://cur-olo.xyz/logo/logo.png"}}}
     </script>
 </head>
-<link rel="stylesheet" href="style.css?v=20261213-fotos">
-<link rel="stylesheet" href="category-layout.css">
 <body>
     <div id="cortina" aria-hidden="true"><div class="cortina-conteudo"><img width="320" height="306" class="cortina-polvo" src="logo/logo.svg?v=20261213-dieta" alt=""><div class="cortina-palavra" id="cortinaPalavra">CurOLO ✦</div><div class="cortina-slogan">Explore. Discover. Understand.</div></div></div>
     <script>
@@ -217,7 +217,7 @@ html.sem-cortina #cortina { display: none; }
             </script>
             
 <!-- Botão de Artigo Aleatório (Dado Novo) -->
-<button id="btn-dado-surpresa" class="icon-btn" title="Surprise article" aria-label="Surprise article">
+<button id="btn-dado-surpresa" class="icon-btn" type="button" title="Surprise article" aria-label="Surprise article" aria-haspopup="dialog">
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icone-dado">
         <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
         <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"></circle>
@@ -226,6 +226,7 @@ html.sem-cortina #cortina { display: none; }
         <circle cx="8.5" cy="15.5" r="1.5" fill="currentColor" stroke="none"></circle>
         <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"></circle>
     </svg>
+    <span class="dado-rotulo">Surprise me</span>
 </button>
         </div>
     </header>
@@ -260,12 +261,12 @@ html.sem-cortina #cortina { display: none; }
             <div class="sidebar-card">
                 <h3 class="sidebar-title">Curiosity of the Day</h3>
                 <div class="sidebar-image-wrapper">
-                    <img width="640" height="411" loading="lazy" decoding="async" src="articles/curiosity-of-the-day/cover-card.svg?v=20261213-dieta" alt="Real photograph of the gold funerary mask of Tutankhamun in the museum" class="sidebar-image">
+                    <img id="curiosidade-imagem" width="640" height="411" loading="lazy" decoding="async" src="articles/curiosity-of-the-day/cover-card.svg?v=20261213-dieta" alt="Real photograph of the gold funerary mask of Tutankhamun in the museum" class="sidebar-image">
                 </div>
-                <p class="sidebar-credito">Photo: Thomas Clouet, CC BY 4.0</p>
-                <h4 class="sidebar-article-title">Tutankhamun's Tomb: The Discovery That Stunned the World</h4>
-                <p class="sidebar-description">Sixteen steps, a sealed door, and “wonderful things.”</p>
-                <a href="articles/curiosity-of-the-day/" class="sidebar-button">Learn more</a>
+                <p class="sidebar-credito" id="curiosidade-credito">Photo: Thomas Clouet, CC BY 4.0</p>
+                <h4 class="sidebar-article-title" id="curiosidade-titulo">Tutankhamun's Tomb: The Discovery That Stunned the World</h4>
+                <p class="sidebar-description" id="curiosidade-descricao">Sixteen steps, a sealed door, and "wonderful things."</p>
+                <a href="articles/curiosity-of-the-day/" class="sidebar-button" id="curiosidade-link">Learn more</a>
             </div>
         </section>
 
@@ -316,8 +317,6 @@ html.sem-cortina #cortina { display: none; }
             <p class="nota-ia">The animals in this dive are AI-generated illustrations.</p>
         </section>
 
-        </div>
-
         <!-- ===== ÚLTIMOS ARTIGOS ===== -->
         <section class="latest-articles" id="latest-articles">
             <h2 class="section-title revelar">Latest Articles</h2>
@@ -325,7 +324,7 @@ html.sem-cortina #cortina { display: none; }
                 <!-- ===== ARTIGOS DE CIÊNCIA ===== -->
                 <!-- Card 1 -->
                 <a href="articles/science/why-earth-is-the-only-known-planet-with-life/" class="article-card-link revelar" data-category="science"> 
-                    <article class="article-card searchable-card" data-category="science" data-search="science why earth is the only known planet with life scientists explore the unique conditions that make life possible on our planet earth life planet habitability">
+                    <article class="article-card" data-category="science">
                         <div class="card-image-wrapper">
                             <img width="640" height="411" loading="lazy" decoding="async" src="articles/science/why-earth-is-the-only-known-planet-with-life/cover-card.svg?v=20261213-dieta" alt="Why Earth Is the Only Known Planet with Life" class="card-image">
                             <span class="foto-credito">Photo: NASA, public domain</span>
@@ -340,7 +339,7 @@ html.sem-cortina #cortina { display: none; }
 
                 <!-- Card 4 -->
                 <a href="articles/science/what-would-happen-if-you-walked-on-the-moon/" class="article-card-link revelar" data-category="science">
-                    <article class="article-card searchable-card" data-category="science" data-search="science what would happen if you walked on the moon you would bounce struggle to bend footprints sharp gray dust black sky moon astronaut lunar science space">
+                    <article class="article-card" data-category="science">
                         <div class="card-image-wrapper">
                             <img width="640" height="411" loading="lazy" decoding="async" src="articles/science/what-would-happen-if-you-walked-on-the-moon/cover-card.svg?v=20261213-dieta" alt="Real photograph of astronaut Buzz Aldrin on the Moon during Apollo 11" class="card-image">
                             <span class="foto-credito">Photo: NASA, public domain</span>
@@ -355,7 +354,7 @@ html.sem-cortina #cortina { display: none; }
 
                 <!-- Card: The Fish with No Red Blood -->
                 <a href="articles/science/fish-with-no-red-blood/" class="article-card-link revelar" data-category="science">
-                    <article class="article-card searchable-card" data-category="science" data-search="science fish with no red blood antarctic icefish hemoglobin white blood antarctica oxygen evolution strange animals biology">
+                    <article class="article-card" data-category="science">
                         <div class="card-image-wrapper">
                             <img width="640" height="411" loading="lazy" decoding="async" src="articles/science/fish-with-no-red-blood/cover-card.svg?v=20261213-dieta" alt="The Fish with No Red Blood" class="card-image">
                             <span class="foto-credito">Photo: Valerie Loeb / NOAA, public domain</span>
@@ -371,7 +370,7 @@ html.sem-cortina #cortina { display: none; }
                 <!-- ===== ARTIGOS DE HISTÓRIA ===== -->
                 <!-- Card 2 -->
                 <a href="articles/history/the-real-story-of-the-spartans/" class="article-card-link revelar" data-category="history">
-                    <article class="article-card searchable-card" data-category="history" data-search="history the real story of the spartans discipline fear women athletes enslaved farmers truth behind 300 helots agoge spartans greece ancient warriors">
+                    <article class="article-card" data-category="history">
                         <div class="card-image-wrapper">
                             <img width="640" height="411" loading="lazy" decoding="async" src="articles/history/the-real-story-of-the-spartans/cover-card.svg?v=20261213-dieta" alt="Real photograph of the ruins of the ancient theatre of Sparta, Greece, today" class="card-image">
                             <span class="foto-credito">Photo: Peulle, CC BY-SA 4.0</span>
@@ -386,7 +385,7 @@ html.sem-cortina #cortina { display: none; }
 
                 <!-- Card 3 -->
                 <a href="articles/history/how-were-the-pyramids-really-built/" class="article-card-link revelar" data-category="history">
-                    <article class="article-card searchable-card" data-category="history" data-search="history how were the pyramids really built organized egyptian crews boats sledges ramps planning workers pyramids egypt ancient construction">
+                    <article class="article-card" data-category="history">
                         <div class="card-image-wrapper">
                             <img width="640" height="411" loading="lazy" decoding="async" src="articles/history/how-were-the-pyramids-really-built/cover-card.svg?v=20261213-dieta" alt="Real photograph of the pyramids of Giza in Egypt in daylight" class="card-image">
                             <span class="foto-credito">Photo: Ricardo Liberato, CC BY-SA 2.0</span>
@@ -401,7 +400,7 @@ html.sem-cortina #cortina { display: none; }
 
                 <!-- Card 6 -->
                 <a href="articles/history/machu-picchu-lost-city-of-the-incas/" class="article-card-link revelar" data-category="history">
-                    <article class="article-card searchable-card" data-category="history" data-search="history machu picchu lost city of the incas royal inca estate clouds stone water earthquakes sacred mountains pachacuti machu picchu incas peru ruins">
+                    <article class="article-card" data-category="history">
                         <div class="card-image-wrapper">
                             <img width="640" height="411" loading="lazy" decoding="async" src="articles/history/machu-picchu-lost-city-of-the-incas/cover-card.svg?v=20261213-dieta" alt="Real photograph of Machu Picchu, the 15th-century Inca citadel in Peru" class="card-image">
                             <span class="foto-credito">Photo: Diego Delso, CC BY-SA 4.0</span>
@@ -416,7 +415,7 @@ html.sem-cortina #cortina { display: none; }
 
                 <!-- Card: Beneath the Pyramid of the Sun -->
                 <a href="articles/history/the-hidden-world-beneath-the-pyramid-of-the-sun/" class="article-card-link revelar" data-category="history">
-                    <article class="article-card searchable-card" data-category="history" data-search="history beneath the pyramid of the sun hidden tunnel teotihuacan mexico ancient archaeology subterranean chamber mesoamerica pyramid">
+                    <article class="article-card" data-category="history">
                         <div class="card-image-wrapper">
                             <img width="640" height="411" loading="lazy" decoding="async" src="articles/history/the-hidden-world-beneath-the-pyramid-of-the-sun/cover-card.svg?v=20261213-dieta" alt="The Pyramid of the Sun at Teotihuacan, Mexico" class="card-image">
                             <span class="foto-credito">Photo: Daniel Case, CC BY-SA 3.0</span>
@@ -429,10 +428,40 @@ html.sem-cortina #cortina { display: none; }
                     </article>
                 </a>
 
+                <!-- Card: The Lost Library of Alexandria (History; also the hero above) -->
+                <a href="articles/history/the-lost-library-of-alexandria/" class="article-card-link revelar" data-category="history">
+                    <article class="article-card" data-category="history">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="articles/history/the-lost-library-of-alexandria/cover-card.svg?v=20261213-dieta" alt="Real photograph of the ruined Serapeum site in Alexandria, where the smaller daughter library once stood" class="card-image">
+                            <span class="foto-credito">Photo: Iris Fernandez, CC BY 2.0</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">HISTORY</span>
+                            <h3 class="card-title">The Lost Library<br>of Alexandria</h3>
+                            <p class="card-excerpt">It was not destroyed in one night. The ancient world's greatest library faded through politics, war, neglect, and time.</p>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Card: Tutankhamun's Tomb (History; also Curiosity of the Day fallback) -->
+                <a href="articles/curiosity-of-the-day/" class="article-card-link revelar" data-category="history">
+                    <article class="article-card" data-category="history">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="articles/curiosity-of-the-day/cover-card.svg?v=20261213-dieta" alt="Real photograph of the gold funerary mask of Tutankhamun in the museum" class="card-image">
+                            <span class="foto-credito">Photo: Thomas Clouet, CC BY 4.0</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">HISTORY</span>
+                            <h3 class="card-title">Tutankhamun's Tomb: The Discovery That Stunned the World</h3>
+                            <p class="card-excerpt">Sixteen steps, a sealed door, and "wonderful things."</p>
+                        </div>
+                    </article>
+                </a>
+
                 <!-- ===== ARTIGOS DE CULTURA ===== -->
                 <!-- Card 5 -->
                 <a href="articles/culture/the-code-that-changed-humanity/" class="article-card-link revelar" data-category="culture">
-                    <article class="article-card searchable-card" data-category="culture" data-search="culture the code that changed humanity from cuneiform to the printing press how writing shaped our world code writing humanity language symbols">
+                    <article class="article-card" data-category="culture">
                         <div class="card-image-wrapper">
                             <img width="640" height="411" loading="lazy" decoding="async" src="articles/culture/the-code-that-changed-humanity/cover-card.svg?v=20261213-dieta" alt="Real photograph of the Babylonian Map of the World, a cuneiform clay tablet" class="card-image">
                             <span class="foto-credito">Photo: Osama S. M. Amin, CC BY-SA 4.0</span>
@@ -447,7 +476,7 @@ html.sem-cortina #cortina { display: none; }
                 
                 <!-- Card: Göbekli Tepe (Culture) -->
                 <a href="articles/culture/gobekli-tepe-first-temple/" class="article-card-link revelar" data-category="culture">
-                    <article class="article-card searchable-card" data-category="culture" data-search="culture gobekli tepe temple turkey history archaeology stone age monoliths">
+                    <article class="article-card" data-category="culture">
                         <div class="card-image-wrapper">
                             <img width="640" height="411" loading="lazy" decoding="async" src="articles/culture/gobekli-tepe-first-temple/cover-card.svg?v=20261213-dieta" alt="Göbekli Tepe: The Monument That Rewrote Human History" class="card-image">
                             <span class="foto-credito">Photo: Teomancimit, CC BY-SA 3.0</span>
@@ -463,7 +492,7 @@ html.sem-cortina #cortina { display: none; }
                 <!-- ===== ARTIGOS DE MISTÉRIOS ===== -->
                 <!-- Card 7: Bermuda Triangle -->
                 <a href="articles/mysteries/bermuda-triangle-myth-or-reality/" class="article-card-link revelar" data-category="mysteries">
-                    <article class="article-card searchable-card" data-category="mysteries" data-search="mysteries the bermuda triangle myth or reality ships planes lost storms currents reefs human error portals noaa bermuda triangle mystery ocean compass">
+                    <article class="article-card" data-category="mysteries">
                         <div class="card-image-wrapper">
                             <img width="640" height="411" loading="lazy" decoding="async" src="articles/mysteries/bermuda-triangle-myth-or-reality/cover-card.svg?v=20261213-dieta" alt="Real photograph of Horseshoe Bay beach in Bermuda" class="card-image">
                             <span class="foto-credito">Photo: Tomwsulcer, CC0</span>
@@ -478,10 +507,10 @@ html.sem-cortina #cortina { display: none; }
 
                 <!-- Card 8: Easter Island -->
                 <a href="articles/mysteries/easter-island-moai-mystery/" class="article-card-link revelar" data-category="mysteries">
-                    <article class="article-card searchable-card" data-category="mysteries" data-search="mysteries easter island moai walking statues mystery rapa nui chile pacific">
+                    <article class="article-card" data-category="mysteries">
                         <div class="card-image-wrapper">
-                            <img width="640" height="411" loading="lazy" decoding="async" src="articles/mysteries/easter-island-moai-mystery/cover-card.svg?v=20261213-dieta" alt="Easter Island: The Mystery of the "Walking" Moai" class="card-image">
-                            <span class="foto-credito">Photo: Docrgd, CC BY</span>
+                            <img width="640" height="411" loading="lazy" decoding="async" src="articles/mysteries/easter-island-moai-mystery/cover-card.svg?v=20261213-dieta" alt="Easter Island: The Mystery of the &quot;Walking&quot; Moai" class="card-image">
+                            <span class="foto-credito">Photo: Docrgd, CC BY 4.0</span>
                         </div>
                         <div class="card-content">
                             <span class="card-category">MYSTERIES</span>
@@ -493,7 +522,7 @@ html.sem-cortina #cortina { display: none; }
 
                 <!-- Card: The Wow! Signal (Mysteries) -->
                 <a href="articles/mysteries/the-wow-signal-mystery/" class="article-card-link revelar" data-category="mysteries">
-                    <article class="article-card searchable-card" data-category="mysteries" data-search="mysteries wow signal astronomy space radio telescope extraterrestrial universe unexplained">
+                    <article class="article-card" data-category="mysteries">
                         <div class="card-image-wrapper">
                             <img width="640" height="411" loading="lazy" decoding="async" src="articles/mysteries/the-wow-signal-mystery/cover-card.svg?v=20261213-dieta" alt="The Wow! Signal: 72 Seconds That Never Repeated" class="card-image">
                             <span class="foto-credito">Credit: Big Ear / NAAPO, public domain</span>
@@ -508,7 +537,7 @@ html.sem-cortina #cortina { display: none; }
 
                 <!-- ===== ARTIGOS DE TECNOLOGIA ===== -->
                 <a href="articles/technology/crispr-the-gene-revolution/" class="article-card-link revelar" data-category="technology">
-                    <article class="article-card searchable-card" data-category="technology" data-search="technology crispr the gene revolution how gene editing could change medicine food and our future crispr dna genes biotech future">
+                    <article class="article-card" data-category="technology">
                         <div class="card-image-wrapper">
                             <img width="640" height="411" loading="lazy" decoding="async" src="articles/technology/crispr-the-gene-revolution/cover-card.svg?v=20261213-dieta" alt="Real photograph of a scientist pipetting samples in a laboratory" class="card-image">
                             <span class="foto-credito">Photo: Diane A. Reid, public domain</span>
@@ -523,7 +552,7 @@ html.sem-cortina #cortina { display: none; }
 
                 <!-- Card: Living Biocomputers (Technology) -->
                 <a href="articles/technology/living-brain-biocomputers/" class="article-card-link revelar" data-category="technology">
-                    <article class="article-card searchable-card" data-category="technology" data-search="technology living biocomputers brain cells microchips organoid intelligence dishbrain neuroscience future ai">
+                    <article class="article-card" data-category="technology">
                         <div class="card-image-wrapper">
                             <img width="640" height="411" loading="lazy" decoding="async" src="articles/technology/living-brain-biocomputers/cover-card.svg?v=20261213-dieta" alt="Real microscope photograph of living rat cortical neurons grown in culture" class="card-image">
                             <span class="foto-credito">Photo: ZEISS Microscopy, CC BY 2.0</span>
@@ -538,7 +567,7 @@ html.sem-cortina #cortina { display: none; }
 
                 <!-- Card: DNA Data Storage (Technology) -->
                 <a href="articles/technology/dna-data-storage/" class="article-card-link revelar" data-category="technology">
-                    <article class="article-card searchable-card" data-category="technology" data-search="technology dna data storage synthetic biology hard drives memory future biotech code binary">
+                    <article class="article-card" data-category="technology">
                         <div class="card-image-wrapper">
                             <img width="640" height="411" loading="lazy" decoding="async" src="articles/technology/dna-data-storage/cover-card.svg?v=20261213-dieta" alt="DNA Data Storage: A Tiny Archive That Could Last for Centuries" class="card-image">
                             <span class="foto-credito">Photo: Konrad Förstner, CC0</span>
@@ -554,7 +583,7 @@ html.sem-cortina #cortina { display: none; }
          
                 <!-- ===== ARTIGOS DE NATUREZA ===== -->
                 <a href="articles/nature/tardigrades-nature-survivors/" class="article-card-link revelar" data-category="nature">
-                    <article class="article-card searchable-card" data-category="nature" data-search="nature tardigrades water bears survival extreme micro animals space">
+                    <article class="article-card" data-category="nature">
                         <div class="card-image-wrapper">
                             <img width="640" height="411" loading="lazy" decoding="async" src="articles/nature/tardigrades-nature-survivors/cover-card.svg?v=20261213-dieta" alt="Real scanning electron microscope image of a tardigrade, Milnesium tardigradum" class="card-image">
                             <span class="foto-credito">Image: Schokraie et al., CC BY 2.5</span>
@@ -570,7 +599,7 @@ html.sem-cortina #cortina { display: none; }
 
             <!-- Card: Zombie Ants (Nature) -->
                 <a href="articles/nature/zombie-ants-fungus/" class="article-card-link revelar" data-category="nature">
-                    <article class="article-card searchable-card" data-category="nature" data-search="nature zombie ants cordyceps fungus mind control parasites rainforest insects">
+                    <article class="article-card" data-category="nature">
                         <div class="card-image-wrapper">
                             <img width="640" height="411" loading="lazy" decoding="async" src="articles/nature/zombie-ants-fungus/cover-card.svg?v=20261213-dieta" alt="Real photograph of a dead carpenter ant infected by Ophiocordyceps fungus on a leaf" class="card-image">
                             <span class="foto-credito">Photo: Hughes and Pontoppidan, CC BY 2.5</span>
@@ -585,7 +614,7 @@ html.sem-cortina #cortina { display: none; }
 
                 <!-- Card: Bizarre Animal Facts (Nature) -->
                 <a href="articles/nature/bizarre-animal-facts/" class="article-card-link revelar" data-category="nature">
-                    <article class="article-card searchable-card" data-category="nature" data-search="nature bizarre animal facts superpowers biology science wildlife freeze frogs wombats octopus">
+                    <article class="article-card" data-category="nature">
                         <div class="card-image-wrapper">
                             <img width="640" height="411" loading="lazy" decoding="async" src="articles/nature/bizarre-animal-facts/cover-card.svg?v=20261213-dieta" alt="Bizarre Biology: 10 Shocking Animal Superpowers Proven by Science" class="card-image">
                             <span class="foto-credito">Photo: Diego Delso, CC BY-SA 4.0</span>
@@ -600,7 +629,7 @@ html.sem-cortina #cortina { display: none; }
 
                 <!-- Card: Immortal Jellyfish (Nature) -->
                 <a href="articles/nature/immortal-jellyfish-turritopsis/" class="article-card-link revelar" data-category="nature">
-                    <article class="article-card searchable-card" data-category="nature" data-search="nature immortal jellyfish turritopsis dohrnii biology ocean marine life longevity aging cells">
+                    <article class="article-card" data-category="nature">
                         <div class="card-image-wrapper">
                             <img width="640" height="411" loading="lazy" decoding="async" src="articles/nature/immortal-jellyfish-turritopsis/cover-card.svg?v=20261213-dieta" alt="The Immortal Jellyfish: How One Tiny Creature Cheats Death" class="card-image">
                             <span class="foto-credito">Photo: Dr. Karen J. Osborn, CC0</span>
@@ -615,17 +644,6 @@ html.sem-cortina #cortina { display: none; }
             </div>
 
             
-            <!-- ===== ESTADOS VAZIOS PARA PESQUISA E FILTRO ===== -->
-            <div class="search-empty-state" id="searchEmptyState" style="display: none;">
-                <div class="empty-state-content">
-                    <svg class="empty-state-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
-                    <h3 class="empty-state-title">No articles found.</h3>
-                    <p class="empty-state-subtitle">Try searching for History, Science, Mysteries, Moon, Pyramids, or DNA.</p>
-                </div>
-            </div>
 
         </section>
     </main>
@@ -735,10 +753,10 @@ html.sem-cortina #cortina { display: none; }
     </script>
 
     <!-- Janela Flutuante (Modal) do Artigo Surpresa -->
-    <div id="modal-surpresa" class="modal-escondido">
+    <div id="modal-surpresa" class="modal-escondido" role="dialog" aria-modal="true" aria-labelledby="modal-surpresa-titulo">
         <div class="modal-conteudo">
-            <button id="fechar-modal" class="btn-fechar">&times;</button>
-            <h3>The dice have rolled...</h3><div id="dado-modal" style="font-size: 32px; line-height: 1; margin: 4px 0 2px; display: inline-block;">🎲</div>
+            <button id="fechar-modal" class="btn-fechar" type="button" aria-label="Close">&times;</button>
+            <h3 id="modal-surpresa-titulo">The dice have rolled...</h3><div id="dado-modal" style="font-size: 32px; line-height: 1; margin: 4px 0 2px; display: inline-block;">🎲</div>
             <p style="margin-bottom: 15px;">Here is a surprise read for you:</p>
             
             <div id="resultado-artigo"></div>
@@ -843,7 +861,7 @@ html.sem-cortina #cortina { display: none; }
                         "link": "articles/mysteries/easter-island-moai-mystery/",
                         "categoria": "MYSTERIES",
                         "imagem": "articles/mysteries/easter-island-moai-mystery/cover-card.svg?v=20261213-dieta",
-                        "credito": "Photo: Docrgd, CC BY"
+                        "credito": "Photo: Docrgd, CC BY 4.0"
             },
             {
                         "titulo": "The Wow! Signal",
@@ -927,23 +945,45 @@ html.sem-cortina #cortina { display: none; }
         const dadoModal = document.getElementById('dado-modal');
         let ultimoIndice = -1;
 
+        // Curiosity of the Day: rotates deterministically by date through the
+        // same 21 articles as the dice (no second data source). Day of the
+        // year picks the article, so it changes once a day and cycles all 21.
+        // Without JavaScript, the static Tutankhamun card in the HTML stays.
+        (function () {
+            var img = document.getElementById('curiosidade-imagem');
+            var credito = document.getElementById('curiosidade-credito');
+            var titulo = document.getElementById('curiosidade-titulo');
+            var descricao = document.getElementById('curiosidade-descricao');
+            var link = document.getElementById('curiosidade-link');
+            if (!img || !credito || !titulo || !descricao || !link || !listaArtigos.length) return;
+            var hoje = new Date();
+            var diaDoAno = Math.floor((Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()) - Date.UTC(hoje.getFullYear(), 0, 0)) / 86400000);
+            var artigo = listaArtigos[(diaDoAno - 1) % listaArtigos.length];
+            img.src = artigo.imagem;
+            img.alt = artigo.titulo;
+            credito.textContent = artigo.credito;
+            titulo.textContent = artigo.titulo;
+            descricao.textContent = artigo.descricao;
+            link.href = artigo.link;
+        })();
+
+        function fecharModal() {
+            if (!modal || modal.classList.contains('modal-escondido')) return;
+            modal.classList.add('modal-escondido');
+            if (btnDado) btnDado.focus();
+        }
+
         if (btnDado && modal) {
             btnDado.addEventListener('click', rolarDado);
 
-            btnFechar.addEventListener('click', () => {
-                modal.classList.add('modal-escondido');
-            });
+            if (btnFechar) btnFechar.addEventListener('click', fecharModal);
 
             modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    modal.classList.add('modal-escondido');
-                }
+                if (e.target === modal) fecharModal();
             });
 
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
-                    modal.classList.add('modal-escondido');
-                }
+                if (e.key === 'Escape') fecharModal();
             });
         }
 
@@ -962,6 +1002,7 @@ html.sem-cortina #cortina { display: none; }
                 if (dadoModal) dadoModal.classList.remove('girar-dado');
                 mostrarArtigo(sortearArtigo());
                 modal.classList.remove('modal-escondido');
+                if (btnFechar) btnFechar.focus();
                 if (typeof lancarConfete === 'function') lancarConfete();
             }, 800);
         }
@@ -987,7 +1028,7 @@ html.sem-cortina #cortina { display: none; }
                         <span class="cartao-sorteado-ler">Read article &rarr;</span>
                     </div>
                 </a>
-                <button id="btn-sortear-outra-vez" type="button" style="margin-top: 12px; width: 100%; padding: 10px; border-radius: 999px; border: none; background-color: #168C9C; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;">🎲 Roll again</button>
+                <button id="btn-sortear-outra-vez" type="button" style="margin-top: 12px; width: 100%; padding: 10px; border-radius: 999px; border: none; background-color: #0D6E7E; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;">🎲 Roll again</button>
             `;
             document.getElementById('btn-sortear-outra-vez').addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -997,9 +1038,9 @@ html.sem-cortina #cortina { display: none; }
     });
     </script>
 
-    <script src="js/entrada-em-cena.js" defer></script>
-    <script src="js/confete.js" defer></script>
-    <script src="js/cartoes-3d.js" defer></script>
-    <script src="js/mergulho-oceano.js?v=20261213-solido" defer></script>
+    <script src="js/entrada-em-cena.js?v=20261213-auditoria" defer></script>
+    <script src="js/confete.js?v=20261213-auditoria" defer></script>
+    <script src="js/cartoes-3d.js?v=20261213-auditoria" defer></script>
+    <script src="js/mergulho-oceano.js?v=20261213-auditoria" defer></script>
   </body>
 </html>
