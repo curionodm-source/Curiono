@@ -6822,3 +6822,12 @@ html.sem-cortina .sidebar-card { animation-delay: 0.3s; }
 /* Article sources list */
 ol.article-sources{padding-left:1.6rem;margin-left:0}
 ol.article-sources li{margin:0 0 .55rem;padding-left:.15rem}
+
+/* ===== Photo credits and AI labels (2026-12-13) ===== */
+.foto-credito{position:absolute;left:8px;bottom:8px;z-index:3;max-width:calc(100% - 16px);padding:2px 8px;border-radius:999px;background:rgba(3,19,33,.66);color:#fff;font-family:var(--font-sans);font-size:10px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.sidebar-credito{font-family:var(--font-sans);font-size:11px;color:var(--color-text-muted);margin:-12px 0 14px;text-align:center}
+.related-credito{display:block;font-family:var(--font-sans);font-size:10.5px;line-height:1.4;color:var(--color-text-muted);margin:-4px 0 8px}
+.dado-credito{display:block;font-family:var(--font-sans);font-size:10.5px;color:var(--color-text-muted);margin:0 0 6px}
+.about-foto-credito{font-family:var(--font-sans);font-size:12px;line-height:1.55;color:var(--color-text-muted);padding:10px 14px;margin:0;text-align:center}
+.nota-ia{font-family:var(--font-sans);font-size:12px;line-height:1.5;color:var(--color-text-muted);margin:14px 0 0}
+.game-suggestion-thumb{position:relative}
