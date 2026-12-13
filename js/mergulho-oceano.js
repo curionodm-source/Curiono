@@ -40,9 +40,9 @@
           fact: 'It flaps ear-like fins to swim, like Dumbo. It has been found almost 7,000 m down.' }
     ];
     var ANIM = [
-        { src: 'images/ocean/green-sea-turtle.svg?v=20261213-transparente', w: 540, amp: 6, freq: 2.6, k: 3.2, pow: 1.3, bob: 10, drift: 70 },
+        { src: 'images/ocean/green-sea-turtle.svg?v=20261213-solido', w: 540, amp: 6, freq: 2.6, k: 3.2, pow: 1.3, bob: 10, drift: 70 },
         { src: 'images/ocean/lanternfish.svg?v=20261213-transparente', w: 520, amp: 13, freq: 5.6, k: 4.6, pow: 1.6, bob: 8, drift: 110, school: true },
-        { src: 'images/ocean/anglerfish.svg?v=20261213-transparente', w: 560, amp: 14, freq: 4.6, k: 4.2, pow: 1.6, bob: 12, drift: 80, lure: true },
+        { src: 'images/ocean/anglerfish.svg?v=20261213-solido', w: 560, amp: 14, freq: 4.6, k: 4.2, pow: 1.6, bob: 12, drift: 80, lure: true },
         { src: 'images/ocean/dumbo-octopus.svg?v=20261213-transparente', h: 350, amp: 11, freq: 2.2, k: 3.0, pow: 1.5, bob: 16, drift: 36, sway: true }
     ];
     var EDGES = [0, 200, 1000, 4000, 11000];
