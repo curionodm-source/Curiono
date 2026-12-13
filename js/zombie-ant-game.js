@@ -2192,7 +2192,7 @@
             var mins = Math.floor(stats.playTime / 60);
             var statLines = [
                 '⭐ Stars: ' + totalStars() + '/30',
-                '🍓 Food collected: ' + stats.food,
+                'Food collected: ' + stats.food,
                 '💎 Special items: ' + stats.items,
                 '⚡ Sprints: ' + stats.sprints,
                 '🏁 Levels completed: ' + stats.completed,
@@ -2293,7 +2293,7 @@
             ctx.fillStyle = '#fde68a';
             ctx.fillText('⭐ Finish   ⭐⭐ Fast   ⭐⭐⭐ No damage', W / 2, H / 2 + 52);
             var tips = {
-                1: '🧺 Pick up one food at a time and carry it home.',
+                1: 'Pick up one food at a time and carry it home.',
                 2: '⚡ New: a wandering zombie. Tap ⚡ to sprint!',
                 3: '🔵 New: a patroller follows a route. Special items help you.',
                 4: '🔴 New: a chaser hunts you. Logs block everyone.',
