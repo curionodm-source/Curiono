@@ -229,39 +229,9 @@
   }
  ],
  "mysteries/bermuda-triangle-myth-or-reality": [
-  {
-   "q": "Who first used the name \"Bermuda Triangle,\" and when?",
-   "opts": [
-    "The U.S. Navy, in 1945",
-    "Lloyd's of London, in 1950",
-    "Vincent Gaddis, in 1964",
-    "The U.S. Coast Guard, in 1970"
-   ],
-   "ok": 2,
-   "feed": "The name was first used by Vincent Gaddis in 1964 in an article for Argosy magazine."
-  },
-  {
-   "q": "What does the article say about insurance for ships crossing the area?",
-   "opts": [
-    "Insurers such as Lloyd's of London do not charge higher premiums there",
-    "Ships must buy special Bermuda Triangle coverage",
-    "Premiums there are double those of other ocean routes",
-    "Most insurers refuse to cover ships in the area"
-   ],
-   "ok": 0,
-   "feed": "Insurance companies, including Lloyd's of London, do not charge higher premiums for ships passing through the Bermuda Triangle."
-  },
-  {
-   "q": "Which strong ocean current runs through the region and can rapidly change conditions?",
-   "opts": [
-    "The Labrador Current",
-    "The Canary Current",
-    "The Humboldt Current",
-    "The Gulf Stream"
-   ],
-   "ok": 3,
-   "feed": "The Gulf Stream is a strong current in the area that can cause rapid changes in weather and sea conditions."
-  }
+  {"q":"What does NOAA say about disappearances in the Bermuda Triangle?","opts":["They happen more often than anywhere else","There is no evidence they happen more often than in other busy ocean areas","Aliens are the likely cause","Official maps mark the Triangle"],"ok":1,"feed":"NOAA says there is no evidence of a higher rate than in other large, well-traveled ocean areas."},
+  {"q":"What happened to Flight 19 in 1945?","opts":["It landed in Bermuda","Five Navy planes were lost after disorientation, bad weather, and low fuel","It was captured on camera by aliens","It returned the next day"],"ok":1,"feed":"Flight 19 was lost after disorientation, worsening weather, and low fuel."},
+  {"q":"Which current can carry wreckage far from where a craft sank?","opts":["The Gulf Stream","The Labrador Current","The Canary Current","The Humboldt Current"],"ok":0,"feed":"The Gulf Stream is a powerful current in the region."}
  ],
  "mysteries/easter-island-moai-mystery": [
   {
