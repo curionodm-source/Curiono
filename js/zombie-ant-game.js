@@ -1099,7 +1099,8 @@
         if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].indexOf(e.key) >= 0) e.preventDefault();
         keys[e.key.toLowerCase()] = true;
         if (e.repeat) return;
-        if (e.key === ' ' || e.key === 'Enter') handleTap(W / 2, H / 2, true);
+        if (e.key === ' ' && state === 'playing') trySprint();
+        else if (e.key === ' ' || e.key === 'Enter') handleTap(W / 2, H / 2, true);
         if (e.key.toLowerCase() === 'p' || e.key === 'Escape') togglePause();
         if (e.key === 'Shift') trySprint();
     });
@@ -3396,7 +3397,7 @@
             ctx.fillText('⭐ Finish   ⭐⭐ Fast   ⭐⭐⭐ No damage', W / 2, H / 2 + 52);
             var tips = {
                 1: 'Learn the trail: pick up one food at a time and carry it home.',
-                2: '⚡ New: a wandering zombie. Tap ⚡ to sprint past it!',
+                2: '⚡ New: a wandering zombie. Tap ⚡ — or press Space on desktop — to sprint past it!',
                 3: '🔵 New: a patroller follows a route. Watch where it turns.',
                 4: '🪵 New: logs, roots, and rocks block Lina and zombies.',
                 5: '🔴 New: a faster chaser hunts you. Break its line of sight!',
@@ -3608,7 +3609,7 @@
                         player: player, foods: foods, items: items, zones: zones, zombies: zombies,
                         obstacles: obstacles, covers: covers, patches: patches, queen: queen,
                         carrying: carrying, hidden: hidden, coverEnergy: coverEnergy, speedT: speedT,
-                        exposure: exposure, dangerLevel: dangerLevel, completingT: completingT,
+                        exposure: exposure, dangerLevel: dangerLevel, completingT: completingT, sprintT: sprintT, sprintCd: sprintCd,
                         unlocked: unlocked, stars: stars, best: best, particles: particles
                     };
                 },
