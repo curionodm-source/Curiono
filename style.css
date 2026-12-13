@@ -5744,18 +5744,18 @@ body:has(.game-page-wrap.expandido) > main {
     font-weight: 500;
 }
 
-/* Ícones do cabeçalho (dado, pesquisa, menu) com caixa visível */
+/* Ícones do cabeçalho no tema claro: só a cor do traço.
+   Fundo/borda vêm do bloco final b9 (iguais em todos os círculos);
+   a regra antiga punha surface-2 bege aqui com especificidade maior
+   e a lua ficava bege ao lado de círculos brancos. */
 [data-theme="light"] .header .icon-btn,
 [data-theme="light"] .header .theme-toggle,
 [data-theme="light"] .header .mobile-menu-toggle {
     color: #3D4E59;
-    background-color: var(--color-surface-2);
-    border: 1px solid var(--color-border);
 }
 [data-theme="light"] .header .icon-btn:hover,
 [data-theme="light"] .header .theme-toggle:hover {
     color: var(--color-primary);
-    background-color: var(--color-surface);
 }
 
 /* Foto principal sem véu por cima */
@@ -6503,10 +6503,13 @@ a.footer-logo{text-decoration:none;color:inherit}
   .nav .nav-explore-row .nav-saved-icon{flex:none}
 }
 
-/* b8: mesma cor de fundo/borda em todos os círculos de ícones do
+/* b9: mesma cor de fundo/borda em todos os círculos de ícones do
    cabeçalho, nos dois temas e em todas as superfícies. A regra antiga
-   do tema claro pintava o theme-toggle de bege (surface-2) por cima
-   do branco dos restantes; este bloco final iguala tudo. */
+   bege do tema claro foi neutralizada na raiz (acima) e estes
+   seletores com .header garantem que nenhuma regra antiga vence. */
+[data-theme] .header .icon-btn,
+[data-theme] .header .theme-toggle,
+[data-theme] .header .mobile-menu-toggle,
 [data-theme] .curolo-icon-btn,
 [data-theme] .icon-btn,
 [data-theme] .theme-toggle,
@@ -6517,6 +6520,9 @@ a.footer-logo{text-decoration:none;color:inherit}
   background-color:var(--color-surface);
   border:1px solid var(--color-border);
 }
+[data-theme] .header .icon-btn:hover,
+[data-theme] .header .theme-toggle:hover,
+[data-theme] .header .mobile-menu-toggle:hover,
 [data-theme] .curolo-icon-btn:hover,
 [data-theme] .icon-btn:hover,
 [data-theme] .theme-toggle:hover,
