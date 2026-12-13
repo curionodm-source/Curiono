@@ -6335,3 +6335,79 @@ a.footer-logo{text-decoration:none;color:inherit}
   .header .logo-section{gap:8px;width:auto}
   #btn-dado-surpresa{padding:8px 10px}
 }
+
+/* ===== ÍCONES OPÇÃO B — AJUSTES (2026-12-13, verificação ao vivo) ===== */
+/* 1. Cabeçalho da homepage sem overflow: logo encolhe, ícones 44px fixos,
+   hambúrguer sempre visível. Sem texto junto ao dado. */
+.header-content{box-sizing:border-box;width:100%}
+.header .logo-section{min-width:0}
+.header .logo-title{white-space:nowrap}
+.header-content [data-curolo-search],
+.header-content .home-theme-toggle,
+.header-content #btn-dado-surpresa,
+.header-content .mobile-menu-toggle{flex:0 0 auto}
+.header-content .home-theme-toggle{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text);display:inline-flex;align-items:center;justify-content:center;padding:0}
+@media (max-width:768px){
+  .header-content{padding:0 12px;gap:6px}
+  .header .logo-section{gap:8px}
+  .header-content .mobile-menu-toggle{width:44px;height:44px;margin:0}
+}
+@media (max-width:400px){
+  .header .logo-image{height:26px}
+  .header .logo-title{font-size:20px}
+  .header-content{gap:4px;padding:0 10px}
+}
+/* 2. Pesquisa inteira no ecrã do telemóvel */
+.curolo-search-overlay{box-sizing:border-box;padding:18px 12px}
+.curolo-search-sheet{box-sizing:border-box;width:100%;max-width:640px;margin:2vh auto}
+.curolo-search-sheet input{box-sizing:border-box;max-width:100%}
+/* 3. Sol/lua do artigo com o mesmo círculo dos restantes ícones */
+.article-header-right .theme-toggle{border:1px solid var(--color-border);background:var(--color-surface);border-radius:50%;color:var(--color-text);display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
+.article-header-right .theme-toggle .theme-icon{display:inline-flex}
+/* 4. Meta do artigo equilibrada: tempo de leitura nunca parte */
+.article-meta{flex-wrap:wrap;gap:10px 20px}
+.article-meta-item{flex:none;white-space:nowrap}
+.curolo-reading-time{white-space:nowrap}
+.curolo-reading-time span{white-space:nowrap}
+/* 5. Voltar ao topo acima da pastilha de progresso, sem a tapar */
+.curolo-back-to-top{right:16px;bottom:76px}
+.curolo-toast{bottom:132px;pointer-events:none}
+.curolo-toast.show{pointer-events:auto}
+.curolo-toast-link{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;margin-left:4px}
+/* 6. Legendas com respiro lateral, nunca cortadas nas extremidades */
+.article-caption{padding:14px 20px 16px;line-height:1.55;box-sizing:border-box}
+.article-figure figcaption{padding:0 8px;box-sizing:border-box}
+/* 7. Rodapé limpo: links nunca partem a meio */
+.footer-content{box-sizing:border-box}
+.footer-right{flex-wrap:wrap;justify-content:flex-end;gap:10px 20px}
+.footer-link{white-space:nowrap;padding:6px 2px}
+@media (max-width:768px){
+  .footer-content{padding:0 16px}
+  .footer-right{justify-content:center;gap:8px 18px;max-width:100%}
+}
+/* Dado do cartão de fim de artigo: só ícone, circular */
+.curolo-share-end-actions{align-items:center}
+.curolo-share-end-dice{width:44px;height:44px;min-width:44px;padding:0;border-radius:50%;font-size:19px;display:inline-flex;align-items:center;justify-content:center}
+/* 8. Página /saved/ */
+.curolo-saved-page{max-width:860px;margin:0 auto;padding:36px 20px 72px;font-family:var(--font-sans)}
+.curolo-saved-page h1{font-family:var(--font-serif);font-size:clamp(30px,6vw,42px);margin:0 0 8px;color:var(--color-text)}
+.curolo-saved-intro{color:var(--color-text-muted);line-height:1.6;margin:0 0 26px;max-width:620px}
+.curolo-saved-page .curolo-saved-list{list-style:none;margin:0;padding:0}
+.curolo-saved-page .curolo-saved-item{display:flex;align-items:center;gap:12px;padding:14px 6px;border-bottom:1px solid var(--color-border)}
+.curolo-saved-page .curolo-saved-link{display:flex;align-items:center;gap:16px;flex:1;min-width:0;color:var(--color-text);text-decoration:none}
+.curolo-saved-thumb{width:112px;height:72px;object-fit:cover;border-radius:12px;border:1px solid var(--color-border);flex:none;background:var(--color-surface)}
+.curolo-saved-text{min-width:0}
+.curolo-saved-empty{border:1px solid var(--color-border);background:var(--color-surface);border-radius:18px;padding:34px 24px;text-align:center;color:var(--color-text-muted);line-height:1.6}
+.curolo-saved-empty p{margin:0 0 18px}
+.curolo-saved-empty a{display:inline-block;background:var(--color-text);color:var(--color-bg);border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;min-height:44px}
+@media (max-width:560px){
+  .curolo-saved-page{padding:28px 16px 60px}
+  .curolo-saved-thumb{width:84px;height:60px}
+  .curolo-saved-page .curolo-saved-link{gap:12px}
+}
+@media (max-width:400px){
+  .article-header{padding:.5rem 10px 1rem}
+  .article-header-right{gap:3px}
+  .article-logo-small-text{font-size:16px}
+  .article-header-left{min-width:0}
+}

@@ -23,14 +23,14 @@ document.addEventListener('DOMContentLoaded', function() {
                     <button type="button" class="curolo-icon-btn" id="articleSearchBtn" aria-label="Search articles" title="Search">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
                     </button>
-                    <button type="button" class="curolo-icon-btn" id="articleDiceBtn" aria-label="Surprise article" title="Surprise me">
+                    <button type="button" class="curolo-icon-btn" id="articleDiceBtn" aria-label="Surprise article" title="Surprise article">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>
                     </button>
                     <button type="button" class="curolo-icon-btn curolo-font-btn" id="articleFontBtn" aria-label="Text size" title="Text size">Aa</button>
                     <button type="button" class="curolo-icon-btn" id="articleSaveBtn" aria-label="Save article for later" aria-pressed="false" title="Save for later">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
                     </button>
-                    <button class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme">
+                    <button class="curolo-icon-btn theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme">
                         <span class="theme-icon moon-icon" aria-hidden="true" style="display: none;">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -246,7 +246,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (iconsB) iconsB.toast('Text size: ' + fontSize + 'px');
     });
 
-    // Guardar artigo: marcador dourado quando guardado; a lista vive na homepage.
+    // Guardar artigo: marcador dourado quando guardado; a lista vive em /saved/.
     const saveBtn = document.getElementById('articleSaveBtn');
     if (saveBtn && iconsB) {
         const articlePath = iconsB.currentArticlePath();
@@ -262,7 +262,8 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!articlePath) return;
             const nowSaved = iconsB.toggleSaved(articlePath);
             paintSave();
-            iconsB.toast(nowSaved ? '🔖 Saved for later — find it on the homepage' : 'Removed from saved');
+            if (nowSaved) iconsB.toast('🔖 Saved for later', prefix + 'saved/', 'See saved');
+            else iconsB.toast('Removed from saved');
         });
     }
 
@@ -287,7 +288,7 @@ document.addEventListener('DOMContentLoaded', function() {
             '<p class="curolo-share-end-text">Share it with a curious friend, or let the dice choose your next rabbit hole.</p>' +
             '<div class="curolo-share-end-actions">' +
             '<button type="button" class="curolo-share-end-btn" id="shareEndBtn">↗ Share this article</button>' +
-            '<button type="button" class="curolo-share-end-dice" id="shareEndDice">🎲 Surprise me</button>' +
+            '<button type="button" class="curolo-share-end-dice" id="shareEndDice" aria-label="Surprise article" title="Surprise article">🎲</button>' +
             '</div>' +
             '<div class="curolo-share-end-pop" id="shareEndPop" hidden>' +
             '<a href="#" data-share-x>𝕏 &nbsp;Share on X</a>' +
