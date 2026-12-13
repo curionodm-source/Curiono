@@ -1211,28 +1211,33 @@
                 ? (window.innerHeight - canvas.offsetWidth) / 2
                 : (window.innerWidth - canvas.offsetWidth) / 2;
             var barP = portrait ? Math.max(0, (vvH - canvas.offsetWidth) / 2) : 0;
-            var joySize = portrait ? Math.max(76, Math.min(132, barP * 0.94)) : Math.max(84, Math.min(100, bar * 0.82));
+            var joySize = portrait ? Math.max(76, Math.min(112, barP * 0.94)) : Math.max(84, Math.min(100, bar * 0.82));
             joyEl.style.width = joySize + 'px';
             joyEl.style.height = joySize + 'px';
-            var sprintSize = portrait ? Math.max(64, Math.min(88, barP * 0.94)) : Math.max(60, Math.min(68, bar * 0.72));
+            var sprintSize = portrait ? Math.max(64, Math.min(80, barP * 0.94)) : Math.max(60, Math.min(68, bar * 0.72));
             sprintEl.style.width = sprintSize + 'px';
             sprintEl.style.height = sprintSize + 'px';
             sprintEl.style.fontSize = Math.round(sprintSize * 0.42) + 'px';
             if (portrait) {
-                // controlos antigos: joystick centrado em cima, raio centrado em baixo
+                // No telemóvel em pé, os controlos ficam encostados ao lado
+                // esquerdo das faixas pretas (círculos marcados pela dona):
+                // joystick em cima e raio em baixo, com centros alinhados.
                 var bottomGap = Math.max(0, window.innerHeight - (vvTop + vvH));
                 var topEl = settings.lefty ? sprintEl : joyEl;
                 var bottomEl = settings.lefty ? joyEl : sprintEl;
-                topEl.style.left = '50%';
+                var topSize = settings.lefty ? sprintSize : joySize;
+                var bottomSize = settings.lefty ? joySize : sprintSize;
+                var controlCenterX = 76;
+                topEl.style.left = Math.max(16, controlCenterX - topSize / 2) + 'px';
                 topEl.style.right = 'auto';
                 topEl.style.top = (vvTop + 16) + 'px';
                 topEl.style.bottom = 'auto';
-                topEl.style.transform = 'translateX(-50%)';
-                bottomEl.style.left = '50%';
+                topEl.style.transform = 'none';
+                bottomEl.style.left = Math.max(16, controlCenterX - bottomSize / 2) + 'px';
                 bottomEl.style.right = 'auto';
                 bottomEl.style.top = 'auto';
                 bottomEl.style.bottom = (bottomGap + 16) + 'px';
-                bottomEl.style.transform = 'translateX(-50%)';
+                bottomEl.style.transform = 'none';
             } else {
                 joyEl.style.left = settings.lefty ? 'auto' : '18px';
                 joyEl.style.right = settings.lefty ? '18px' : 'auto';
