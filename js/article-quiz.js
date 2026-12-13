@@ -374,39 +374,9 @@
   }
  ],
  "technology/dna-data-storage": [
-  {
-   "q": "In the article's example, how is the binary code \"001101\" written in DNA letters?",
-   "opts": [
-    "A-T-C",
-    "C-G-T",
-    "T-A-G",
-    "G-C-A"
-   ],
-   "ok": 0,
-   "feed": "Using 00=A, 11=T, and 01=C, the code 001101 becomes A-T-C."
-  },
-  {
-   "q": "About how much data can a single gram of DNA store, according to the article?",
-   "opts": [
-    "About 215 gigabytes",
-    "About 215 thousand gigabytes",
-    "About 215 million gigabytes",
-    "About 2.5 quintillion gigabytes"
-   ],
-   "ok": 2,
-   "feed": "A single gram of DNA can store about 215 million gigabytes of data."
-  },
-  {
-   "q": "Why is DNA storage currently aimed mainly at archival data?",
-   "opts": [
-    "DNA can only store text, not movies",
-    "Synthesizing and sequencing DNA is still slow and expensive",
-    "DNA data disappears after a few days",
-    "Computers cannot read DNA at all"
-   ],
-   "ok": 1,
-   "feed": "Writing and reading DNA is currently slow and expensive, so it is being developed for data kept safe for hundreds of years."
-  }
+  {"q":"What is the DNA used for storage made from?","opts":["Human blood","Laboratory-made synthetic DNA","Plant leaves","Bacteria from the ocean"],"ok":1,"feed":"The DNA is synthetic, manufactured in a laboratory letter by letter to hold digital files."},
+  {"q":"What does \"215 petabytes per gram\" actually describe?","opts":["A gram of DNA already filled with files","The weight of a sequencer","A calculated density from a diluted sample","The size of a hard drive"],"ok":2,"feed":"It is an extrapolated density, not a gram of DNA that anyone has actually filled with files."},
+  {"q":"Why is DNA storage not used in laptops today?","opts":["It is too slow and expensive","DNA cannot hold letters","Files become heavier","Sequencers do not exist"],"ok":0,"feed":"Writing DNA is still slow and expensive, so it suits write-once, read-rarely archives."}
  ],
  "technology/living-brain-biocomputers": [
   {"q":"What did DishBrain show?","opts":["Neurons proved consciousness","Neuron cultures showed apparent learning in a Pong-like game","A whole brain grew on a chip","Cells replaced laptops"],"ok":1,"feed":"DishBrain cultures showed apparent learning within minutes in a simulated Pong world."},
