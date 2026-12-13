@@ -1272,8 +1272,8 @@
             ctx.rotate(angle + Math.PI / 2);
             ctx.scale(breathe2, breathe2);
             ctx.globalAlpha = alpha;
-            ctx.fillStyle = 'rgba(0,0,0,.32)';
-            ctx.beginPath(); ctx.ellipse(3, 8, aw * 0.36, ah * 0.46, 0, 0, 6.29); ctx.fill();
+            ctx.fillStyle = 'rgba(0,0,0,.20)';
+            ctx.beginPath(); ctx.ellipse(2, 6, aw * 0.27, ah * 0.38, 0, 0, 6.29); ctx.fill();
             var ph = opts.idle ? elapsed * 3.2 : phase * 1.9;
             var amp = (opts.idle ? 0.9 : 2.6) * scale;
             var cols = 16, rows = 22, tw = aw / cols, th = ah / rows;
@@ -1547,7 +1547,7 @@
         ctx.save();
         ctx.translate(f.x, f.y + bob);
         var halo = ctx.createRadialGradient(0, 0, 2, 0, 0, 30);
-        halo.addColorStop(0, 'rgba(253,230,138,.4)');
+        halo.addColorStop(0, 'rgba(253,230,138,.22)');
         halo.addColorStop(1, 'rgba(253,230,138,0)');
         ctx.fillStyle = halo;
         ctx.beginPath(); ctx.arc(0, 0, 30, 0, 6.29); ctx.fill();
@@ -1675,9 +1675,9 @@
         var pulse = reduced ? 0 : Math.sin(elapsed * 2.1 + z.seed) * 4;
         var r = z.r + pulse;
         var g = ctx.createRadialGradient(z.x, z.y, 6, z.x, z.y, r);
-        g.addColorStop(0, 'rgba(163,230,53,.5)');
-        g.addColorStop(0.65, 'rgba(101,163,13,.38)');
-        g.addColorStop(1, 'rgba(74,222,128,.05)');
+        g.addColorStop(0, 'rgba(163,230,53,.20)');
+        g.addColorStop(0.65, 'rgba(101,163,13,.13)');
+        g.addColorStop(1, 'rgba(74,222,128,0)');
         ctx.fillStyle = g;
         ctx.beginPath(); ctx.arc(z.x, z.y, r, 0, 6.29); ctx.fill();
         if (imgReady('fungus')) {
@@ -1690,45 +1690,12 @@
                     vx: rand(-9, 9), vy: rand(-30, -14), life: 1.1, t: 0, color: '#fdba74', r: rand(1.6, 3.2) });
             }
         }
-        ctx.strokeStyle = 'rgba(190,242,100,.8)';
+        ctx.strokeStyle = 'rgba(190,242,100,.45)';
         ctx.lineWidth = 2.6;
         ctx.setLineDash([10, 8]);
         ctx.lineDashOffset = reduced ? 0 : -elapsed * 18;
         ctx.beginPath(); ctx.arc(z.x, z.y, r - 10, 0, 6.29); ctx.stroke();
         ctx.setLineDash([]);
-        ctx.save();
-        ctx.globalAlpha = 0.82;
-        ctx.font = '24px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('☠️', z.x, z.y + 8);
-        ctx.restore();
-        // cogumelinhos à volta da zona
-        for (var i = 0; i < 7; i++) {
-            var a = z.seed + i / 7 * 6.28;
-            var mx = z.x + Math.cos(a) * (z.r - 16 - (i % 3) * 9);
-            var my = z.y + Math.sin(a) * (z.r - 16 - (i % 3) * 9);
-            var ms = 0.75 + (i % 3) * 0.22 + (reduced ? 0 : Math.sin(elapsed * 2 + i) * 0.05);
-            ctx.save();
-            ctx.translate(mx, my);
-            ctx.scale(ms, ms);
-            ctx.strokeStyle = '#d9c3a5';
-            ctx.lineWidth = 3.4;
-            ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(0, 6); ctx.lineTo(0, -6); ctx.stroke();
-            var cg = ctx.createRadialGradient(-3, -11, 2, 0, -7, 12);
-            cg.addColorStop(0, '#f3e2c8');
-            cg.addColorStop(1, '#b98d5f');
-            ctx.fillStyle = cg;
-            ctx.beginPath();
-            ctx.ellipse(0, -6, 10.5, 7, 0, Math.PI, 0);
-            ctx.quadraticCurveTo(6, -1, 0, -1);
-            ctx.quadraticCurveTo(-6, -1, -10.5, -6);
-            ctx.fill();
-            ctx.fillStyle = 'rgba(190,242,100,.85)';
-            ctx.beginPath(); ctx.arc(-3.4, -9.5, 1.7, 0, 6.29); ctx.fill();
-            ctx.beginPath(); ctx.arc(3.6, -8, 1.3, 0, 6.29); ctx.fill();
-            ctx.restore();
-        }
         // esporos a subir
         if (!reduced) {
             for (var s = 0; s < 9; s++) {
@@ -1846,7 +1813,14 @@
         buttons = [];
         ctx.save();
         if (shake > 0) ctx.translate(rand(-shake, shake), rand(-shake, shake));
-        if (bgCanvas) ctx.drawImage(bgCanvas, 0, 0);
+        if (imgReady('floor')) {
+            var fim2 = IMG.floor;
+            var fs2 = Math.max(W / fim2.naturalWidth, H / fim2.naturalHeight);
+            ctx.drawImage(fim2, (W - fim2.naturalWidth * fs2) / 2, (H - fim2.naturalHeight * fs2) / 2,
+                fim2.naturalWidth * fs2, fim2.naturalHeight * fs2);
+            ctx.fillStyle = (typeof level !== 'undefined' && level >= 8) ? 'rgba(4,18,14,.55)' : 'rgba(8,26,16,.30)';
+            ctx.fillRect(0, 0, W, H);
+        } else if (bgCanvas) ctx.drawImage(bgCanvas, 0, 0);
         else { ctx.fillStyle = '#123524'; ctx.fillRect(0, 0, W, H); }
 
         var menuLike = ['menu', 'levels', 'settings', 'stats', 'story', 'confirmreset'].indexOf(state) >= 0;
