@@ -93,13 +93,13 @@
   {
    "q": "How much did Tutankhamun's golden burial mask weigh?",
    "opts": [
-    "Over 11 kilograms",
+    "About 11 kilograms",
     "About 1 kilogram",
     "Exactly 5,000 kilograms",
     "Less than a candle"
    ],
    "ok": 0,
-   "feed": "The golden burial mask weighed over 11 kilograms of solid gold."
+   "feed": "The golden burial mask weighs about 11 kilograms."
   },
   {
    "q": "How long did Tutankhamun rule, and at about what age did he die?",
