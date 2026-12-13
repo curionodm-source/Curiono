@@ -184,39 +184,9 @@
   {"q":"Has the Wow! signal been explained?","opts":["Yes, it was a comet","Yes, it was aliens","No, it is still unconfirmed","Yes, it was a television broadcast"],"ok":2,"feed":"The comet idea was rejected and the 2024 hydrogen-cloud hypothesis is not confirmed. The origin is still open."}
  ],
  "nature/bizarre-animal-facts": [
-  {
-   "q": "How does the wood frog protect its cells when much of its body water freezes?",
-   "opts": [
-    "It burrows into warm mud all winter",
-    "It floods its bloodstream with natural glucose antifreeze",
-    "It grows a thick layer of ice-proof fur",
-    "It keeps its heart beating twice as fast"
-   ],
-   "ok": 1,
-   "feed": "The wood frog survives up to 65% of its body water freezing by flooding its bloodstream with natural glucose antifreeze."
-  },
-  {
-   "q": "Why is an octopus's blood bright blue?",
-   "opts": [
-    "It contains no oxygen at all",
-    "It is colored by blue algae in its diet",
-    "Its three hearts dye the blood as they pump",
-    "It relies on copper-rich hemocyanin rather than iron to carry oxygen"
-   ],
-   "ok": 3,
-   "feed": "Octopus blood appears bright blue because it uses copper-rich hemocyanin, rather than iron, to transport oxygen."
-  },
-  {
-   "q": "How long can a three-toed sloth hold its breath underwater?",
-   "opts": [
-    "Up to 40 minutes",
-    "Up to 4 minutes",
-    "Up to 10 minutes",
-    "Up to 2 hours"
-   ],
-   "ok": 0,
-   "feed": "By slowing its metabolism and shutting down nonessential organ activity, a sloth can hold its breath underwater for up to 40 minutes."
-  }
+  {"q":"How does a wood frog survive freezing?","opts":["It grows fur","It loads its tissues with glucose and urea","It sleeps in warm water","It stops being an animal"],"ok":1,"feed":"Glucose and urea act as natural cryoprotectants that limit ice damage."},
+  {"q":"What really anchors a sleeping sea otter in the wild?","opts":["Holding hands","A rock","Kelp","Its tail"],"ok":2,"feed":"Wild otters raft together and wrap themselves in kelp; hand-holding is mostly seen in aquariums."},
+  {"q":"Why is a flamingo pink?","opts":["It is born pink","Sunburn","Pigments from its food","Pink feathers grow only in summer"],"ok":2,"feed":"Carotenoids from algae and tiny shrimp color the growing feathers."}
  ],
  "nature/immortal-jellyfish-turritopsis": [
   {
