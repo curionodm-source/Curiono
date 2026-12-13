@@ -320,6 +320,13 @@
                 opcoes.appendChild(botao);
             });
         }
+        function mostrarFeedback(certo, texto) {
+            var marca = certo
+                ? '<svg class="aq-mark aq-mark-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>'
+                : '<svg class="aq-mark aq-mark-no" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+            feedback.innerHTML = marca;
+            feedback.appendChild(document.createTextNode(texto));
+        }
         function responder(n) {
             if (respondido) return;
             respondido = true;
@@ -330,17 +337,17 @@
                 certos++;
                 pontos.textContent = certos + '/' + QUIZ.length;
                 anel.style.strokeDashoffset = (251.2 * (1 - certos / QUIZ.length)).toFixed(1);
-                feedback.textContent = '\u2705 Correct! ' + item.feed;
+                mostrarFeedback(true, 'Correct! ' + item.feed);
             } else {
                 botoes[n].classList.add('wrong');
                 botoes[item.ok].classList.add('correct');
-                feedback.textContent = 'Not quite. ' + item.feed;
+                mostrarFeedback(false, 'Not quite. ' + item.feed);
             }
             proximo.textContent = idx < QUIZ.length - 1 ? 'Next \u2192' : 'Result \u2192';
             proximo.style.visibility = 'visible';
         }
         function resultado() {
-            pergunta.textContent = certos === QUIZ.length ? 'Maximum curiosity! \uD83C\uDFC6' : 'Good dive!';
+            pergunta.textContent = certos === QUIZ.length ? 'Maximum curiosity!' : 'Good dive!';
             progresso.textContent = 'Quiz complete!';
             feedback.innerHTML = 'You got <b>' + certos + ' of ' + QUIZ.length + '</b> right.';
             opcoes.innerHTML = '';

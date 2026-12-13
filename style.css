@@ -6455,3 +6455,10 @@ a.footer-logo{text-decoration:none;color:inherit}
 .footer-saved-icon:hover{color:var(--color-primary);border-color:var(--color-primary)}
 .footer-saved-icon .curolo-inline-icon{width:19px;height:19px;margin-right:0;vertical-align:middle}
 .footer-explore{align-items:center}
+
+/* b5: visto/x do quiz em linha + toast de guardado numa linha */
+.aq-feed .aq-mark{display:inline-block;vertical-align:-3px;margin-right:6px}
+.aq-feed .aq-mark-ok{color:#2e9e6b}
+.aq-feed .aq-mark-no{color:#e0655a}
+.curolo-toast.has-link{white-space:nowrap;max-width:calc(100vw - 24px);box-sizing:border-box;padding:11px 16px}
+.curolo-toast-link{white-space:nowrap}

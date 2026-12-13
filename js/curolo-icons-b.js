@@ -65,6 +65,7 @@
             toastEl.setAttribute('role', 'status');
             document.body.appendChild(toastEl);
         }
+        toastEl.classList.toggle('has-link', !!linkHref);
         toastEl.textContent = msg;
         if (linkHref) {
             var a = document.createElement('a');
@@ -76,7 +77,7 @@
         }
         toastEl.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, linkHref ? 4500 : 2600);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, linkHref ? 6500 : 2600);
     }
 
     /* ---------- guardados (localStorage, só neste aparelho) ---------- */
