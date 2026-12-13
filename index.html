@@ -111,7 +111,7 @@ html.sem-cortina #cortina { display: none; }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <script>
         (function() {
             const savedTheme = localStorage.getItem('curOLO-theme');
@@ -185,7 +185,6 @@ html.sem-cortina #cortina { display: none; }
                 <button class="nav-filter" data-category="nature" aria-pressed="false">Nature</button>
                 <button class="nav-filter" data-category="technology" aria-pressed="false">Technology</button>
                 <button class="nav-filter" data-category="mysteries" aria-pressed="false">Mysteries</button>
-                <button class="nav-filter" data-category="more" aria-pressed="false">More</button>
                 <a class="nav-filter nav-games-link" href="games/">🎮 Games</a>
             </nav>
 
@@ -627,16 +626,7 @@ html.sem-cortina #cortina { display: none; }
                     <p class="empty-state-subtitle">Try searching for History, Science, Mysteries, Moon, Pyramids, or DNA.</p>
                 </div>
             </div>
-            <div class="category-empty-state" id="categoryEmptyState" style="display: none;">
-                <div class="empty-state-content">
-                    <svg class="empty-state-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                    </svg>
-                    <h3 class="empty-state-title">Articles coming soon.</h3>
-                    <p class="empty-state-subtitle">We're still preparing stories for this category. Check back soon for new discoveries on CurOLO.</p>
-                    <p class="empty-state-hint">Try History, Science, Culture, Mysteries, or Technology.</p>
-                </div>
-            </div>
+
         </section>
     </main>
 
@@ -704,6 +694,42 @@ html.sem-cortina #cortina { display: none; }
                 if (!clickedInsideMenu) {
                     closeMobileMenu();
                 }
+            });
+        });
+    </script>
+
+
+    <script>
+        // ===== FILTRO DE CATEGORIAS (correção auditoria 2026-12-13) =====
+        document.addEventListener('DOMContentLoaded', function () {
+            var buttons = document.querySelectorAll('#main-navigation .nav-filter[data-category]');
+            var cards = document.querySelectorAll('.articles-grid .article-card-link[data-category]');
+            var section = document.getElementById('latest-articles');
+            var title = section ? section.querySelector('.section-title') : null;
+            if (!buttons.length || !cards.length) return;
+            var titles = { all: 'Latest Articles', history: 'History Articles',
+                science: 'Science Articles', culture: 'Culture Articles',
+                nature: 'Nature Articles', technology: 'Technology Articles',
+                mysteries: 'Mysteries Articles' };
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            buttons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var cat = btn.getAttribute('data-category');
+                    buttons.forEach(function (b) {
+                        var on = b === btn;
+                        b.classList.toggle('active', on);
+                        b.setAttribute('aria-pressed', String(on));
+                    });
+                    cards.forEach(function (card) {
+                        var show = cat === 'all' || card.getAttribute('data-category') === cat;
+                        card.classList.toggle('is-hidden', !show);
+                        if (show) card.classList.add('visivel');
+                    });
+                    if (title && titles[cat]) title.textContent = titles[cat];
+                    var target = cat === 'all' ? 0
+                        : (section ? section.getBoundingClientRect().top + window.scrollY - 80 : 0);
+                    window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
+                });
             });
         });
     </script>
