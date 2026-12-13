@@ -35,21 +35,48 @@
 
     // types: wanderer | patroller | chaser | guardian
     var LEVELS = [
-        { name: 'First Steps',       food: 4,  zones: 2, zr: 54, zspeed: 0,  time: 55, types: [] },
-        { name: 'The Sweet Trail',   food: 5,  zones: 3, zr: 56, zspeed: 34, time: 68, types: ['wanderer'] },
-        { name: 'Spore Field',       food: 6,  zones: 3, zr: 64, zspeed: 42, time: 78, types: ['patroller'] },
-        { name: 'The Rotten Log',    food: 6,  zones: 4, zr: 62, zspeed: 44, time: 82, types: ['chaser', 'wanderer'] },
-        { name: 'Zombie Patrol',     food: 7,  zones: 4, zr: 68, zspeed: 50, time: 92, types: ['patroller', 'chaser'] },
-        { name: 'Narrow Paths',      food: 7,  zones: 5, zr: 66, zspeed: 52, time: 96, types: ['guardian', 'patroller', 'chaser'] },
-        { name: 'The Fungus Garden', food: 8,  zones: 5, zr: 72, zspeed: 58, time: 108, types: ['guardian', 'chaser', 'chaser'] },
-        { name: 'Night Forage',      food: 8,  zones: 6, zr: 70, zspeed: 60, time: 112, types: ['guardian', 'guardian', 'patroller', 'chaser'] },
-        { name: 'The Infected Heart',food: 9,  zones: 6, zr: 76, zspeed: 66, time: 122, types: ['chaser', 'chaser', 'guardian', 'patroller'] },
-        { name: 'The Last Harvest',  food: 10, zones: 7, zr: 76, zspeed: 72, time: 138, types: ['guardian', 'chaser', 'patroller'], boss: true }
+        { name: 'First Steps',       food: 4,  zones: 2, zr: 74, zspeed: 0,  time: 55, types: [] },
+        { name: 'The Sweet Trail',   food: 5,  zones: 3, zr: 76, zspeed: 34, time: 68, types: ['wanderer'] },
+        { name: 'Spore Field',       food: 6,  zones: 3, zr: 86, zspeed: 42, time: 78, types: ['patroller'] },
+        { name: 'The Rotten Log',    food: 6,  zones: 4, zr: 84, zspeed: 44, time: 82, types: ['chaser', 'wanderer'] },
+        { name: 'Zombie Patrol',     food: 7,  zones: 4, zr: 90, zspeed: 50, time: 92, types: ['patroller', 'chaser'] },
+        { name: 'Narrow Paths',      food: 7,  zones: 5, zr: 88, zspeed: 52, time: 96, types: ['guardian', 'patroller', 'chaser'] },
+        { name: 'The Fungus Garden', food: 8,  zones: 5, zr: 96, zspeed: 58, time: 108, types: ['guardian', 'chaser', 'chaser'] },
+        { name: 'Night Forage',      food: 8,  zones: 6, zr: 90, zspeed: 60, time: 112, types: ['guardian', 'guardian', 'patroller', 'chaser'] },
+        { name: 'The Infected Heart',food: 9,  zones: 6, zr: 86, zspeed: 66, time: 122, types: ['chaser', 'chaser', 'guardian', 'patroller'] },
+        { name: 'The Last Harvest',  food: 10, zones: 7, zr: 84, zspeed: 72, time: 138, types: ['guardian', 'chaser', 'patroller'], boss: true }
     ];
 
     var state = 'menu';
     var level = 1, score = 0, hearts = 3, timeLeft = 0, bannerT = 0, elapsed = 0;
     var player, foods, zones, zombies, particles, floaters, bgCanvas;
+    var bgLevel = 1;
+    var IMG = {};
+    (function loadImages() {
+        var files = {
+            lina: '/images/game/lina.svg', zombie: '/images/game/zombie.svg', queen: '/images/game/queen.svg',
+            berry: '/images/game/berry.svg', crumb: '/images/game/crumb.svg', fruit: '/images/game/fruit.svg',
+            honey: '/images/game/honey.svg', mushroom: '/images/game/mushroom.svg', aphid: '/images/game/aphid.svg',
+            sugar: '/images/game/sugar.svg', leaf: '/images/game/leaf.svg', crystal: '/images/game/crystal.svg',
+            flower: '/images/game/flower.svg', water: '/images/game/water.svg', log: '/images/game/log.svg',
+            rock: '/images/game/rock.svg', nest: '/images/game/nest.svg', fungus: '/images/game/fungus.svg',
+            floor: '/images/game/floor.svg'
+        };
+        Object.keys(files).forEach(function (k) {
+            var im = new Image();
+            im.onload = function () { if (k === 'floor' && bgCanvas) renderBackground(bgLevel); };
+            im.src = files[k];
+            IMG[k] = im;
+        });
+    })();
+    function imgReady(k) { var im = IMG[k]; return im && im.complete && im.naturalWidth > 0; }
+    function drawImgFit(k, cx, cy, maxW, maxH) {
+        var im = IMG[k];
+        var s = Math.min(maxW / im.naturalWidth, maxH / im.naturalHeight);
+        var w = im.naturalWidth * s, h = im.naturalHeight * s;
+        ctx.drawImage(im, cx - w / 2, cy - h / 2, w, h);
+        return { w: w, h: h };
+    }
     var shake = 0, hurtFlash = 0, muted = false, startleT = 0;
     var items = [], queen = null, rings = [];
     var sprintT = 0, sprintCd = 0, damageTaken = false, lastStars = 0;
@@ -60,7 +87,10 @@
     var FOOD_INFO = {
         crumb: { points: 20, speed: 1, label: 'Crumb' },
         berry: { points: 30, speed: 0.96, label: 'Berry' },
-        seed: { points: 40, speed: 0.92, label: 'Seed' },
+        honey: { points: 50, speed: 0.9, label: 'Honey drop' },
+        mushroom: { points: 45, speed: 0.93, label: 'Mushroom' },
+        aphid: { points: 60, speed: 0.85, label: 'Aphid' },
+        sugar: { points: 35, speed: 0.95, label: 'Sugar crystals' },
         fruit: { points: 70, speed: 0.78, label: 'Heavy fruit' }
     };
     var FACTS = [
@@ -279,38 +309,54 @@
         };
         var spawn = { x: player.x, y: player.y };
         var attempt = 0, placed = false;
-        while (!placed && attempt < 60) {
+        while (!placed && attempt < 600) {
             attempt++;
             zones = [];
             var guard = 0;
             while (zones.length < L.zones && guard++ < 400) {
-                var zx = rand(PLAY.x + 150, PLAY.x + PLAY.w - 70);
-                var zy = rand(PLAY.y + 70, PLAY.y + PLAY.h - 70);
+                var zx = rand(PLAY.x + 175, PLAY.x + PLAY.w - 85);
+                var zy = rand(PLAY.y + 88, PLAY.y + PLAY.h - 88);
                 var zr = L.zr * rand(0.85, 1.1);
                 var ok = dist2(zx, zy, spawn.x, spawn.y) > 240 * 240 && dist2(zx, zy, nest.x, nest.y) > 235 * 235 && !pointInObstacle(zx, zy, 24);
                 for (var i = 0; i < zones.length && ok; i++) {
-                    var need = (zr + zones[i].r) * 0.82;
+                    var need = (zr + zones[i].r) * 0.74;
                     if (dist2(zx, zy, zones[i].x, zones[i].y) < need * need) ok = false;
                 }
                 if (ok) zones.push({ x: zx, y: zy, r: zr, rBase: zr, seed: rand(0, 6.28) });
             }
             foods = [];
-            guard = 0;
-            var kinds = ['berry', 'seed', 'crumb', 'fruit'];
-            while (foods.length < L.food && guard++ < 600) {
-                var fx = rand(PLAY.x + 44, PLAY.x + PLAY.w - 44);
-                var fy = rand(PLAY.y + 44, PLAY.y + PLAY.h - 44);
-                var fok = dist2(fx, fy, spawn.x, spawn.y) > 110 * 110 && dist2(fx, fy, nest.x, nest.y) > 155 * 155 && !pointInObstacle(fx, fy, 50);
-                for (var z = 0; z < zones.length && fok; z++) {
-                    if (dist2(fx, fy, zones[z].x, zones[z].y) < (zones[z].r + 42) * (zones[z].r + 42)) fok = false;
+            var kinds = ['berry', 'honey', 'crumb', 'mushroom', 'fruit', 'aphid', 'sugar'];
+            // comida em lugares mais difíceis: longe do ninho, perto das zonas e dos cantos
+            var cand = [];
+            for (var ci = 0; ci < 320; ci++) {
+                var fx = rand(PLAY.x + 40, PLAY.x + PLAY.w - 40);
+                var fy = rand(PLAY.y + 40, PLAY.y + PLAY.h - 40);
+                if (dist2(fx, fy, spawn.x, spawn.y) < 150 * 150) continue;
+                if (dist2(fx, fy, nest.x, nest.y) < 215 * 215) continue;
+                if (pointInObstacle(fx, fy, 36)) continue;
+                var edge = 1e9, fok = true;
+                for (var z = 0; z < zones.length; z++) {
+                    var zd = Math.sqrt(dist2(fx, fy, zones[z].x, zones[z].y)) - zones[z].r;
+                    if (zd < 34) { fok = false; break; }
+                    if (zd < edge) edge = zd;
                 }
-                for (var f = 0; f < foods.length && fok; f++) {
-                    if (dist2(fx, fy, foods[f].x, foods[f].y) < 74 * 74) fok = false;
+                if (!fok) continue;
+                var dNest = Math.sqrt(dist2(fx, fy, nest.x, nest.y));
+                var edgeBonus = Math.max(0, 210 - edge) * 1.15;
+                var corner = Math.max(0, fx - (PLAY.x + PLAY.w * 0.55)) * 0.5
+                    + Math.max(0, Math.abs(fy - (PLAY.y + PLAY.h / 2)) - PLAY.h * 0.28) * 0.7;
+                cand.push({ x: fx, y: fy, score: dNest * 0.55 + edgeBonus + corner + rand(0, 110) });
+            }
+            cand.sort(function (a, b) { return b.score - a.score; });
+            for (var cj = 0; cj < cand.length && foods.length < L.food; cj++) {
+                var cnd = cand[cj], spaced = true;
+                for (var f = 0; f < foods.length; f++) {
+                    if (dist2(cnd.x, cnd.y, foods[f].x, foods[f].y) < 64 * 64) { spaced = false; break; }
                 }
-                if (fok) foods.push({ x: fx, y: fy, kind: kinds[foods.length % 4], taken: false, seed: rand(0, 6.28) });
+                if (spaced) foods.push({ x: cnd.x, y: cnd.y, kind: kinds[foods.length % kinds.length], taken: false, seed: rand(0, 6.28) });
             }
             items = [];
-            var itemKinds = ['leaf', 'crystal', 'goldseed', 'water'];
+            var itemKinds = ['leaf', 'crystal', 'flower', 'water'];
             var itemCount = n >= 7 ? 2 : (n >= 3 ? 1 : 0);
             guard = 0;
             while (items.length < itemCount && guard++ < 400) {
@@ -365,6 +411,7 @@
 
     // ---------- cenário pré-renderizado (textura da floresta) ----------
     function renderBackground(n) {
+        bgLevel = n;
         bgCanvas = document.createElement('canvas');
         bgCanvas.width = W; bgCanvas.height = H;
         var b = bgCanvas.getContext('2d');
@@ -374,6 +421,20 @@
         g.addColorStop(1, night ? '#081f18' : '#0d2c1b');
         b.fillStyle = g;
         b.fillRect(0, 0, W, H);
+        if (imgReady('floor')) {
+            var fim = IMG.floor;
+            var fs = Math.max(W / fim.naturalWidth, H / fim.naturalHeight);
+            b.drawImage(fim, (W - fim.naturalWidth * fs) / 2, (H - fim.naturalHeight * fs) / 2,
+                fim.naturalWidth * fs, fim.naturalHeight * fs);
+            b.fillStyle = night ? 'rgba(4,18,14,.62)' : 'rgba(8,26,16,.38)';
+            b.fillRect(0, 0, W, H);
+            var vg2 = b.createRadialGradient(W / 2, H / 2, H * 0.42, W / 2, H / 2, H * 0.95);
+            vg2.addColorStop(0, 'rgba(0,0,0,0)');
+            vg2.addColorStop(1, 'rgba(0,0,0,.45)');
+            b.fillStyle = vg2;
+            b.fillRect(0, 0, W, H);
+            return;
+        }
         // manchas de musgo e terra
         for (var i = 0; i < 90; i++) {
             var x = rand(0, W), y = rand(50, H), r = rand(18, 74);
@@ -1114,10 +1175,10 @@
                     score += 100;
                     floater(it.x, it.y - 20, '+100 💎', '#a5f3fc');
                     burst(it.x, it.y, '#a5f3fc', 18, 125);
-                } else if (it.kind === 'goldseed') {
+                } else if (it.kind === 'flower') {
                     score += 150;
                     timeLeft += 5;
-                    floater(it.x, it.y - 20, '+150 · +5s 🌟', '#fde68a');
+                    floater(it.x, it.y - 20, '+150 · +5s 🌸', '#fde68a');
                     burst(it.x, it.y, '#fde68a', 22, 140);
                 } else {
                     timeLeft += 8;
@@ -1199,6 +1260,39 @@
 
     function drawAntTop(x, y, angle, phase, zombie, alpha, scale, opts) {
         opts = opts || {};
+        var antKey = opts.queen ? 'queen' : (zombie ? 'zombie' : 'lina');
+        if (imgReady(antKey)) {
+            var im = IMG[antKey];
+            var ah = 108 * scale, aw = ah * im.naturalWidth / im.naturalHeight;
+            var breathe2 = opts.idle ? 1 + Math.sin(elapsed * 2.6) * 0.018 : 1;
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angle + Math.PI / 2);
+            ctx.scale(breathe2, breathe2);
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = 'rgba(0,0,0,.32)';
+            ctx.beginPath(); ctx.ellipse(3, 8, aw * 0.36, ah * 0.46, 0, 0, 6.29); ctx.fill();
+            var ph = opts.idle ? elapsed * 3.2 : phase * 1.9;
+            var amp = (opts.idle ? 0.9 : 2.6) * scale;
+            var cols = 16, rows = 22, tw = aw / cols, th = ah / rows;
+            for (var r2 = 0; r2 < rows; r2++) {
+                for (var c2 = 0; c2 < cols; c2++) {
+                    var u = c2 / cols, v = r2 / rows;
+                    var leg = Math.abs(u - 0.5) * 2;
+                    var offX = Math.sin(ph - v * 6.5) * amp * (0.25 + leg * 1.5);
+                    var offY = Math.cos(ph - v * 6.5 + (u < 0.5 ? 0 : Math.PI)) * amp * 0.8 * leg * leg;
+                    ctx.drawImage(im, u * im.naturalWidth, v * im.naturalHeight,
+                        im.naturalWidth / cols + 1, im.naturalHeight / rows + 1,
+                        -aw / 2 + c2 * tw + offX, -ah / 2 + r2 * th + offY, tw + 1.2, th + 1.2);
+                }
+            }
+            ctx.restore();
+            if (zombie && !opts.queen && !reduced && Math.random() < 0.06) {
+                particles.push({ x: x + Math.cos(angle) * 52 * scale, y: y + Math.sin(angle) * 52 * scale,
+                    vx: rand(-8, 8), vy: rand(-26, -12), life: 0.9, t: 0, color: '#fdba74', r: rand(1.6, 3) });
+            }
+            return;
+        }
         var d = zombie ? ANT_ZOMBIE : ANT_HEALTHY;
         var breathe = opts.idle ? 1 + Math.sin(elapsed * 2.6) * 0.018 : 1;
         var startle = opts.startle ? 1 + Math.sin(Math.min(1, startleT / 0.5) * Math.PI) * 0.09 : 1;
@@ -1353,6 +1447,15 @@
         }
         ctx.fillStyle = 'rgba(0,0,0,.28)';
         ctx.beginPath(); ctx.ellipse(3, 24, 48, 13, 0, 0, 6.29); ctx.fill();
+        if (imgReady('nest')) {
+            drawImgFit('nest', 0, 2, 132, 122);
+            ctx.fillStyle = '#fef9c3';
+            ctx.font = '800 13px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('NEST', 0, 62);
+            ctx.restore();
+            return;
+        }
         var ng = ctx.createRadialGradient(-12, -18, 5, 0, 4, 54);
         ng.addColorStop(0, '#a16207');
         ng.addColorStop(0.55, '#713f12');
@@ -1383,6 +1486,18 @@
             ctx.save();
             ctx.fillStyle = 'rgba(0,0,0,.28)';
             ctx.beginPath(); ctx.roundRect(o.x + 4, o.y + 7, o.w, o.h, 16); ctx.fill();
+            if (imgReady(o.type === 'log' ? 'log' : 'rock')) {
+                var oim = IMG[o.type === 'log' ? 'log' : 'rock'];
+                ctx.save();
+                ctx.translate(o.x + o.w / 2, o.y + o.h / 2);
+                if (o.type === 'log' && o.h > o.w) ctx.rotate(Math.PI / 2);
+                var ow = o.type === 'log' && o.h > o.w ? o.h : o.w;
+                var oh = o.type === 'log' && o.h > o.w ? o.w : o.h;
+                ctx.drawImage(oim, -ow / 2 - 4, -oh / 2 - 6, ow + 8, oh + 12);
+                ctx.restore();
+                ctx.restore();
+                return;
+            }
             if (o.type === 'log') {
                 var lg = ctx.createLinearGradient(o.x, o.y, o.x, o.y + o.h);
                 lg.addColorStop(0, '#8a5a2b');
@@ -1436,6 +1551,14 @@
         ctx.beginPath(); ctx.arc(0, 0, 30, 0, 6.29); ctx.fill();
         ctx.fillStyle = 'rgba(0,0,0,.25)';
         ctx.beginPath(); ctx.ellipse(0, 14 - bob, 13, 4.5, 0, 0, 6.29); ctx.fill();
+        if (imgReady(f.kind)) {
+            ctx.save();
+            ctx.rotate(Math.sin(f.seed) * 0.35);
+            drawImgFit(f.kind, 0, 0, 46, 46);
+            ctx.restore();
+            ctx.restore();
+            return;
+        }
         if (f.kind === 'berry') {
             ctx.fillStyle = '#c026d3';
             [[0, 1, 12], [-9, 6, 8.5], [9, 6, 8.5]].forEach(function (c) {
@@ -1487,6 +1610,19 @@
         ctx.beginPath(); ctx.arc(0, 0, 34, 0, 6.29); ctx.fill();
         ctx.fillStyle = 'rgba(0,0,0,.25)';
         ctx.beginPath(); ctx.ellipse(0, 15 - bob, 12, 4.2, 0, 0, 6.29); ctx.fill();
+        if (imgReady(it.kind)) {
+            drawImgFit(it.kind, 0, 0, 50, 50);
+            if (it.kind === 'leaf' || it.kind === 'flower') {
+                ctx.fillStyle = it.kind === 'leaf' ? '#14532d' : '#92400e';
+                ctx.beginPath(); ctx.arc(15, -15, 9, 0, 6.29); ctx.fill();
+                ctx.fillStyle = '#fef9c3';
+                ctx.font = '900 13px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(it.kind === 'leaf' ? '+' : '★', 15, -10.5);
+            }
+            ctx.restore();
+            return;
+        }
         if (it.kind === 'leaf') {
             ctx.rotate(-0.6);
             ctx.fillStyle = '#22c55e';
@@ -1507,7 +1643,7 @@
             ctx.beginPath();
             ctx.moveTo(0, -18); ctx.lineTo(5, -4); ctx.lineTo(0, 12); ctx.lineTo(-5, -4);
             ctx.closePath(); ctx.fill();
-        } else if (it.kind === 'goldseed') {
+        } else if (it.kind === 'flower') {
             var gg = ctx.createRadialGradient(-4, -6, 2, 0, 0, 18);
             gg.addColorStop(0, '#fef3c7');
             gg.addColorStop(0.6, '#f59e0b');
@@ -1542,6 +1678,16 @@
         g.addColorStop(1, 'rgba(74,222,128,.05)');
         ctx.fillStyle = g;
         ctx.beginPath(); ctx.arc(z.x, z.y, r, 0, 6.29); ctx.fill();
+        if (imgReady('fungus')) {
+            ctx.save();
+            ctx.globalAlpha = 0.96;
+            drawImgFit('fungus', z.x, z.y, r * 2.05, r * 2.05);
+            ctx.restore();
+            if (!reduced && Math.random() < 0.16) {
+                particles.push({ x: z.x + rand(-r * 0.7, r * 0.7), y: z.y + rand(-r * 0.5, r * 0.5),
+                    vx: rand(-9, 9), vy: rand(-30, -14), life: 1.1, t: 0, color: '#fdba74', r: rand(1.6, 3.2) });
+            }
+        }
         ctx.strokeStyle = 'rgba(190,242,100,.8)';
         ctx.lineWidth = 2.6;
         ctx.setLineDash([10, 8]);
@@ -1730,7 +1876,7 @@
                 ctx.setLineDash([]);
                 ctx.restore();
             }
-            drawAntTop(queen.x, queen.y, queen.angle, queen.phase, true, 1, 2.05, { idle: queen.fallen });
+            drawAntTop(queen.x, queen.y, queen.angle, queen.phase, true, 1, 2.05, { idle: queen.fallen, queen: true });
             // coroa de fungos da rainha
             if (!queen.fallen) {
                 drawFungusBall(queen.x - 34, queen.y - 58, elapsed + 2, 0.72);
@@ -2074,7 +2220,7 @@
                 var itemTips = {
                     leaf: '🍃 Leaf: +1 heart (or +50 points).',
                     crystal: '💎 Crystal: +100 points.',
-                    goldseed: '🌟 Golden seed: +150 points and +5 seconds.',
+                    flower: '🌸 Golden flower: +150 points and +5 seconds.',
                     water: '💧 Water drop: +8 seconds.'
                 };
                 ctx.fillStyle = '#bbf7d0';
