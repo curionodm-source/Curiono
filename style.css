@@ -6472,3 +6472,33 @@ a.footer-logo{text-decoration:none;color:inherit}
   .nav .nav-explore-row{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:6px;padding-top:14px;border-top:1px solid var(--color-border)}
   .nav .nav-explore-row .nav-games-link{margin-top:0;padding-top:0;border-top:none}
 }
+
+/* b7: últimos reparos estéticos (dicionário claro, cabeçalho, menu) */
+/* 1. Dicionário no tema claro: barra de título coerente, título legível */
+[data-theme="light"] .dict-header{background:var(--color-surface)}
+[data-theme="light"] .dict-word{color:var(--color-text)}
+[data-theme="light"] .dict-close-btn{color:var(--color-text-muted)}
+/* 2. Homepage desktop: gaps iguais e cor igual nos círculos do cabeçalho */
+@media (min-width:769px){
+  .header-content{gap:14px}
+  .header-content .nav{margin-left:auto;gap:14px}
+  .header-content .home-theme-toggle{margin-left:0}
+  .header-content .nav-saved-icon,
+  .header-content [data-curolo-search],
+  .header-content .home-theme-toggle,
+  .header-content #btn-dado-surpresa{color:var(--color-text-muted)}
+  .header-content .nav-saved-icon:hover,
+  .header-content [data-curolo-search]:hover,
+  .header-content .home-theme-toggle:hover,
+  .header-content #btn-dado-surpresa:hover{color:var(--color-primary)}
+}
+@media (min-width:769px) and (max-width:1280px){
+  .header-content{gap:12px}
+  .header-content .nav{gap:10px}
+}
+/* 3. Menu mobile: par Games+marcador centrado e equilibrado */
+@media (max-width:768px){
+  .nav .nav-explore-row{width:100%;justify-content:center;gap:12px}
+  .nav .nav-explore-row .nav-games-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;min-height:44px;padding:0 20px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface-2);color:var(--color-text);font-weight:600}
+  .nav .nav-explore-row .nav-saved-icon{flex:none}
+}
