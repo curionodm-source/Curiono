@@ -23,9 +23,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <button type="button" class="curolo-icon-btn" id="articleSearchBtn" aria-label="Search articles" title="Search">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
                     </button>
-                    <button type="button" class="curolo-icon-btn" id="articleDiceBtn" aria-label="Surprise article" title="Surprise article">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>
-                    </button>
+                    <a href="${prefix}" class="curolo-icon-btn" aria-label="Home" title="Home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
                     <button type="button" class="curolo-icon-btn curolo-font-btn" id="articleFontBtn" aria-label="Text size" title="Text size">Aa</button>
                     <button type="button" class="curolo-icon-btn" id="articleSaveBtn" aria-label="Save article for later" aria-pressed="false" title="Save for later">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
@@ -193,7 +191,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <aside class="game-suggestion">
                 <div class="game-suggestion-thumb">${matchedGame.thumb}${aiBadge}</div>
                 <div class="game-suggestion-text">
-                    <p class="game-suggestion-label">🎮 Play the mini game</p>
+                    <p class="game-suggestion-label"><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v2.5a3 3 0 0 1-5.2 2L15 15.5H9L7.2 17.5A3 3 0 0 1 2 15.5V13a4 4 0 0 1 4-4z"/><path d="M6.5 12h3M8 10.5v3"/><path d="M15.5 11h.01M18 13.5h.01"/></svg>Play the mini game</p>
                     <h3>${matchedGame.name}</h3>
                     <p>${matchedGame.hook}</p>
                     <p class="nota-ia">Game artwork is AI-generated.</p>
@@ -205,7 +203,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <aside class="game-suggestion generic">
                 <div class="game-suggestion-thumb"><img src="/games/zombie-ant/cover.svg?v=20261213-capa2" alt="Zombie Ant — The Forager cover artwork (AI-generated)" loading="lazy" style="width:100%;height:100%;display:block;object-fit:cover">${aiBadge}</div>
                 <div class="game-suggestion-text">
-                    <p class="game-suggestion-label">🎮 CurOLO Mini Games</p>
+                    <p class="game-suggestion-label"><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v2.5a3 3 0 0 1-5.2 2L15 15.5H9L7.2 17.5A3 3 0 0 1 2 15.5V13a4 4 0 0 1 4-4z"/><path d="M6.5 12h3M8 10.5v3"/><path d="M15.5 11h.01M18 13.5h.01"/></svg>CurOLO Mini Games</p>
                     <h3>Take a Playful Break</h3>
                     <p>Small games inspired by our stories—starting with Zombie Ant.</p>
                     <p class="nota-ia">Game artwork is AI-generated.</p>
@@ -222,8 +220,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const iconsB = window.CurOLOIconsB;
     const searchBtn = document.getElementById('articleSearchBtn');
     if (searchBtn && iconsB) searchBtn.addEventListener('click', iconsB.openSearch);
-    const diceBtn = document.getElementById('articleDiceBtn');
-    if (diceBtn && iconsB) diceBtn.addEventListener('click', iconsB.randomArticle);
 
     // Aa: tamanho do texto do artigo, guardado no aparelho do leitor.
     const FONT_KEY = 'curOLO-text-size';
@@ -262,7 +258,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!articlePath) return;
             const nowSaved = iconsB.toggleSaved(articlePath);
             paintSave();
-            if (nowSaved) iconsB.toast('🔖 Saved for later', prefix + 'saved/', 'See saved');
+            if (nowSaved) iconsB.toast('Saved for later', prefix + 'saved/', 'See saved');
             else iconsB.toast('Removed from saved');
         });
     }
@@ -285,15 +281,14 @@ document.addEventListener('DOMContentLoaded', function() {
         endShare.className = 'curolo-share-end';
         endShare.innerHTML =
             '<p class="curolo-share-end-title">Enjoyed this one?</p>' +
-            '<p class="curolo-share-end-text">Share it with a curious friend, or let the dice choose your next rabbit hole.</p>' +
+            '<p class="curolo-share-end-text">Share it with a curious friend who would enjoy it too.</p>' +
             '<div class="curolo-share-end-actions">' +
             '<button type="button" class="curolo-share-end-btn" id="shareEndBtn">↗ Share this article</button>' +
-            '<button type="button" class="curolo-share-end-dice" id="shareEndDice" aria-label="Surprise article" title="Surprise article">🎲</button>' +
             '</div>' +
             '<div class="curolo-share-end-pop" id="shareEndPop" hidden>' +
             '<a href="#" data-share-x>𝕏 &nbsp;Share on X</a>' +
-            '<a href="#" data-share-wa>💬 &nbsp;WhatsApp</a>' +
-            '<a href="#" data-share-copy>🔗 &nbsp;Copy link</a>' +
+            '<a href="#" data-share-wa><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>WhatsApp</a>' +
+            '<a href="#" data-share-copy><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Copy link</a>' +
             '</div>';
         const gameCard = document.querySelector('.game-suggestion');
         if (gameCard) gameCard.parentNode.insertBefore(endShare, gameCard);
@@ -301,9 +296,6 @@ document.addEventListener('DOMContentLoaded', function() {
         const endBtn = endShare.querySelector('#shareEndBtn');
         const endPop = endShare.querySelector('#shareEndPop');
         endBtn.addEventListener('click', function() { endPop.hidden = !endPop.hidden; });
-        endShare.querySelector('#shareEndDice').addEventListener('click', function() {
-            if (iconsB) iconsB.randomArticle();
-        });
         endShare.querySelector('[data-share-x]').addEventListener('click', function(e) {
             e.preventDefault();
             window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href), '_blank');

@@ -26,8 +26,8 @@
     <meta property="og:image" content="https://cur-olo.xyz/logo/logo.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="description" content="CurOLO explores history, science, nature, culture, and mysteries in clear, simple language, with complex words explained and pronounced as you read.">
-    <link rel="stylesheet" href="style.css?v=20261213-icones-b2">
-    <link rel="stylesheet" href="category-layout.css?v=20261213-icones-b2">
+    <link rel="stylesheet" href="style.css?v=20261213-icones-b3">
+    <link rel="stylesheet" href="category-layout.css?v=20261213-icones-b3">
     <style>
     /* Cortina de abertura v2 — este CSS fica dentro da página para a cortina
        nunca ficar sem os seus estilos (a página e os estilos chegam juntos). */
@@ -179,13 +179,13 @@ html.sem-cortina #cortina { display: none; }
             <!-- ===== NAVEGAÇÃO DESKTOP ===== -->
             <nav class="nav" id="main-navigation">
                 <button class="nav-filter active" data-category="all" aria-pressed="true">Home</button>
-                <button class="nav-filter" data-category="history" aria-pressed="false">🏛 History</button>
-                <button class="nav-filter" data-category="science" aria-pressed="false">🔬 Science</button>
-                <button class="nav-filter" data-category="culture" aria-pressed="false">🎭 Culture</button>
-                <button class="nav-filter" data-category="nature" aria-pressed="false">🌿 Nature</button>
-                <button class="nav-filter" data-category="technology" aria-pressed="false">💻 Technology</button>
-                <button class="nav-filter" data-category="mysteries" aria-pressed="false">🔮 Mysteries</button>
-                <a class="nav-filter nav-games-link" href="games/">🎮 Games</a>
+                <button class="nav-filter" data-category="history" aria-pressed="false">History</button>
+                <button class="nav-filter" data-category="science" aria-pressed="false">Science</button>
+                <button class="nav-filter" data-category="culture" aria-pressed="false">Culture</button>
+                <button class="nav-filter" data-category="nature" aria-pressed="false">Nature</button>
+                <button class="nav-filter" data-category="technology" aria-pressed="false">Technology</button>
+                <button class="nav-filter" data-category="mysteries" aria-pressed="false">Mysteries</button>
+                <a class="nav-filter nav-games-link" href="games/"><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v2.5a3 3 0 0 1-5.2 2L15 15.5H9L7.2 17.5A3 3 0 0 1 2 15.5V13a4 4 0 0 1 4-4z"/><path d="M6.5 12h3M8 10.5v3"/><path d="M15.5 11h.01M18 13.5h.01"/></svg>Games</a>
             </nav>
 
             <button class="curolo-icon-btn" type="button" data-curolo-search aria-label="Search articles" title="Search">
@@ -660,12 +660,16 @@ html.sem-cortina #cortina { display: none; }
                 <p class="footer-tagline">Explore. Discover. Understand.</p>
             </div>
             <div class="footer-right">
-                <a href="about/" class="footer-link">About</a>
-                <a href="games/" class="footer-link">🎮 Games</a>
-                <a href="saved/" class="footer-link">🔖 Saved</a>
-                <a href="privacy-policy/" class="footer-link">Privacy Policy</a>
-                <a href="Terms of Use/curiono-terms-of-use.html" class="footer-link">Terms of Use</a>
-                <a href="contact/" class="footer-link">Contact</a>
+                <nav class="footer-explore" aria-label="Explore CurOLO">
+                    <a href="games/" class="footer-explore-link"><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v2.5a3 3 0 0 1-5.2 2L15 15.5H9L7.2 17.5A3 3 0 0 1 2 15.5V13a4 4 0 0 1 4-4z"/><path d="M6.5 12h3M8 10.5v3"/><path d="M15.5 11h.01M18 13.5h.01"/></svg>Games</a>
+                    <a href="saved/" class="footer-explore-link"><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>Saved</a>
+                </nav>
+                <nav class="footer-policy" aria-label="About and policies">
+                    <a href="about/" class="footer-link">About</a>
+                    <a href="privacy-policy/" class="footer-link">Privacy Policy</a>
+                    <a href="Terms of Use/curiono-terms-of-use.html" class="footer-link">Terms of Use</a>
+                    <a href="contact/" class="footer-link">Contact</a>
+                </nav>
             </div>
         </div>
     </footer>
@@ -759,7 +763,7 @@ html.sem-cortina #cortina { display: none; }
     <div id="modal-surpresa" class="modal-escondido" role="dialog" aria-modal="true" aria-labelledby="modal-surpresa-titulo">
         <div class="modal-conteudo">
             <button id="fechar-modal" class="btn-fechar" type="button" aria-label="Close">&times;</button>
-            <h3 id="modal-surpresa-titulo">The dice have rolled...</h3><div id="dado-modal" style="font-size: 32px; line-height: 1; margin: 4px 0 2px; display: inline-block;">🎲</div>
+            <h3 id="modal-surpresa-titulo">The dice have rolled...</h3><div id="dado-modal" style="font-size: 32px; line-height: 1; margin: 4px 0 2px; display: inline-block;"><svg class="curolo-inline-icon curolo-dice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></svg></div>
             <p style="margin-bottom: 15px;">Here is a surprise read for you:</p>
             
             <div id="resultado-artigo"></div>
@@ -1031,7 +1035,7 @@ html.sem-cortina #cortina { display: none; }
                         <span class="cartao-sorteado-ler">Read article &rarr;</span>
                     </div>
                 </a>
-                <button id="btn-sortear-outra-vez" type="button" style="margin-top: 12px; width: 100%; padding: 10px; border-radius: 999px; border: none; background-color: #0D6E7E; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;">🎲 Roll again</button>
+                <button id="btn-sortear-outra-vez" type="button" style="margin-top: 12px; width: 100%; padding: 10px; border-radius: 999px; border: none; background-color: #0D6E7E; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;"><svg class="curolo-inline-icon curolo-dice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></svg>Roll again</button>
             `;
             document.getElementById('btn-sortear-outra-vez').addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -1045,6 +1049,6 @@ html.sem-cortina #cortina { display: none; }
     <script src="js/confete.js?v=20261213-auditoria" defer></script>
     <script src="js/cartoes-3d.js?v=20261213-auditoria" defer></script>
     <script src="js/mergulho-oceano.js?v=20261213-auditoria" defer></script>
-      <script src="js/curolo-icons-b.js?v=20261213-icones-b2"></script>
+      <script src="js/curolo-icons-b.js?v=20261213-icones-b3"></script>
 </body>
 </html>

@@ -209,7 +209,7 @@
     /* ---------- voltar ao topo ---------- */
     function buildBackToTop() {
         var p = window.location.pathname;
-        var longPage = p.indexOf('/articles/') > -1 ||
+        var longPage = p === '/' || p === '/index.html' || p.indexOf('/articles/') > -1 ||
             p.indexOf('/privacy-policy') > -1 ||
             decodeURIComponent(p).indexOf('/Terms of Use/') > -1;
         if (!longPage) return;

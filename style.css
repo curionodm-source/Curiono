@@ -5347,7 +5347,7 @@ body > .about-back-nav {
 
 /* ============================================================
    MINI GAMES — área de jogos, cartão de sugestão nos artigos
-   e botão 🎮 no cabeçalho dos artigos.
+   e botão no cabeçalho dos artigos.
    ============================================================ */
 .nav-games-link {
     display: inline-flex;
@@ -5587,7 +5587,7 @@ body > .about-back-nav {
     }
 }
 
-/* Zombie Ant: modo expandido (o mesmo ⛶ entra e sai, sem fullscreen do sistema) */
+/* Zombie Ant: modo expandido (o mesmo entra e sai, sem fullscreen do sistema) */
 .game-page-wrap.expandido {
     position: fixed;
     left: 0;
@@ -6046,7 +6046,7 @@ body:has(.game-page-wrap.expandido) > main {
    dois temas, como o dos artigos: azul profundo 72% no escuro,
    creme quente 72% no claro (antes era superfície sólida, quase
    branca no claro). O botão lua/sol normal fica no topo, junto
-   ao 🎮 Games; a secção animada dia/noite saiu da página.
+   ao Games; a secção animada dia/noite saiu da página.
    ============================================================ */
 .header {
     background: rgba(5, 23, 38, 0.72);
@@ -6410,4 +6410,42 @@ a.footer-logo{text-decoration:none;color:inherit}
   .article-header-right{gap:3px}
   .article-logo-small-text{font-size:16px}
   .article-header-left{min-width:0}
+}
+
+/* ===== ÍCONES B3 (2026-12-13): consistência final, sem emojis funcionais ===== */
+/* Ícones de linha inline (substituem emojis, combinam com o site) */
+.curolo-inline-icon{width:16px;height:16px;vertical-align:-3px;margin-right:6px;flex:none}
+.curolo-dice-icon{width:22px;height:22px;margin-right:0;vertical-align:middle}
+#btn-sortear-outra-vez .curolo-inline-icon{margin-right:6px}
+.game-btn .curolo-inline-icon,.game-links .curolo-inline-icon{width:17px;height:17px}
+.game-expand-icon .curolo-inline-icon{width:15px;height:15px;margin-right:0;vertical-align:-2px}
+.game-suggestion-label{display:flex;align-items:center}
+.dict-audio-btn{display:inline-flex;align-items:center}
+.dict-more-toggle>span:first-child{display:inline-flex;align-items:center}
+.curolo-saved-h1-icon{display:inline-flex;vertical-align:-4px;margin-right:10px;color:var(--color-primary)}
+.curolo-saved-h1-icon .curolo-inline-icon{width:30px;height:30px;margin-right:0}
+.contact-topic strong{display:flex;align-items:center}
+/* Sol/lua com o mesmo círculo 44px em TODAS as superfícies */
+.policy-theme-toggle,.games-theme-toggle,.home-theme-toggle{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text);display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none;cursor:pointer}
+.policy-theme-toggle:hover,.games-theme-toggle:hover,.home-theme-toggle:hover{color:var(--color-primary);background:var(--color-surface-2)}
+.policy-theme-toggle .theme-icon,.games-theme-toggle .theme-icon,.home-theme-toggle .theme-icon{display:inline-flex}
+/* Hambúrguer circular como os restantes ícones */
+@media (max-width:768px){
+  .header-content .mobile-menu-toggle{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text);padding:0;flex:none}
+}
+/* Rodapé: exploração (Games/Saved) separada das páginas de política */
+.footer-right{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.footer-explore{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.footer-explore-link{display:inline-flex;align-items:center;font-family:var(--font-sans);font-size:13.5px;font-weight:700;color:var(--color-text);text-decoration:none;border:1px solid var(--color-border);background:var(--color-bg);border-radius:999px;padding:9px 16px;min-height:40px;white-space:nowrap;transition:border-color .2s ease,color .2s ease}
+.footer-explore-link:hover{color:var(--color-primary);border-color:var(--color-primary)}
+.footer-policy{display:flex;gap:8px 22px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:768px){
+  .footer-right{align-items:center}
+  .footer-explore,.footer-policy{justify-content:center}
+}
+/* Popup do dicionário: sempre dentro do ecrã, × sempre visível */
+.dict-popup{max-width:calc(100vw - 24px);box-sizing:border-box}
+.dict-header{position:sticky;top:-1.2rem;background:#0b0f19;padding-top:.4rem;z-index:2}
+@media (max-width:560px){
+  .dict-popup{width:min(320px,calc(100vw - 24px));max-height:calc(100dvh - 96px);overflow-y:auto;-webkit-overflow-scrolling:touch}
 }
