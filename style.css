@@ -6818,3 +6818,7 @@ html.sem-cortina .sidebar-card { animation-delay: 0.3s; }
 .article-sources ol { padding-left: 1.5em; margin: 0; }
 .article-sources li { margin: 0 0 12px; padding-left: .25em; }
 .article-sources a { color: var(--color-primary); overflow-wrap: anywhere; }
+
+/* Article sources list */
+ol.article-sources{padding-left:1.6rem;margin-left:0}
+ol.article-sources li{margin:0 0 .55rem;padding-left:.15rem}
