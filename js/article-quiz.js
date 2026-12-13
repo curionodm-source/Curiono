@@ -119,39 +119,9 @@
   {"q":"What is still debated about pyramid construction?","opts":["Whether Egyptians existed","Whether stone was used","The exact ramp system","Whether Khufu was a king"],"ok":2,"feed":"Ramps are supported by evidence, but their exact layout for the Great Pyramid is still debated."}
  ],
  "history/machu-picchu-lost-city-of-the-incas": [
-  {
-   "q": "What was Machu Picchu most likely built to be?",
-   "opts": [
-    "A conventional city for Spanish settlers",
-    "A fortress captured by the Spanish",
-    "An estate and religious retreat for the emperor Pachacuti",
-    "A market town hidden from the Inca Empire"
-   ],
-   "ok": 2,
-   "feed": "Machu Picchu was likely built as an estate and religious retreat for the Inca emperor Pachacuti."
-  },
-  {
-   "q": "What is special about the ashlar stonework at Machu Picchu?",
-   "opts": [
-    "Stones are held together mainly by thick mortar",
-    "Stones fit so precisely that a knife blade cannot fit between many of them",
-    "Stones were carved from a single block",
-    "Stones were designed to move apart during earthquakes"
-   ],
-   "ok": 1,
-   "feed": "In ashlar construction, stones are cut to fit together without mortar so precisely that a knife blade cannot be inserted between many of them."
-  },
-  {
-   "q": "Who knew about Machu Picchu while it remained hidden from outside authorities?",
-   "opts": [
-    "Hiram Bingham, centuries before 1911",
-    "Spanish officials who looted it",
-    "The emperor Pachacuti's Spanish guards",
-    "Local Quechua people, who kept it secret"
-   ],
-   "ok": 3,
-   "feed": "Local Quechua people continued to know of the site but kept it secret from outside authorities."
-  }
+  {"q":"What was Machu Picchu most likely built to be?","opts":["A Spanish settler city","A royal estate for Pachacuti","A market hidden from the Inca","A Roman fortress"],"ok":1,"feed":"Most archaeologists think it was a royal estate for the Inca ruler Pachacuti."},
+  {"q":"What do radiocarbon dates suggest about Machu Picchu?","opts":["It was occupied from about 1420 to 1530","It was built in 1911","It is 4,500 years old","It was never occupied"],"ok":0,"feed":"Radiocarbon results suggest occupation from about 1420 to 1530."},
+  {"q":"Who guided Hiram Bingham to Machu Picchu in 1911?","opts":["A Spanish official","Pachacuti","Local farmer Melchor Arteaga","A Yale professor"],"ok":2,"feed":"Local farmer Melchor Arteaga guided Bingham to the ruins."}
  ],
  "history/the-hidden-world-beneath-the-pyramid-of-the-sun": [
   {
