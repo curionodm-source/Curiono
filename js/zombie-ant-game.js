@@ -1718,10 +1718,10 @@
         var compact = canvasScale < 0.68;
         ctx.font = compact ? '800 21px Inter, sans-serif' : '700 18px Inter, sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText(compact ? 'Lv ' + level : 'Level ' + level + ' · ' + LEVELS[level - 1].name, 16, 37);
-        ctx.textAlign = 'center';
-        var got = deliveredCount();
-        ctx.fillText('🍓 ' + got + '/' + foods.length + (carrying ? ' 🧺' : '') + '   ⭐ ' + score, W / 2 + 24, 37);
+        var objKinds = ['berry', 'honey', 'crumb', 'mushroom', 'fruit', 'aphid', 'sugar'].filter(function (k) {
+            return foods && foods.some(function (f) { return f.kind === k; });
+        });
+        ctx.fillText((compact || objKinds.length > 5) ? 'Lv ' + level : 'Level ' + level + ' · ' + LEVELS[level - 1].name, 16, 37);
         ctx.textAlign = 'right';
         var heartsStr = '';
         for (var i = 0; i < 3; i++) heartsStr += i < hearts ? '❤️' : '🤍';
@@ -1734,6 +1734,39 @@
         ctx.fillStyle = '#f0fdf4';
         ctx.font = '800 17px Inter, sans-serif';
         ctx.fillText(Math.ceil(timeLeft) + 's', W - 12, 37);
+        drawObjectiveChips(objKinds);
+    }
+
+    function drawObjectiveChips(kinds) {
+        if (!kinds.length) return;
+        var chipW = Math.min(66, 400 / kinds.length);
+        var groupW = kinds.length * chipW + 92;
+        var gx = Math.max(138, (W - groupW) / 2 - 6);
+        kinds.forEach(function (k, i) {
+            var total = foods.filter(function (f) { return f.kind === k; }).length;
+            var done = foods.filter(function (f) { return f.kind === k && f.taken; }).length;
+            var cx = gx + i * chipW;
+            if (imgReady(k)) drawImgFit(k, cx + 15, 29, 32, 34);
+            ctx.textAlign = 'left';
+            ctx.font = '800 15.5px Inter, sans-serif';
+            ctx.fillStyle = done >= total ? '#8df0ab' : '#eaffef';
+            ctx.fillText(done + '/' + total + (done >= total ? '✓' : ''), cx + 33, 35);
+        });
+        var nestX = gx + kinds.length * chipW + 22;
+        if (imgReady('nest')) {
+            ctx.save();
+            ctx.globalAlpha = carrying ? 1 : 0.45;
+            if (carrying) {
+                ctx.shadowColor = 'rgba(253,230,138,.9)';
+                ctx.shadowBlur = 12 + Math.sin(elapsed * 6) * 4;
+            }
+            drawImgFit('nest', nestX, 30, 40, 36);
+            ctx.restore();
+        }
+        ctx.textAlign = 'left';
+        ctx.font = '700 17px Inter, sans-serif';
+        ctx.fillStyle = '#f0fdf4';
+        ctx.fillText('⭐ ' + score, nestX + 24, 36);
     }
 
     function drawQueenBar() {
@@ -1741,15 +1774,15 @@
         var got = deliveredCount();
         var frac = 1 - got / foods.length;
         ctx.fillStyle = 'rgba(4,26,18,.78)';
-        ctx.beginPath(); ctx.roundRect(W / 2 - 190, 60, 380, 34, 12); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(W / 2 - 190, 64, 380, 34, 12); ctx.fill();
         ctx.fillStyle = '#fde68a';
         ctx.font = '700 14px Inter, sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText('👑 Queen’s grip · Phase ' + queenPhase, W / 2 - 176, 82);
+        ctx.fillText('👑 Queen’s grip · Phase ' + queenPhase, W / 2 - 176, 86);
         ctx.fillStyle = 'rgba(255,255,255,.18)';
-        ctx.beginPath(); ctx.roundRect(W / 2 - 36, 70, 212, 13, 6.5); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(W / 2 - 36, 74, 212, 13, 6.5); ctx.fill();
         ctx.fillStyle = queen.fallen ? '#4ade80' : '#f59e0b';
-        ctx.beginPath(); ctx.roundRect(W / 2 - 36, 70, 212 * frac, 13, 6.5); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(W / 2 - 36, 74, 212 * frac, 13, 6.5); ctx.fill();
     }
 
     function menuVeil() {
