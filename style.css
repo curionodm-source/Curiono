@@ -6813,3 +6813,8 @@ html.sem-cortina .sidebar-card { animation-delay: 0.3s; }
     .article-figure { margin: 28px 0; }
     .article-figure figcaption { font-size: 12px; }
 }
+
+/* Article sources list readability (2026-12-13) */
+.article-sources ol { padding-left: 1.5em; margin: 0; }
+.article-sources li { margin: 0 0 12px; padding-left: .25em; }
+.article-sources a { color: var(--color-primary); overflow-wrap: anywhere; }
