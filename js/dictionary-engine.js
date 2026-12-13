@@ -87,7 +87,81 @@ function initDictionary() {
         });
     }
 
-    // Gerencia cliques na tela com posicionamento inteligente anticongelamento lateral
+    // ---------------------------------------------------------------------
+    // POSICIONAMENTO DO POP-UP (corrigido 2026-12-13)
+    // Antes: o pop-up abria SEMPRE acima da palavra, sem verificar se cabia;
+    // com a palavra a meio do ecrã do telemóvel, o topo (título, botão × e
+    // botões "Hear it") ficava fora do ecrã. Também não fechava com Escape.
+    // Agora: prefere acima (como antes), mas se não couber abre abaixo; se
+    // não couber inteiro em nenhum lado, limita a altura com scroll interno;
+    // e faz clamp final para ficar sempre dentro do ecrã, com margem.
+    // ---------------------------------------------------------------------
+    let currentTerm = null;
+
+    function closePopup() {
+        popup.classList.remove('is-active');
+        currentTerm = null;
+    }
+
+    function positionPopup() {
+        if (!currentTerm || !popup.classList.contains('is-active')) return;
+
+        const MARGIN = 12; // margem de segurança até às bordas do ecrã
+        const GAP = 12;    // distância entre a palavra e o pop-up
+        const rect = currentTerm.getBoundingClientRect();
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        // Limite superior: abaixo do cabeçalho fixo (sticky) do artigo,
+        // quando ele está visível no topo, para o × nunca ficar escondido.
+        let topLimit = MARGIN;
+        const header = document.querySelector('.article-header');
+        if (header) {
+            const hr = header.getBoundingClientRect();
+            if (hr.top <= 0 && hr.bottom > 0 && hr.bottom < vh / 2) {
+                topLimit = hr.bottom + 8;
+            }
+        }
+
+        // Mede o tamanho natural (sem limites de uma abertura anterior)
+        popup.style.maxWidth = Math.max(200, vw - MARGIN * 2) + 'px';
+        popup.style.maxHeight = '';
+        popup.style.overflowY = '';
+        const popupWidth = popup.offsetWidth || 300;
+        let popupHeight = popup.offsetHeight || 200;
+
+        // Horizontal: centrado na palavra, com clamp dentro do ecrã
+        let leftVp = rect.left + rect.width / 2 - popupWidth / 2;
+        leftVp = Math.max(MARGIN, Math.min(leftVp, vw - popupWidth - MARGIN));
+
+        // Vertical: acima se couber (comportamento original), senão abaixo
+        const spaceAbove = rect.top - GAP - topLimit;
+        const spaceBelow = vh - MARGIN - GAP - rect.bottom;
+        let topVp;
+        if (popupHeight <= spaceAbove) {
+            topVp = rect.top - GAP - popupHeight;
+        } else if (popupHeight <= spaceBelow) {
+            topVp = rect.bottom + GAP;
+        } else {
+            // Não cabe inteiro em nenhum lado: usa o lado com mais espaço,
+            // limita a altura e deixa o conteúdo rolar dentro do pop-up.
+            const available = Math.max(spaceAbove, spaceBelow);
+            popup.style.maxHeight = Math.max(160, available) + 'px';
+            popup.style.overflowY = 'auto';
+            popupHeight = popup.offsetHeight;
+            topVp = spaceAbove >= spaceBelow
+                ? rect.top - GAP - popupHeight
+                : rect.bottom + GAP;
+        }
+
+        // Clamp final: nunca fora do ecrã (nem atrás do cabeçalho fixo)
+        topVp = Math.max(topLimit, Math.min(topVp, vh - MARGIN - popupHeight));
+
+        popup.style.top = (topVp + window.scrollY) + 'px';
+        popup.style.left = (leftVp + window.scrollX) + 'px';
+    }
+
+    // Gerencia cliques na tela com posicionamento inteligente
     document.addEventListener('click', function(e) {
         const termElement = e.target.closest('.smart-term');
         const closeBtn = e.target.closest('.dict-close-btn');
@@ -99,12 +173,11 @@ function initDictionary() {
             const lang = getCurrentLang();
             const data = curOLODictionary[key][lang] || curOLODictionary[key]['en'];
             const ui = uiTexts[lang];
-            const rect = termElement.getBoundingClientRect();
 
             popup.innerHTML = `
                 <div class="dict-header">
                     <span class="dict-word">${key}</span>
-                    <button class="dict-close-btn" title="${ui.close}">×</button>
+                    <button class="dict-close-btn" title="${ui.close}" aria-label="${ui.close}">×</button>
                 </div>
                 <div class="dict-actions-row">
                     <button class="dict-audio-btn" onclick="playWordAudio('${key}')">${ui.listenWord}</button>
@@ -122,34 +195,52 @@ function initDictionary() {
                 </div>
             `;
 
-            // Força a exibição invisível temporária para o navegador calcular a largura exata da caixa
-            popup.classList.add('is-active');
-            
-            const popupWidth = popup.offsetWidth || 300;
-            const windowWidth = window.innerWidth;
-            
-            // Centraliza horizontalmente em relação à palavra clicada
-            let leftPos = rect.left + window.scrollX + (rect.width / 2) - (popupWidth / 2);
-
-            // LIMITADOR INTELIGENTE DE BORDAS: Impede que vaze para fora da tela do celular
-            if (leftPos < 10) {
-                leftPos = 10; // Margem de segurança na esquerda
-            } else if (leftPos + popupWidth > windowWidth - 10) {
-                leftPos = windowWidth - popupWidth - 10; // Força a caixa para dentro da tela na direita
+            // Botão × com área de toque confortável no telemóvel (só tamanho,
+            // mesmo aspeto): antes eram ~20px, difícil de tocar.
+            const newCloseBtn = popup.querySelector('.dict-close-btn');
+            if (newCloseBtn) {
+                newCloseBtn.style.minWidth = '36px';
+                newCloseBtn.style.minHeight = '36px';
+                newCloseBtn.style.margin = '-8px -8px -8px 0';
             }
 
-            popup.style.top = (rect.top + window.scrollY - popup.offsetHeight - 12) + 'px';
-            popup.style.left = leftPos + 'px';
-        } 
+            currentTerm = termElement;
+            popup.classList.add('is-active');
+            positionPopup();
+        }
         else if (toggleMore) {
             e.stopPropagation();
             const content = popup.querySelector('.dict-more-content');
             const arrow = toggleMore.querySelector('span:last-child');
             content.classList.toggle('is-open');
             arrow.textContent = content.classList.contains('is-open') ? '▲' : '▼';
+            // A caixa cresce/encolhe (transição de 0.3s): reposiciona para
+            // continuar dentro do ecrã depois de expandir.
+            positionPopup();
+            setTimeout(positionPopup, 320);
         }
         else if (closeBtn || !popup.contains(e.target)) {
-            popup.classList.remove('is-active');
+            closePopup();
+        }
+    });
+
+    // Fechar com Escape (computador)
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && popup.classList.contains('is-active')) {
+            closePopup();
+        }
+    });
+
+    // Rodar o telemóvel / redimensionar com o pop-up aberto: reposiciona
+    let resizeTimer = null;
+    window.addEventListener('resize', function() {
+        if (!popup.classList.contains('is-active')) return;
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(positionPopup, 80);
+    });
+    window.addEventListener('orientationchange', function() {
+        if (popup.classList.contains('is-active')) {
+            setTimeout(positionPopup, 120);
         }
     });
 }
