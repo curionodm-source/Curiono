@@ -35,9 +35,6 @@
 .articles-grid > .article-card-link.is-hidden {
     display: none !important;
 }
-.searchable-card.is-hidden {
-    display: none !important;
-}
 
 /* 2. Impede que os cards estiquem no desktop (Protege o mobile) */
 @media (min-width: 768px) {
@@ -53,4 +50,26 @@
         max-width: 400px !important; 
         flex-grow: 0 !important;
     }
+}
+
+/* Botão do dado com affordance clara (auditoria 2026-12-13): pílula com
+   rótulo visível "Surprise me" no desktop; no telemóvel fica só o ícone
+   dentro da pílula, para não apertar o cabeçalho (logo, luz, dado, menu). */
+#btn-dado-surpresa {
+    gap: 6px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-family: var(--font-sans);
+}
+#btn-dado-surpresa .icone-dado { flex: 0 0 auto; display: block; }
+#btn-dado-surpresa .dado-rotulo {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+}
+@media (max-width: 1024px) {
+    #btn-dado-surpresa { padding: 8px; }
+    #btn-dado-surpresa .dado-rotulo { display: none; }
 }

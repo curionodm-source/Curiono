@@ -85,7 +85,10 @@
     function depthUpdate() {
         var v = +depthRange.value;
         zone = Math.min(3, Math.floor(v / 25));
-        depthRead.textContent = meters(v).toLocaleString('en-US') + ' m';
+        var m = meters(v);
+        depthRead.textContent = m.toLocaleString('en-US') + ' m';
+        depthRange.setAttribute('aria-valuetext',
+            m.toLocaleString('en-US') + ' meters, ' + ZONES[zone].t);
         var d = v / 100;
         ocean.style.background = 'linear-gradient(180deg,' +
             'rgb(' + lerp(18, 2, d) + ',' + lerp(131, 10, d) + ',' + lerp(173, 26, d) + '),' +

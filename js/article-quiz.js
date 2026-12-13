@@ -50,15 +50,15 @@
  ],
  "curiosity-of-the-day": [
   {
-   "q": "Where was Carter's team working when it found the step cut into the rock?",
+   "q": "What did workers find on November 4, 1922, while clearing ancient workmen's huts?",
    "opts": [
     "Inside the golden burial chamber",
     "Beside the Library of Alexandria",
-    "Clearing debris near the tomb of Ramses VI",
+    "The top of a staircase cut into the rock",
     "On a mountain ridge in the Andes"
    ],
    "ok": 2,
-   "feed": "The team was clearing debris near the tomb of Ramses VI when it discovered a step cut into the rock."
+   "feed": "Clearing ancient workmen's huts, workers found the top of a staircase cut into the rock, which led Carter's team to a plastered doorway."
   },
   {
    "q": "How much did Tutankhamun's golden burial mask weigh?",
@@ -135,72 +135,72 @@
  ],
  "nature/tardigrades-nature-survivors": [
   {
-   "q": "What happens to a tardigrade's metabolism in its dormant \"tun\" state?",
+   "q": "What happens when many tardigrades enter the tun state as their home dries out?",
    "opts": [
-    "It drops to less than 0.1% of normal levels",
-    "It speeds up to repair its body",
-    "It stays exactly the same as usual",
-    "It stops only during daylight"
+    "They pull in their legs, lose almost all their body water, and their metabolism slows to an extremely low level",
+    "Their metabolism speeds up to repair their bodies",
+    "They stay exactly the same as usual",
+    "They pause only during daylight"
    ],
    "ok": 0,
-   "feed": "In the tun state, after expelling almost all its water, the tardigrade's metabolism drops to less than 0.1% of normal levels."
+   "feed": "Many species pull in their legs, lose almost all their body water, and curl into a tun, with metabolism slowed to an extremely low level."
   },
   {
-   "q": "How does the protein Dsup protect tardigrades?",
+   "q": "What did laboratory tests find about Dsup, a protein some tardigrades produce?",
    "opts": [
     "It forms a hard shell around the body",
     "It stores extra water in their legs",
-    "It binds to their DNA and shields it from radiation and harmful chemicals",
+    "It associated with DNA and reduced X-ray-induced DNA damage in human cultured cells by about 40%",
     "It lets them breathe in the vacuum of space"
    ],
    "ok": 2,
-   "feed": "Dsup, the damage suppression protein, binds to the tardigrade's DNA and shields it from DNA-destroying radiation and harmful chemicals."
+   "feed": "Dsup is short for damage suppressor. In laboratory tests, it associated with DNA and reduced X-ray-induced DNA damage in human cultured cells by about 40%."
   },
   {
-   "q": "How long have tardigrades been surviving Earth's extremes, according to the article?",
+   "q": "What does the article say about tardigrades' long history?",
    "opts": [
     "They appeared after the last ice age",
-    "They have survived all five mass extinction events over 500 million years",
+    "They have existed for more than 500 million years, and the group has survived major extinction events, though not every species survived",
     "They evolved about 10 million years ago",
-    "They have survived two mass extinctions in 50 million years"
+    "Individual tardigrades are immortal"
    ],
    "ok": 1,
-   "feed": "Tardigrades have survived all five of Earth's mass extinction events over the last 500 million years."
+   "feed": "Tardigrades have existed for more than 500 million years. The group has survived major extinction events, but that does not mean individual tardigrades are immortal or that every species survived."
   }
  ],
  "nature/zombie-ants-fungus": [
   {
-   "q": "According to the article, how does the fungus take control of the ant?",
+   "q": "What did detailed imaging find inside infected ants?",
    "opts": [
-    "It destroys the ant's brain and replaces it",
-    "It surrounds and penetrates the ant's muscle fibers, cutting off the brain's connection to them",
+    "The fungus destroys the ant's brain and replaces it",
+    "Fungal networks surrounded muscle fibers in the legs and jaws, while the brain itself was not invaded",
     "It blocks the ant's eyes so it cannot find its colony",
     "It grows inside the ant's jaw only"
    ],
    "ok": 1,
-   "feed": "Penn State imaging showed the fungus creates a 3D network around the muscle fibers rather than attacking the brain."
+   "feed": "Imaging found fungal networks surrounding muscle fibers in the legs and jaws, while the brain was not invaded. Control likely comes from chemicals and direct effects on muscles, but the full recipe is still unknown."
   },
   {
-   "q": "Where and when does the infected ant perform the \"death grip\"?",
+   "q": "Where does the infected ant perform the \"death grip\" in studied Thai forests?",
    "opts": [
     "On the forest floor at dawn",
     "At the top of the tallest tree at midnight",
     "Inside its colony, whenever it returns",
-    "About 25 centimeters up a plant stem, precisely at solar noon"
+    "Biting a leaf vein, often about 25 centimeters above the ground"
    ],
    "ok": 3,
-   "feed": "The ant climbs about 25 centimeters up a stem and bites a leaf vein precisely at solar noon."
+   "feed": "The ant moves to lower vegetation and bites a leaf vein, often about 25 centimeters above the ground in studied Thai forests."
   },
   {
-   "q": "What ecological role does the article say this parasite plays?",
+   "q": "Should humans worry about this fungus, according to the article?",
    "opts": [
-    "It prevents any single ant species from dominating the rainforest",
+    "There is no evidence it can infect humans or control human behavior; it is highly specialized for particular insects",
+    "It has been shown to infect humans",
     "It helps ants find food more efficiently",
-    "It fertilizes plants so they grow taller",
     "It protects colonies from other fungi"
    ],
    "ok": 0,
-   "feed": "The fungus helps maintain balance by preventing any single ant species from dominating the ecosystem."
+   "feed": "These fungi are highly specialized for particular insects, and there is no evidence that Ophiocordyceps unilateralis can infect humans or control human behavior."
   }
  ],
  "science/fish-with-no-red-blood": [
@@ -330,11 +330,11 @@
                 certos++;
                 pontos.textContent = certos + '/' + QUIZ.length;
                 anel.style.strokeDashoffset = (251.2 * (1 - certos / QUIZ.length)).toFixed(1);
-                feedback.textContent = '\u2705 ' + item.feed;
+                feedback.textContent = '\u2705 Correct! ' + item.feed;
             } else {
                 botoes[n].classList.add('wrong');
                 botoes[item.ok].classList.add('correct');
-                feedback.textContent = 'Almost! ' + item.feed;
+                feedback.textContent = 'Not quite. ' + item.feed;
             }
             proximo.textContent = idx < QUIZ.length - 1 ? 'Next \u2192' : 'Result \u2192';
             proximo.style.visibility = 'visible';

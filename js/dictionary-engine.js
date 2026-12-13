@@ -355,6 +355,7 @@ function initDictionary() {
         const termElement = e.target.closest('.smart-term');
         const closeBtn = e.target.closest('.dict-close-btn');
         const toggleMore = e.target.closest('.dict-more-toggle');
+        const audioBtn = e.target.closest('.dict-audio-btn');
 
         if (termElement) {
             e.stopPropagation();
@@ -369,8 +370,8 @@ function initDictionary() {
                     <button class="dict-close-btn" title="${ui.close}" aria-label="${ui.close}">×</button>
                 </div>
                 <div class="dict-actions-row">
-                    <button class="dict-audio-btn" onclick="playWordAudio('${key}')">${ui.listenWord}</button>
-                    <button class="dict-audio-btn" onclick="playTextAudio('${key}')">${ui.listenText}</button>
+                    <button class="dict-audio-btn" data-audio="word" data-key="${key}">${ui.listenWord}</button>
+                    <button class="dict-audio-btn" data-audio="text" data-key="${key}">${ui.listenText}</button>
                 </div>
                 <div class="dict-phonetic">${data.phonetic}</div>
                 <div class="dict-pos">${data.pos}</div>
@@ -399,6 +400,14 @@ function initDictionary() {
             popup.setAttribute('aria-label', ui.definitionOf + ' ' + key);
             popup.classList.add('is-active');
             positionPopup();
+        }
+        else if (audioBtn) {
+            e.stopPropagation();
+            if (audioBtn.dataset.audio === 'word') {
+                playWordAudio(audioBtn.dataset.key);
+            } else {
+                playTextAudio(audioBtn.dataset.key);
+            }
         }
         else if (toggleMore) {
             e.stopPropagation();
@@ -495,7 +504,7 @@ function playWordAudio(wordKey) {
     const data = curOLODictionary[wordKey][lang] || curOLODictionary[wordKey]['en'];
 
     if (data.audioSrc && data.audioSrc.trim() !== "") {
-        new Audio(data.audioSrc).play().catch(err => console.log("Erro áudio:", err));
+        new Audio(data.audioSrc).play().catch(() => {});
     } else {
         speakWithBestVoice(wordKey === 'Cas9' ? 'Cas nine' : wordKey, lang);
     }
@@ -506,7 +515,7 @@ function playTextAudio(wordKey) {
     const data = curOLODictionary[wordKey][lang] || curOLODictionary[wordKey]['en'];
 
     if (data.audioSrc && data.audioSrc.trim() !== "") {
-        new Audio(data.audioSrc).play().catch(err => console.log("Erro áudio:", err));
+        new Audio(data.audioSrc).play().catch(() => {});
     } else {
         const textToRead = `${data.definition}. ${data.compare ? data.compare + ' ' : ''}${data.extendedText}`;
         speakWithBestVoice(textToRead, lang);

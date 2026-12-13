@@ -15,14 +15,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>Mini Games - CurOLO</title>
     <meta name="robots" content="max-image-preview:large">
-    <meta name="description" content="CurOLO mini games: small, playful games inspired by our stories, starting with Zombie Ant — The Forager. Play in seconds, right in your browser.">
+    <meta name="description" content="Play Zombie Ant — The Forager, a CurOLO mini game inspired by the real mind-controlling fungus. Gather food across 10 levels and avoid the spore zones.">
     <link rel="canonical" href="https://cur-olo.xyz/games/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Mini Games - CurOLO">
-    <meta property="og:description" content="CurOLO mini games: small, playful games inspired by our stories, starting with Zombie Ant — The Forager. Play in seconds, right in your browser.">
+    <meta property="og:description" content="Play Zombie Ant — The Forager, a CurOLO mini game inspired by the real mind-controlling fungus. Gather food across 10 levels and avoid the spore zones.">
     <meta property="og:url" content="https://cur-olo.xyz/games/">
     <meta property="og:image" content="https://cur-olo.xyz/articles/nature/zombie-ants-fungus/cover.svg">
-    <link rel="stylesheet" href="../style.css?v=20261213-fotos">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../style.css?v=20261213-auditoria">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -30,7 +31,8 @@
     <link rel="apple-touch-icon" href="../logo/logo.png">
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('curOLO-theme');
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem('curOLO-theme'); } catch (e) {}
             const theme = savedTheme || 'dark'; // CurOLO opens dark by default; a saved choice wins
             document.documentElement.setAttribute('data-theme', theme);
         })();
@@ -77,7 +79,8 @@
     <main class="main-content">
         <section class="games-hero">
             <h1 class="games-title">Mini Games</h1>
-            <p class="games-subtitle">Small games inspired by CurOLO stories. Play in seconds—no downloads, just curiosity.</p>
+            <p class="games-subtitle">A small game inspired by a CurOLO story. Play in seconds—no downloads, just curiosity.</p>
+            <p class="games-intro">In Zombie Ant — The Forager, you guide Lina, a forager ant, through 10 levels of an infected forest. Carry food back to the nest, hide under leaves and in tunnels, and keep clear of the glowing spore zones and zombie patrols. The game grows out of <a href="../articles/nature/zombie-ants-fungus/">our article on the real fungus that takes over an ant's body</a>—read the story first, or play and then discover how much of it is true.</p>
         </section>
 
         <section class="games-grid" style="max-width:560px">

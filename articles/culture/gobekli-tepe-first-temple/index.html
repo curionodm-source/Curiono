@@ -16,28 +16,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('curOLO-theme');
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem('curOLO-theme'); } catch (e) { savedTheme = null; }
             const theme = savedTheme || 'dark'; // CurOLO opens dark by default; a saved choice wins
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
     <title>Göbekli Tepe: The Monument That Rewrote Human History - CurOLO</title>
     <meta name="robots" content="max-image-preview:large">
-    <meta name="description" content="Hunter-gatherers built these carved stone circles about 11,600 years ago, long before Stonehenge and the pyramids. Were they the world's first temple? That part is still debated.">
+    <meta name="description" content="Hunter-gatherers built these carved stone circles about 11,600 years ago, before Stonehenge and the pyramids. Were they the world's first temple? Still debated.">
     <link rel="canonical" href="https://cur-olo.xyz/articles/culture/gobekli-tepe-first-temple/">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Göbekli Tepe: The Monument That Rewrote Human History">
-    <meta property="og:description" content="Hunter-gatherers built these carved stone circles about 11,600 years ago, long before Stonehenge and the pyramids. Were they the world's first temple? That part is still debated.">
+    <meta property="og:description" content="Hunter-gatherers built these carved stone circles about 11,600 years ago, before Stonehenge and the pyramids. Were they the world's first temple? Still debated.">
     <meta property="og:url" content="https://cur-olo.xyz/articles/culture/gobekli-tepe-first-temple/">
     <meta property="og:image" content="https://cur-olo.xyz/articles/culture/gobekli-tepe-first-temple/cover.svg">
-    <link rel="stylesheet" href="../../../style.css?v=20261213-fotos">
+    <meta property="og:image:type" content="image/svg+xml">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="771">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../../../style.css?v=20261213-auditoria">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="icon" href="../../../logo/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../../../logo/logo.png">
     <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "Article", "headline": "Göbekli Tepe: The Monument That Rewrote Human History", "description": "Hunter-gatherers built these carved stone circles about 11,600 years ago, long before Stonehenge and the pyramids. Were they the world's first temple? That part is still debated.", "image": ["https://cur-olo.xyz/articles/culture/gobekli-tepe-first-temple/cover.svg"], "author": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/"}, "publisher": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/", "logo": {"@type": "ImageObject", "url": "https://cur-olo.xyz/logo/logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cur-olo.xyz/articles/culture/gobekli-tepe-first-temple/"}, "inLanguage": "en", "datePublished": "2026-10-18", "dateModified": "2026-12-13"}
+    {"@context": "https://schema.org", "@type": "Article", "headline": "Göbekli Tepe: The Monument That Rewrote Human History", "description": "Hunter-gatherers built these carved stone circles about 11,600 years ago, before Stonehenge and the pyramids. Were they the world's first temple? Still debated.", "image": ["https://cur-olo.xyz/articles/culture/gobekli-tepe-first-temple/cover.svg"], "author": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/"}, "publisher": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/", "logo": {"@type": "ImageObject", "url": "https://cur-olo.xyz/logo/logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cur-olo.xyz/articles/culture/gobekli-tepe-first-temple/"}, "inLanguage": "en", "datePublished": "2026-10-18", "dateModified": "2026-12-13"}
     </script>
 </head>
 <body>
@@ -119,22 +124,36 @@
                     <div class="article-related">
                         <h3 class="article-related-title">Related Reads</h3>
                         <div class="article-related-item">
-                            <div class="article-related-thumb"><img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/history/how-were-the-pyramids-really-built/cover-card.svg?v=20261213-dieta" alt="How Were the Pyramids Really Built?"></div>
-                            <div class="article-related-content"><span class="article-related-category">HISTORY</span>
-                            <a href="../../../articles/history/how-were-the-pyramids-really-built/" class="article-related-link">How Were the Pyramids Really Built?</a>
-                            <span class="related-credito">Photo: Ricardo Liberato, CC BY-SA 2.0</span></div>
+                            <div class="article-related-thumb">
+                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/history/how-were-the-pyramids-really-built/cover-card.svg?v=20261213-dieta" alt="How Were the Pyramids Really Built?">
+                            </div>
+                            <div class="article-related-content">
+                                <span class="article-related-category">HISTORY</span>
+                                <a href="../../../articles/history/how-were-the-pyramids-really-built/" class="article-related-link">How Were the Pyramids Really Built?</a>
+                            <span class="related-credito">Photo: Ricardo Liberato, CC BY-SA 2.0</span>
+                            </div>
                         </div>
+                        
                         <div class="article-related-item">
-                            <div class="article-related-thumb"><img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/history/the-lost-library-of-alexandria/cover-card.svg?v=20261213-dieta" alt="The Lost Library of Alexandria"></div>
-                            <div class="article-related-content"><span class="article-related-category">HISTORY</span>
-                            <a href="../../../articles/history/the-lost-library-of-alexandria/" class="article-related-link">The Lost Library of Alexandria</a>
-                            <span class="related-credito">Photo: Iris Fernandez, CC BY 2.0</span></div>
+                            <div class="article-related-thumb">
+                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/mysteries/easter-island-moai-mystery/cover-card.svg?v=20261213-dieta" alt="Easter Island: The Mystery of the &quot;Walking&quot; Moai">
+                            </div>
+                            <div class="article-related-content">
+                                <span class="article-related-category">MYSTERIES</span>
+                                <a href="../../../articles/mysteries/easter-island-moai-mystery/" class="article-related-link">Easter Island: The Mystery of the "Walking" Moai</a>
+                            <span class="related-credito">Photo: Docrgd, CC BY 4.0</span>
+                            </div>
                         </div>
+                        
                         <div class="article-related-item">
-                            <div class="article-related-thumb"><img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/history/the-real-story-of-the-spartans/cover-card.svg?v=20261213-dieta" alt="The Real Story of the Spartans"></div>
-                            <div class="article-related-content"><span class="article-related-category">HISTORY</span>
-                            <a href="../../../articles/history/the-real-story-of-the-spartans/" class="article-related-link">The Real Story of the Spartans</a>
-                            <span class="related-credito">Photo: Peulle, CC BY-SA 4.0</span></div>
+                            <div class="article-related-thumb">
+                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/curiosity-of-the-day/cover-card.svg?v=20261213-dieta" alt="Real photograph of the gold funerary mask of Tutankhamun in the museum">
+                            </div>
+                            <div class="article-related-content">
+                                <span class="article-related-category">HISTORY</span>
+                                <a href="../../../articles/curiosity-of-the-day/" class="article-related-link">Tutankhamun's Tomb: The Discovery That Stunned the World</a>
+                            <span class="related-credito">Photo: Thomas Clouet, CC BY 4.0</span>
+                            </div>
                         </div>
                     </div>
                 </aside>
@@ -163,12 +182,12 @@
     
 
     <!-- ===== ATIVAÇÃO DO DICIONÁRIO ===== -->
-    <script src="../../../js/dictionary-data.js?v=20261213-dicionario-limpo"></script>
-    <script src="../../../js/dictionary-engine.js?v=20261213-dicionario-limpo"></script>
+    <script src="../../../js/dictionary-data.js?v=20261213-auditoria"></script>
+    <script src="../../../js/dictionary-engine.js?v=20261213-auditoria"></script>
 
     <!-- ===== ATIVAÇÃO DO NOVO METODO DE ATUALIZAÇÃO CABEÇALHO DO ARTIGOS ===== -->
-    <script src="../../../js/article-header.js?v=20261213-fotos"></script>
-    <script src="../../../js/article-quiz.js?v=20261213-gobekli"></script>
+    <script src="../../../js/article-header.js?v=20261213-auditoria"></script>
+    <script src="../../../js/article-quiz.js?v=20261213-auditoria"></script>
 
     <script src="../../../js/reading-progress.js"></script>
 </body>

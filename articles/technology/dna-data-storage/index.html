@@ -14,7 +14,8 @@
     <meta charset="UTF-8">
     <script>
     (function() {
-        const savedTheme = localStorage.getItem('curOLO-theme');
+        let savedTheme = null;
+        try { savedTheme = localStorage.getItem('curOLO-theme'); } catch (e) { savedTheme = null; }
         const theme = savedTheme || 'dark'; // CurOLO opens dark by default; a saved choice wins
         document.documentElement.setAttribute('data-theme', theme);
     })();
@@ -29,8 +30,11 @@
     <meta property="og:description" content="Scientists have stored movies, books, and an operating system in synthetic DNA. The storage is incredibly dense and durable, but writing it is still slow and expensive.">
     <meta property="og:url" content="https://cur-olo.xyz/articles/technology/dna-data-storage/">
     <meta property="og:image" content="https://cur-olo.xyz/articles/technology/dna-data-storage/cover.svg">
+    <meta property="og:image:type" content="image/svg+xml">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="771">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="../../../style.css?v=20261213-fotos">
+    <link rel="stylesheet" href="../../../style.css?v=20261213-auditoria">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -119,22 +123,32 @@
                     <div class="article-related">
                         <h3 class="article-related-title">Related Reads</h3>
                         <div class="article-related-item">
+                            <div class="article-related-thumb">
+                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/technology/crispr-the-gene-revolution/cover-card.svg?v=20261213-dieta" alt="CRISPR: The Gene Revolution">
+                            </div>
+                            <div class="article-related-content">
+                                <span class="article-related-category">TECHNOLOGY</span>
+                                <a href="../../../articles/technology/crispr-the-gene-revolution/" class="article-related-link">CRISPR: The Gene Revolution</a>
+                            <span class="related-credito">Photo: Diane A. Reid, public domain</span>
+                            </div>
+                        </div>
+                        
+                        <div class="article-related-item">
+                            <div class="article-related-thumb">
+                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/culture/the-code-that-changed-humanity/cover-card.svg?v=20261213-dieta" alt="Real photograph of the Babylonian Map of the World, a cuneiform clay tablet">
+                            </div>
+                            <div class="article-related-content">
+                                <span class="article-related-category">CULTURE</span>
+                                <a href="../../../articles/culture/the-code-that-changed-humanity/" class="article-related-link">The Code That Changed Humanity</a>
+                            <span class="related-credito">Photo: Osama S. M. Amin, CC BY-SA 4.0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="article-related-item">
                             <div class="article-related-thumb"><img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/technology/living-brain-biocomputers/cover-card.svg?v=20261213-dieta" alt="Living Biocomputers: Human Brain Cells Grown on Microchips"></div>
                             <div class="article-related-content"><span class="article-related-category">TECHNOLOGY</span>
                             <a href="../../../articles/technology/living-brain-biocomputers/" class="article-related-link">Living Biocomputers: Human Brain Cells Grown on Microchips</a>
                             <span class="related-credito">Photo: ZEISS Microscopy, CC BY 2.0</span></div>
-                        </div>
-                        <div class="article-related-item">
-                            <div class="article-related-thumb"><img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/technology/crispr-the-gene-revolution/cover-card.svg?v=20261213-dieta" alt="CRISPR: The Gene Revolution"></div>
-                            <div class="article-related-content"><span class="article-related-category">TECHNOLOGY</span>
-                            <a href="../../../articles/technology/crispr-the-gene-revolution/" class="article-related-link">CRISPR: The Gene Revolution</a>
-                            <span class="related-credito">Photo: Diane A. Reid, public domain</span></div>
-                        </div>
-                        <div class="article-related-item">
-                            <div class="article-related-thumb"><img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/culture/the-code-that-changed-humanity/cover-card.svg?v=20261213-dieta" alt="The Code That Changed Humanity"></div>
-                            <div class="article-related-content"><span class="article-related-category">CULTURE</span>
-                            <a href="../../../articles/culture/the-code-that-changed-humanity/" class="article-related-link">The Code That Changed Humanity</a>
-                            <span class="related-credito">Photo: Osama S. M. Amin, CC BY-SA 4.0</span></div>
                         </div>
                     </div>
                 </aside>
@@ -161,12 +175,12 @@
     </footer>
 
     <!-- ===== ATIVAÇÃO DO DICIONÁRIO ===== -->
-    <script src="../../../js/dictionary-data.js?v=20261213-dicionario-limpo"></script>
-    <script src="../../../js/dictionary-engine.js?v=20261213-dicionario-limpo"></script>
+    <script src="../../../js/dictionary-data.js?v=20261213-auditoria"></script>
+    <script src="../../../js/dictionary-engine.js?v=20261213-auditoria"></script>
 
     <!-- ===== ATIVAÇÃO DO NOVO METODO DE ATUALIZAÇÃO CABEÇALHO DO ARTIGOS ===== -->
-    <script src="../../../js/article-header.js?v=20261213-fotos"></script>
-    <script src="../../../js/article-quiz.js?v=20261213-dna"></script>
+    <script src="../../../js/article-header.js?v=20261213-auditoria"></script>
+    <script src="../../../js/article-quiz.js?v=20261213-auditoria"></script>
 
      <!-- ===== ATIVAÇÃO Barra de progresso ===== -->
     <script src="../../../js/reading-progress.js"></script>

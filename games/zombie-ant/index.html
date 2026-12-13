@@ -15,14 +15,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>Zombie Ant — The Forager | CurOLO Mini Games</title>
     <meta name="robots" content="max-image-preview:large">
-    <meta name="description" content="Play Zombie Ant — The Forager: guide Lina the ant through the infected forest, gather food for the colony across 10 levels, hide under leaves, outsmart zombie patrols, and avoid the glowing spore zones. A CurOLO mini game.">
+    <meta name="description" content="Play Zombie Ant — The Forager: guide Lina through the infected forest, gather food across 10 levels, hide under leaves, and avoid the glowing spore zones.">
     <link rel="canonical" href="https://cur-olo.xyz/games/zombie-ant/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Zombie Ant — The Forager | CurOLO Mini Games">
-    <meta property="og:description" content="Play Zombie Ant — The Forager: guide Lina the ant through the infected forest, gather food for the colony across 10 levels, hide under leaves, outsmart zombie patrols, and avoid the glowing spore zones. A CurOLO mini game.">
+    <meta property="og:description" content="Play Zombie Ant — The Forager: guide Lina through the infected forest, gather food across 10 levels, hide under leaves, and avoid the glowing spore zones.">
     <meta property="og:url" content="https://cur-olo.xyz/games/zombie-ant/">
     <meta property="og:image" content="https://cur-olo.xyz/articles/nature/zombie-ants-fungus/cover.svg">
-    <link rel="stylesheet" href="../../style.css?v=20261213-fotos">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../../style.css?v=20261213-auditoria">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -30,7 +31,8 @@
     <link rel="apple-touch-icon" href="../../logo/logo.png">
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('curOLO-theme');
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem('curOLO-theme'); } catch (e) {}
             const theme = savedTheme || 'dark'; // CurOLO opens dark by default; a saved choice wins
             document.documentElement.setAttribute('data-theme', theme);
         })();
@@ -81,8 +83,9 @@
         </section>
 
         <section class="game-page-wrap">
-            <canvas id="zombieAntGame" class="game-canvas" width="800" height="560" aria-label="Zombie Ant mini game: move the ant, collect food, avoid the infected zones"></canvas>
-            <p class="game-howto">Drag to walk—or use the arrow keys / WASD and press Space to sprint. Carry food to the nest, hide under leaves or in tunnels, avoid spore trails, and tap ⛶ for full screen.</p>
+            <canvas id="zombieAntGame" class="game-canvas" width="800" height="560" tabindex="0" role="application" aria-label="Zombie Ant — The Forager mini game. Use the arrow keys or WASD to move Lina, Space to sprint, Enter to confirm, and P to pause. Gather food, carry it to the nest, and avoid the glowing spore zones."></canvas>
+            <p class="game-howto">Drag to walk—or click the game and use the arrow keys / WASD, pressing Space to sprint. Carry food to the nest, hide under leaves or in tunnels, avoid spore trails, and tap <span class="game-expand-icon" aria-hidden="true">⛶</span> to expand the game.</p>
+            <p class="games-intro">Your job is simple to say and hard to do: bring home enough food for the colony, level after level, without touching the fungus. Across 10 levels the forest grows more dangerous—new patrols, narrower paths, and wider spore zones—so hiding, sprinting, and choosing a safe route matter as much as speed. The game is inspired by the real <em>Ophiocordyceps</em> fungus in <a href="../../articles/nature/zombie-ants-fungus/">The Mind-Controlling Fungus: Nature's Real-Life Zombies</a>, which really does change an ant's behavior. Lina's adventure is a game; the fungus is not.</p>
             <p class="nota-ia" style="text-align:center">Game artwork is AI-generated.</p>
             <div class="game-links">
                 <a href="../">🎮 All mini games</a>
@@ -91,7 +94,7 @@
         </section>
     </main>
 
-    <script src="../../js/zombie-ant-game.js?v=20261213-controlos-esquerda" defer></script>
+    <script src="../../js/zombie-ant-game.js?v=20261213-auditoria" defer></script>
     <footer class="footer">
         <div class="footer-content">
             <div class="footer-left">

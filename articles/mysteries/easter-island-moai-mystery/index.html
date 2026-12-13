@@ -14,7 +14,8 @@
     <meta charset="UTF-8">
     <script>
     (function() {
-        const savedTheme = localStorage.getItem('curOLO-theme');
+        let savedTheme = null;
+        try { savedTheme = localStorage.getItem('curOLO-theme'); } catch (e) { savedTheme = null; }
         const theme = savedTheme || 'dark'; // CurOLO opens dark by default; a saved choice wins
         document.documentElement.setAttribute('data-theme', theme);
     })();
@@ -29,8 +30,11 @@
     <meta property="og:description" content="The giant statues were not simply dragged across the island. Their shape may have been designed so small teams could rock them forward, step by step.">
     <meta property="og:url" content="https://cur-olo.xyz/articles/mysteries/easter-island-moai-mystery/">
     <meta property="og:image" content="https://cur-olo.xyz/articles/mysteries/easter-island-moai-mystery/cover.svg">
+    <meta property="og:image:type" content="image/svg+xml">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="771">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="../../../style.css?v=20261213-fotos">
+    <link rel="stylesheet" href="../../../style.css?v=20261213-auditoria">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -72,7 +76,7 @@
             
             <div class="article-cover">
                 <img width="1200" height="771" fetchpriority="high" src="cover.svg?v=20261213-dieta" alt="Real photograph of restored moai standing in a row at Ahu Tongariki on Rapa Nui" class="article-cover-image">
-                <div class="article-caption">Real photograph: restored moai at Ahu Tongariki, Rapa Nui. Photo: Docrgd, Wikimedia Commons, CC BY.</div>
+                <div class="article-caption">Real photograph: restored moai at Ahu Tongariki, Rapa Nui. Photo: Docrgd, Wikimedia Commons, CC BY 4.0.</div>
             </div>
             <div class="article-grid">
                 <div class="article-main">
@@ -87,7 +91,7 @@
 <p>Most coastal moai stood on an <span class="term">ahu</span>, a ceremonial platform, with their backs to the sea. They faced inland, toward homes, gardens, and the community they watched over. Some wore a red stone cylinder on the head called a <span class="term">pukao</span>. Others once had eyes made from white coral, sometimes with a dark or red center. When the eyes were placed, the ancestor was no longer just stone. It could look over the people.</p>
 <div class="article-compare"><strong>Simple comparison:</strong> an ahu was a little like a stage, but a sacred one. The moai stood there so the ancestor remained present in daily life.</div>
 
-<figure class="article-figure"><img width="1200" height="771" src="ahu-nau-nau.svg?v=20261213-dieta" loading="lazy" alt="Moai with red pukao standing on Ahu Nau Nau at Anakena"><figcaption>Real photograph: moai with red pukao at Ahu Nau Nau, Anakena. Photo: Docrgd, Wikimedia Commons, CC BY.</figcaption></figure>
+<figure class="article-figure"><img width="1200" height="771" src="ahu-nau-nau.svg?v=20261213-dieta" loading="lazy" alt="Moai with red pukao standing on Ahu Nau Nau at Anakena"><figcaption>Real photograph: moai with red pukao at Ahu Nau Nau, Anakena. Photo: Docrgd, Wikimedia Commons, CC BY 4.0.</figcaption></figure>
 
 <h2 class="article-section-heading">Born in a Volcano</h2>
 <p>About 95 percent of known moai were carved at Rano Raraku, an extinct volcanic crater. Its rock is <span class="term">tuff</span>, compressed volcanic ash. Tuff is softer than many other stones, so carvers could shape it with hard basalt tools, but a finished moai was still extremely heavy.</p>
@@ -119,7 +123,7 @@
 <p>Today Rapa Nui National Park is a UNESCO World Heritage site, and Rapa Nui people are a living culture, not a mystery that vanished. The moai still raise questions, but the best answers now come from combining archaeology, physics, genetics, and the knowledge preserved by the islanders themselves.</p>
 <p>The statues may indeed have walked. The deeper lesson is that the people who made them understood balance: the balance of a stone on its base, of a community on a small island, and of memory standing watch over the living.</p>
 
-<h2 class="article-section-heading">Sources</h2><ol class="article-sources"><li><a href="https://whc.unesco.org/en/newproperties/meeting=19COM&mode=lis" target="_blank" rel="noopener noreferrer">UNESCO World Heritage Centre — Rapa Nui National Park</a></li><li><a href="https://doi.org/10.1016/j.jas.2025.106383" target="_blank" rel="noopener noreferrer">Lipo &amp; Hunt (2025) — The walking moai hypothesis, Journal of Archaeological Science</a></li><li><a href="https://doi.org/10.1126/sciadv.ado1459" target="_blank" rel="noopener noreferrer">Davis et al. (2024) — Rock gardens and population on Rapa Nui, Science Advances</a></li><li><a href="https://doi.org/10.1038/s41586-024-07881-4" target="_blank" rel="noopener noreferrer">Moreno-Mayar et al. (2024) — Ancient Rapanui genomes, Nature</a></li><li><a href="https://experts.arizona.edu/en/publications/the-walking-moai-hypothesis-archaeological-evidence-experimental-" target="_blank" rel="noopener noreferrer">University of Arizona — The walking moai hypothesis</a></li></ol>
+<h2 class="article-section-heading">Sources</h2><ol class="article-sources"><li><a href="https://whc.unesco.org/en/list/715/" target="_blank" rel="noopener noreferrer">UNESCO World Heritage Centre — Rapa Nui National Park</a></li><li><a href="https://doi.org/10.1016/j.jas.2025.106383" target="_blank" rel="noopener noreferrer">Lipo &amp; Hunt (2025) — The walking moai hypothesis, Journal of Archaeological Science</a></li><li><a href="https://doi.org/10.1126/sciadv.ado1459" target="_blank" rel="noopener noreferrer">Davis et al. (2024) — Rock gardens and population on Rapa Nui, Science Advances</a></li><li><a href="https://doi.org/10.1038/s41586-024-07881-4" target="_blank" rel="noopener noreferrer">Moreno-Mayar et al. (2024) — Ancient Rapanui genomes, Nature</a></li><li><a href="https://experts.arizona.edu/en/publications/the-walking-moai-hypothesis-archaeological-evidence-experimental-" target="_blank" rel="noopener noreferrer">University of Arizona — The walking moai hypothesis</a></li></ol>
                     </div>
                 </div>
                 
@@ -127,22 +131,36 @@
                     <div class="article-related">
                         <h3 class="article-related-title">Related Reads</h3>
                         <div class="article-related-item">
-                            <div class="article-related-thumb"><img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/history/how-were-the-pyramids-really-built/cover-card.svg?v=20261213-dieta" alt="How Were the Pyramids Really Built?"></div>
-                            <div class="article-related-content"><span class="article-related-category">HISTORY</span>
-                            <a href="../../../articles/history/how-were-the-pyramids-really-built/" class="article-related-link">How Were the Pyramids Really Built?</a>
-                            <span class="related-credito">Photo: Ricardo Liberato, CC BY-SA 2.0</span></div>
+                            <div class="article-related-thumb">
+                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/culture/gobekli-tepe-first-temple/cover-card.svg?v=20261213-dieta" alt="Göbekli Tepe: The Monument That Rewrote Human History">
+                            </div>
+                            <div class="article-related-content">
+                                <span class="article-related-category">CULTURE</span>
+                                <a href="../../../articles/culture/gobekli-tepe-first-temple/" class="article-related-link">Göbekli Tepe: The Monument That Rewrote Human History</a>
+                            <span class="related-credito">Photo: Teomancimit, CC BY-SA 3.0</span>
+                            </div>
                         </div>
+                        
                         <div class="article-related-item">
-                            <div class="article-related-thumb"><img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/history/the-lost-library-of-alexandria/cover-card.svg?v=20261213-dieta" alt="The Lost Library of Alexandria"></div>
-                            <div class="article-related-content"><span class="article-related-category">HISTORY</span>
-                            <a href="../../../articles/history/the-lost-library-of-alexandria/" class="article-related-link">The Lost Library of Alexandria</a>
-                            <span class="related-credito">Photo: Iris Fernandez, CC BY 2.0</span></div>
+                            <div class="article-related-thumb">
+                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/history/machu-picchu-lost-city-of-the-incas/cover-card.svg?v=20261213-dieta" alt="Machu Picchu: Lost City of the Incas">
+                            </div>
+                            <div class="article-related-content">
+                                <span class="article-related-category">HISTORY</span>
+                                <a href="../../../articles/history/machu-picchu-lost-city-of-the-incas/" class="article-related-link">Machu Picchu: Lost City of the Incas</a>
+                            <span class="related-credito">Photo: Diego Delso, CC BY-SA 4.0</span>
+                            </div>
                         </div>
+                        
                         <div class="article-related-item">
-                            <div class="article-related-thumb"><img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/history/machu-picchu-lost-city-of-the-incas/cover-card.svg?v=20261213-dieta" alt="Machu Picchu: Lost City of the Incas"></div>
-                            <div class="article-related-content"><span class="article-related-category">HISTORY</span>
-                            <a href="../../../articles/history/machu-picchu-lost-city-of-the-incas/" class="article-related-link">Machu Picchu: Lost City of the Incas</a>
-                            <span class="related-credito">Photo: Diego Delso, CC BY-SA 4.0</span></div>
+                            <div class="article-related-thumb">
+                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/history/the-hidden-world-beneath-the-pyramid-of-the-sun/cover-card.svg?v=20261213-dieta" alt="The Pyramid of the Sun at Teotihuacan, Mexico">
+                            </div>
+                            <div class="article-related-content">
+                                <span class="article-related-category">HISTORY</span>
+                                <a href="../../../articles/history/the-hidden-world-beneath-the-pyramid-of-the-sun/" class="article-related-link">Beneath the Pyramid of the Sun: The Hidden Tunnel of Teotihuacan</a>
+                            <span class="related-credito">Photo: Daniel Case, CC BY-SA 3.0</span>
+                            </div>
                         </div>
                     </div>
                 </aside>
@@ -169,12 +187,12 @@
     </footer>
 
     <!-- ===== ATIVAÇÃO DO DICIONÁRIO ===== -->
-    <script src="../../../js/dictionary-data.js?v=20261213-dicionario-limpo"></script>
-    <script src="../../../js/dictionary-engine.js?v=20261213-dicionario-limpo"></script>
+    <script src="../../../js/dictionary-data.js?v=20261213-auditoria"></script>
+    <script src="../../../js/dictionary-engine.js?v=20261213-auditoria"></script>
 
     <!-- ===== ATIVAÇÃO DO NOVO METODO DE ATUALIZAÇÃO CABEÇALHO DO ARTIGOS ===== -->
-    <script src="../../../js/article-header.js?v=20261213-fotos"></script>
-    <script src="../../../js/article-quiz.js?v=20261213-easter"></script>
+    <script src="../../../js/article-header.js?v=20261213-auditoria"></script>
+    <script src="../../../js/article-quiz.js?v=20261213-auditoria"></script>
 
      <!-- ===== ATIVAÇÃO Barra de progresso ===== -->
     <script src="../../../js/reading-progress.js"></script>

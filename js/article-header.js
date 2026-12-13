@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <!-- CONTAINER ESQUERDO: Logo -> Barrinha -> Casinha -->
                 <div class="article-header-left">
                     <a href="${prefix}" class="article-logo-small">
-                        <img src="${prefix}logo/logo.png" alt="CurOLO Logo">
+                        <img src="${prefix}logo/logo.svg?v=20261213-dieta" width="29" height="28" alt="">
                         <span class="article-logo-small-text">CurOLO</span>
                     </a>
                     
@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (metaContainer && !metaContainer.querySelector('.article-share-container')) {
         const shareHtml = `
             <div class="article-share-container" style="position: relative; display: inline-block; margin-left: auto;">
-                <button class="share-main-btn" id="shareMainBtn" style="display: inline-flex; align-items: center; gap: 8px; background-color: var(--color-text); color: var(--color-bg); border: none; padding: 8px 16px; border-radius: 999px; font-family: var(--font-sans); font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity 0.2s;">
+                <button class="share-main-btn" id="shareMainBtn" aria-haspopup="true" aria-expanded="false" aria-controls="sharePopupModal" style="display: inline-flex; align-items: center; gap: 8px; background-color: var(--color-text); color: var(--color-bg); border: none; padding: 8px 16px; border-radius: 999px; font-family: var(--font-sans); font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity 0.2s;">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
                     Share
                 </button>
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             <span style="width: 32px; height: 32px; border-radius: 50%; background: rgba(37, 211, 102, 0.1); display: flex; align-items: center; justify-content: center; color: #25D366;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></span>
                             WhatsApp
                         </a>
-                        <a href="#" onclick="navigator.clipboard.writeText(window.location.href); alert('Link copied to clipboard!'); return false;" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--color-text); font-size: 14px; font-weight: 500;">
+                        <a href="#" id="shareCopyLink" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--color-text); font-size: 14px; font-weight: 500;">
                             <span style="width: 32px; height: 32px; border-radius: 50%; background: rgba(100, 100, 100, 0.1); display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span>
                             Copy link
                         </a>
@@ -104,20 +104,35 @@ document.addEventListener('DOMContentLoaded', function() {
         const shareBtn = document.getElementById('shareMainBtn');
         const shareModal = document.getElementById('sharePopupModal');
 
+        function setShareOpen(open) {
+            shareModal.style.display = open ? 'block' : 'none';
+            shareBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
         shareBtn.addEventListener('click', function(e) {
             e.stopPropagation();
-            const isOpen = shareModal.style.display === 'block';
-            shareModal.style.display = isOpen ? 'none' : 'block';
+            setShareOpen(shareModal.style.display !== 'block');
         });
 
         document.addEventListener('click', function(e) {
             if (!shareModal.contains(e.target) && e.target !== shareBtn) {
-                shareModal.style.display = 'none';
+                setShareOpen(false);
             }
         });
 
         document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') shareModal.style.display = 'none';
+            if (e.key === 'Escape') setShareOpen(false);
+        });
+
+        // Copiar o link: só anunciar sucesso se a cópia acontecer mesmo.
+        document.getElementById('shareCopyLink').addEventListener('click', async function(e) {
+            e.preventDefault();
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                alert('Link copied to clipboard!');
+            } catch (err) {
+                alert('Could not copy automatically. Please copy the link from the address bar.');
+            }
         });
     }
 
@@ -167,6 +182,9 @@ document.addEventListener('DOMContentLoaded', function() {
             thumb: `<img src="/games/zombie-ant/cover.svg?v=20261213-capa2" alt="Zombie Ant — The Forager cover artwork (AI-generated)" loading="lazy" style="width:100%;height:100%;display:block;object-fit:cover">`
         }
     ];
+    // Selo visível sobre a capa (a miniatura é position:relative no CSS);
+    // estilo inline para ser legível nos dois temas, sem depender de CSS novo.
+    const aiBadge = `<span style="position:absolute;left:6px;bottom:6px;z-index:3;padding:2px 7px;border-radius:999px;background:rgba(3,19,33,.72);color:#fff;font-family:var(--font-sans);font-size:9px;font-weight:600;line-height:1.5;letter-spacing:.02em;white-space:nowrap;pointer-events:none">AI illustration</span>`;
     const articleBody = document.querySelector('.article-body');
     if (articleBody && !document.querySelector('.game-suggestion')) {
         const matchedGame = miniGames.find(function(game) {
@@ -176,7 +194,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (matchedGame) {
             suggestionHtml = `
             <aside class="game-suggestion">
-                <div class="game-suggestion-thumb">${matchedGame.thumb}</div>
+                <div class="game-suggestion-thumb">${matchedGame.thumb}${aiBadge}</div>
                 <div class="game-suggestion-text">
                     <p class="game-suggestion-label">🎮 Play the mini game</p>
                     <h3>${matchedGame.name}</h3>
@@ -188,7 +206,7 @@ document.addEventListener('DOMContentLoaded', function() {
         } else {
             suggestionHtml = `
             <aside class="game-suggestion generic">
-                <div class="game-suggestion-thumb"><img src="/games/zombie-ant/cover.svg?v=20261213-capa2" alt="Zombie Ant — The Forager cover artwork (AI-generated)" loading="lazy" style="width:100%;height:100%;display:block;object-fit:cover"></div>
+                <div class="game-suggestion-thumb"><img src="/games/zombie-ant/cover.svg?v=20261213-capa2" alt="Zombie Ant — The Forager cover artwork (AI-generated)" loading="lazy" style="width:100%;height:100%;display:block;object-fit:cover">${aiBadge}</div>
                 <div class="game-suggestion-text">
                     <p class="game-suggestion-label">🎮 CurOLO Mini Games</p>
                     <h3>Take a Playful Break</h3>

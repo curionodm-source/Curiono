@@ -1051,6 +1051,7 @@
     }
     canvas.addEventListener('pointerdown', function (e) {
         e.preventDefault();
+        try { canvas.focus({ preventScroll: true }); } catch (err) { canvas.focus(); }
         var p = toGame(e);
         var internalControls = !(expanded && touchUI);
         var sprintBtn = sprintBtnPos();
@@ -1096,11 +1097,23 @@
     canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     canvas.addEventListener('pointercancel', endPointer);
     window.addEventListener('keydown', function (e) {
-        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].indexOf(e.key) >= 0) e.preventDefault();
-        keys[e.key.toLowerCase()] = true;
+        // The page keeps its keyboard: when focus is on a link, button, or
+        // field outside the canvas, Space/Enter/arrows belong to that
+        // control, not to the game.
+        var focused = document.activeElement;
+        var canvasFocused = focused === canvas;
+        if (!canvasFocused && focused && focused !== document.body &&
+            (focused.isContentEditable ||
+             ['A', 'BUTTON', 'INPUT', 'SELECT', 'TEXTAREA'].indexOf(focused.tagName) >= 0)) return;
+        var gameActive = state === 'playing' || state === 'countdown' || state === 'banner';
+        // Only swallow scrolling keys while actually playing or when the
+        // canvas itself has focus; in menus the page can still scroll.
+        if ((gameActive || canvasFocused) &&
+            ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].indexOf(e.key) >= 0) e.preventDefault();
+        if (gameActive || canvasFocused) keys[e.key.toLowerCase()] = true;
         if (e.repeat) return;
         if (e.key === ' ' && state === 'playing') trySprint();
-        else if (e.key === ' ' || e.key === 'Enter') handleTap(W / 2, H / 2, true);
+        else if ((e.key === ' ' || e.key === 'Enter') && (canvasFocused || gameActive)) handleTap(W / 2, H / 2, true);
         if (e.key.toLowerCase() === 'p' || e.key === 'Escape') togglePause();
         if (e.key === 'Shift') trySprint();
     });

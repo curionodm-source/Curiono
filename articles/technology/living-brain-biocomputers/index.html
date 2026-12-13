@@ -15,7 +15,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('curOLO-theme');
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem('curOLO-theme'); } catch (e) { savedTheme = null; }
             const theme = savedTheme || 'dark'; // CurOLO opens dark by default; a saved choice wins
             document.documentElement.setAttribute('data-theme', theme);
         })();
@@ -29,15 +30,18 @@
     <meta property="og:description" content="Neurons in a dish learned a simple game. That does not make them a brain—but it changes computing.">
     <meta property="og:url" content="https://cur-olo.xyz/articles/technology/living-brain-biocomputers/">
     <meta property="og:image" content="https://cur-olo.xyz/articles/technology/living-brain-biocomputers/cover.svg?v=20261213-fotos">
+    <meta property="og:image:type" content="image/svg+xml">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="771">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="../../../style.css?v=20261213-fotos">
+    <link rel="stylesheet" href="../../../style.css?v=20261213-auditoria">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="icon" href="../../../logo/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../../../logo/logo.png">
     <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "Article", "headline": "Living Biocomputers: Human Brain Cells Grown on Microchips", "description": "Scientists have merged living human neurons with silicon microchips to create processors that can learn, adapt, and play video games in real time.", "image": ["https://cur-olo.xyz/articles/technology/living-brain-biocomputers/cover.svg?v=20261213-fotos"], "author": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/"}, "publisher": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/", "logo": {"@type": "ImageObject", "url": "https://cur-olo.xyz/logo/logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cur-olo.xyz/articles/technology/living-brain-biocomputers/"}, "inLanguage": "en", "datePublished": "2026-10-24", "dateModified": "2026-12-13"}
+    {"@context": "https://schema.org", "@type": "Article", "headline": "Living Biocomputers: Human Brain Cells Grown on Microchips", "description": "Neurons in a dish learned a simple game. That does not make them a brain—but it changes computing.", "image": ["https://cur-olo.xyz/articles/technology/living-brain-biocomputers/cover.svg?v=20261213-fotos"], "author": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/"}, "publisher": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/", "logo": {"@type": "ImageObject", "url": "https://cur-olo.xyz/logo/logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cur-olo.xyz/articles/technology/living-brain-biocomputers/"}, "inLanguage": "en", "datePublished": "2026-10-24", "dateModified": "2026-12-13"}
     </script>
 </head>
 <body>
@@ -99,24 +103,20 @@
                         
                         <div class="article-related-item">
                             <div class="article-related-thumb">
-                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/nature/tardigrades-nature-survivors/cover-card.svg?v=20261213-dieta" alt="Tardigrades: Nature's Ultimate Survivors">
+                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/technology/dna-data-storage/cover-card.svg?v=20261213-dieta" alt="DNA Data Storage: A Tiny Archive That Could Last for Centuries">
                             </div>
                             <div class="article-related-content">
-                                <span class="article-related-category">NATURE</span>
-                                <a href="../../../articles/nature/tardigrades-nature-survivors/" class="article-related-link">Tardigrades: Nature's Ultimate Survivors</a>
-                            <span class="related-credito">Image: Schokraie et al., CC BY 2.5</span>
+                                <span class="article-related-category">TECHNOLOGY</span>
+                                <a href="../../../articles/technology/dna-data-storage/" class="article-related-link">DNA Data Storage: A Tiny Archive That Could Last for Centuries</a>
+                            <span class="related-credito">Photo: Konrad Förstner, CC0</span>
                             </div>
                         </div>
                         
                         <div class="article-related-item">
-                            <div class="article-related-thumb">
-                                <img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/science/why-earth-is-the-only-known-planet-with-life/cover-card.svg?v=20261213-dieta" alt="Why Earth Is the Only Known Planet with Life">
-                            </div>
-                            <div class="article-related-content">
-                                <span class="article-related-category">SCIENCE</span>
-                                <a href="../../../articles/science/why-earth-is-the-only-known-planet-with-life/" class="article-related-link">Why Earth Is the Only Known Planet with Life</a>
-                            <span class="related-credito">Photo: NASA, public domain</span>
-                            </div>
+                            <div class="article-related-thumb"><img width="640" height="411" loading="lazy" decoding="async" src="../../../articles/nature/zombie-ants-fungus/cover-card.svg?v=20261213-dieta" alt="The Mind-Controlling Fungus: Nature's Real-Life Zombies"></div>
+                            <div class="article-related-content"><span class="article-related-category">NATURE</span>
+                            <a href="../../../articles/nature/zombie-ants-fungus/" class="article-related-link">The Mind-Controlling Fungus: Nature's Real-Life Zombies</a>
+                            <span class="related-credito">Photo: Hughes and Pontoppidan, CC BY 2.5</span></div>
                         </div>
                     </div>
                 </aside>
@@ -145,12 +145,12 @@
     
 
     <!-- ===== ATIVAÇÃO DO DICIONÁRIO ===== -->
-    <script src="../../../js/dictionary-data.js?v=20261213-dicionario-limpo"></script>
-    <script src="../../../js/dictionary-engine.js?v=20261213-dicionario-limpo"></script>
+    <script src="../../../js/dictionary-data.js?v=20261213-auditoria"></script>
+    <script src="../../../js/dictionary-engine.js?v=20261213-auditoria"></script>
 
     <!-- ===== ATIVAÇÃO DO NOVO METODO DE ATUALIZAÇÃO CABEÇALHO DO ARTIGOS ===== -->
-    <script src="../../../js/article-header.js?v=20261213-fotos"></script>
-    <script src="../../../js/article-quiz.js?v=20261213-biocomputadores"></script>
+    <script src="../../../js/article-header.js?v=20261213-auditoria"></script>
+    <script src="../../../js/article-quiz.js?v=20261213-auditoria"></script>
 
     <script src="../../../js/reading-progress.js"></script>
 </body>
