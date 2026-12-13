@@ -94,39 +94,9 @@
   {"q":"Who guided Hiram Bingham to Machu Picchu in 1911?","opts":["A Spanish official","Pachacuti","Local farmer Melchor Arteaga","A Yale professor"],"ok":2,"feed":"Local farmer Melchor Arteaga guided Bingham to the ruins."}
  ],
  "history/the-hidden-world-beneath-the-pyramid-of-the-sun": [
-  {
-   "q": "What did archaeologists find beneath the Pyramid of the Sun?",
-   "opts": [
-    "A natural cave with an inscription explaining it",
-    "An approximately 103-meter tunnel leading toward a four-lobed chamber",
-    "A treasure chamber built by the Aztecs",
-    "A second pyramid of the same size"
-   ],
-   "ok": 1,
-   "feed": "A subterranean passage extends for approximately 103 meters beneath the pyramid, with a distinctive four-lobed chamber."
-  },
-  {
-   "q": "Why is the chamber's exact meaning still uncertain?",
-   "opts": [
-    "No one has entered the tunnel",
-    "The chamber was built in the twentieth century",
-    "INAH has forbidden all research there",
-    "No surviving inscription explains it in the builders' own words"
-   ],
-   "ok": 3,
-   "feed": "There is no surviving inscription beneath the pyramid telling us, in the builders' own words, what the chamber represented."
-  },
-  {
-   "q": "What did Rebecca Sload argue about the radiocarbon dates?",
-   "opts": [
-    "They might reflect later ritual activity or modification, not the pyramid's first construction",
-    "They prove the Aztecs built the pyramid",
-    "They show the tunnel is a natural cave",
-    "They date the pyramid to the first century BCE with certainty"
-   ],
-   "ok": 0,
-   "feed": "Sload argued the dates could reflect ritual activity, cave use, termination, or modification rather than initial construction."
-  }
+  {"q":"What was found beneath the Pyramid of the Sun in 1971?","opts":["A treasure room full of gold","A passage about 103 meters long ending in four chambers","A second, identical pyramid","An inscription explaining the ritual"],"ok":1,"feed":"The passage runs toward the pyramid's center and ends in a four-lobed space."},
+  {"q":"Why is the chambers' exact purpose still uncertain?","opts":["No one has ever entered them","The Aztecs destroyed all the records","No surviving inscription explains them in the builders' own words","They were built in 1971"],"ok":2,"feed":"The ritual role is a strong hypothesis, not a translated message."},
+  {"q":"Where were the liquid mercury pools found?","opts":["Under the Pyramid of the Sun","Under the Temple of the Feathered Serpent","Inside the Pyramid of the Moon's staircase","In the Avenue of the Dead"],"ok":1,"feed":"The mercury belongs to Sergio Gómez Chávez's Tlalocan Project tunnel, a different discovery."}
  ],
  "history/the-lost-library-of-alexandria": [
   {"q":"What best describes the library's end?","opts":["One fire destroyed everything","It faded through politics, war, neglect, and decay","It was moved to Rome","It sank into the sea"],"ok":1,"feed":"No single fire explains it. The library faded over centuries through purges, wars, shrinking support, and decay."},
