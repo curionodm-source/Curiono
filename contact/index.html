@@ -24,7 +24,7 @@
     <meta property="og:url" content="https://cur-olo.xyz/contact/">
     <meta property="og:image" content="https://cur-olo.xyz/logo/logo.png">
     <meta name="twitter:card" content="summary">
-    <link rel="stylesheet" href="../style.css?v=20261213-icones-b2">
+    <link rel="stylesheet" href="../style.css?v=20261213-icones-b3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -79,10 +79,10 @@
                 <h2 class="contact-h2">What Is It About?</h2>
                 <p>Pick a topic and your email starts with the subject already filled in:</p>
                 <div class="contact-topics">
-                    <a class="contact-topic" href="mailto:cur.olo.dm@gmail.com?subject=Correction%20to%20an%20article"><strong>✏️ A Correction</strong><span>Spotted an error? Tell us which article—a link helps.</span></a>
-                    <a class="contact-topic" href="mailto:cur.olo.dm@gmail.com?subject=Article%20idea"><strong>💡 An Article Idea</strong><span>A topic you would love CurOLO to explore next.</span></a>
-                    <a class="contact-topic" href="mailto:cur.olo.dm@gmail.com?subject=Something%20is%20not%20working"><strong>🛠️ Something Broken</strong><span>A page, button, or game that misbehaves.</span></a>
-                    <a class="contact-topic" href="mailto:cur.olo.dm@gmail.com?subject=Privacy%20question"><strong>🔒 A Privacy Question</strong><span>Anything about your data or our Privacy Policy.</span></a>
+                    <a class="contact-topic" href="mailto:cur.olo.dm@gmail.com?subject=Correction%20to%20an%20article"><strong><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg>A Correction</strong><span>Spotted an error? Tell us which article—a link helps.</span></a>
+                    <a class="contact-topic" href="mailto:cur.olo.dm@gmail.com?subject=Article%20idea"><strong><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>An Article Idea</strong><span>A topic you would love CurOLO to explore next.</span></a>
+                    <a class="contact-topic" href="mailto:cur.olo.dm@gmail.com?subject=Something%20is%20not%20working"><strong><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg>Something Broken</strong><span>A page, button, or game that misbehaves.</span></a>
+                    <a class="contact-topic" href="mailto:cur.olo.dm@gmail.com?subject=Privacy%20question"><strong><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>A Privacy Question</strong><span>Anything about your data or our Privacy Policy.</span></a>
                 </div>
                 <p class="contact-privacy">Please do not send sensitive personal information. What you write is used only to read and answer your message—see our <a href="../privacy-policy/">Privacy Policy</a>.</p>
                 <p class="contact-sign">CurOLO<br><span>Explore. Discover. Understand.</span></p>
@@ -100,12 +100,16 @@
                 <p class="footer-tagline">Explore. Discover. Understand.</p>
             </div>
             <div class="footer-right">
-                <a href="../about/" class="footer-link">About</a>
-                <a href="../games/" class="footer-link">🎮 Games</a>
-                <a href="../saved/" class="footer-link">🔖 Saved</a>
-                <a href="../privacy-policy/" class="footer-link">Privacy Policy</a>
-                <a href="../Terms%20of%20Use/curiono-terms-of-use.html" class="footer-link">Terms of Use</a>
-                <a href="../contact/" class="footer-link" aria-current="page">Contact</a>
+                <nav class="footer-explore" aria-label="Explore CurOLO">
+                    <a href="../games/" class="footer-explore-link"><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v2.5a3 3 0 0 1-5.2 2L15 15.5H9L7.2 17.5A3 3 0 0 1 2 15.5V13a4 4 0 0 1 4-4z"/><path d="M6.5 12h3M8 10.5v3"/><path d="M15.5 11h.01M18 13.5h.01"/></svg>Games</a>
+                    <a href="../saved/" class="footer-explore-link"><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>Saved</a>
+                </nav>
+                <nav class="footer-policy" aria-label="About and policies">
+                    <a href="../about/" class="footer-link">About</a>
+                    <a href="../privacy-policy/" class="footer-link">Privacy Policy</a>
+                    <a href="../Terms%20of%20Use/curiono-terms-of-use.html" class="footer-link">Terms of Use</a>
+                    <a href="../contact/" class="footer-link" aria-current="page">Contact</a>
+                </nav>
             </div>
         </div>
     </footer>
@@ -138,6 +142,6 @@
         });
     })();
     </script>
-    <script src="../js/curolo-icons-b.js?v=20261213-icones-b2"></script>
+    <script src="../js/curolo-icons-b.js?v=20261213-icones-b3"></script>
 </body>
 </html>

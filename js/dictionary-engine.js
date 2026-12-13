@@ -173,8 +173,8 @@ function getCurrentLang() {
 }
 
 const uiTexts = {
-    en: { listenWord: "🔊 Hear the word", listenText: "🔊 Hear the text", readMore: "📖 Read more about", close: "Close", compare: "Think of it like this:", definitionOf: "Definition of" },
-    pt: { listenWord: "🔊 Ouvir palavra", listenText: "🔊 Ouvir texto", readMore: "📖 Ler mais sobre", close: "Fechar", compare: "Pensa nisto como:", definitionOf: "Definição de" }
+    en: { listenWord: "Hear the word", listenText: "Hear the text", readMore: "Read more about", close: "Close", compare: "Think of it like this:", definitionOf: "Definition of" },
+    pt: { listenWord: "Ouvir palavra", listenText: "Ouvir texto", readMore: "Ler mais sobre", close: "Fechar", compare: "Pensa nisto como:", definitionOf: "Definição de" }
 };
 
 function dictionarySlug(articleBody) {
@@ -296,6 +296,7 @@ function initDictionary() {
         if (!currentTerm || !popup.classList.contains('is-active')) return;
 
         const MARGIN = 12; // margem de segurança até às bordas do ecrã
+        const BOTTOM_MARGIN = 28; // fundo: barra do browser + progresso de leitura
         const GAP = 12;    // distância entre a palavra e o pop-up
         const rect = currentTerm.getBoundingClientRect();
         const vw = window.innerWidth;
@@ -325,7 +326,7 @@ function initDictionary() {
 
         // Vertical: acima se couber (comportamento original), senão abaixo
         const spaceAbove = rect.top - GAP - topLimit;
-        const spaceBelow = vh - MARGIN - GAP - rect.bottom;
+        const spaceBelow = vh - BOTTOM_MARGIN - GAP - rect.bottom;
         let topVp;
         if (popupHeight <= spaceAbove) {
             topVp = rect.top - GAP - popupHeight;
@@ -343,8 +344,16 @@ function initDictionary() {
                 : rect.bottom + GAP;
         }
 
+        // Altura nunca maior do que o ecrã visível: scroll interno e
+        // margem inferior segura, para a última linha nunca ficar cortada.
+        const maxH = vh - topLimit - BOTTOM_MARGIN;
+        if (popupHeight > maxH) {
+            popup.style.maxHeight = Math.max(160, maxH) + 'px';
+            popup.style.overflowY = 'auto';
+            popupHeight = popup.offsetHeight;
+        }
         // Clamp final: nunca fora do ecrã (nem atrás do cabeçalho fixo)
-        topVp = Math.max(topLimit, Math.min(topVp, vh - MARGIN - popupHeight));
+        topVp = Math.max(topLimit, Math.min(topVp, vh - BOTTOM_MARGIN - popupHeight));
 
         popup.style.top = (topVp + window.scrollY) + 'px';
         popup.style.left = (leftVp + window.scrollX) + 'px';
@@ -370,8 +379,8 @@ function initDictionary() {
                     <button class="dict-close-btn" title="${ui.close}" aria-label="${ui.close}">×</button>
                 </div>
                 <div class="dict-actions-row">
-                    <button class="dict-audio-btn" data-audio="word" data-key="${key}">${ui.listenWord}</button>
-                    <button class="dict-audio-btn" data-audio="text" data-key="${key}">${ui.listenText}</button>
+                    <button class="dict-audio-btn" data-audio="word" data-key="${key}"><svg class=\"curolo-inline-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13\"/></svg>${ui.listenWord}</button>
+                    <button class="dict-audio-btn" data-audio="text" data-key="${key}"><svg class=\"curolo-inline-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13\"/></svg>${ui.listenText}</button>
                 </div>
                 <div class="dict-phonetic">${data.phonetic}</div>
                 <div class="dict-pos">${data.pos}</div>
@@ -379,7 +388,7 @@ function initDictionary() {
                 ${data.compare ? `<p class="dict-compare" style="border-left:3px solid #64ffda;padding-left:.6rem;margin:.6rem 0;font-style:italic;opacity:.92"><strong style="font-style:normal">${ui.compare}</strong> ${data.compare}</p>` : ''}
                 <div class="dict-more-container">
                     <button class="dict-more-toggle">
-                        <span>${ui.readMore} ${key}</span>
+                        <span><svg class=\"curolo-inline-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z\"/><path d=\"M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z\"/></svg>${ui.readMore} ${key}</span>
                         <span>▼</span>
                     </button>
                     <div class="dict-more-content">${data.extendedText}</div>

@@ -23,7 +23,7 @@
     <meta property="og:url" content="https://cur-olo.xyz/games/zombie-ant/">
     <meta property="og:image" content="https://cur-olo.xyz/articles/nature/zombie-ants-fungus/cover.svg">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="../../style.css?v=20261213-icones-b2">
+    <link rel="stylesheet" href="../../style.css?v=20261213-icones-b3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -84,12 +84,12 @@
 
         <section class="game-page-wrap">
             <canvas id="zombieAntGame" class="game-canvas" width="800" height="560" tabindex="0" role="application" aria-label="Zombie Ant — The Forager mini game. Use the arrow keys or WASD to move Lina, Space to sprint, Enter to confirm, and P to pause. Gather food, carry it to the nest, and avoid the glowing spore zones."></canvas>
-            <p class="game-howto">Drag to walk—or click the game and use the arrow keys / WASD, pressing Space to sprint. Carry food to the nest, hide under leaves or in tunnels, avoid spore trails, and tap <span class="game-expand-icon" aria-hidden="true">⛶</span> to expand the game.</p>
+            <p class="game-howto">Drag to walk—or click the game and use the arrow keys / WASD, pressing Space to sprint. Carry food to the nest, hide under leaves or in tunnels, avoid spore trails, and tap <span class="game-expand-icon" aria-hidden="true"><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span> to expand the game.</p>
             <p class="games-intro">Your job is simple to say and hard to do: bring home enough food for the colony, level after level, without touching the fungus. Across 10 levels the forest grows more dangerous—new patrols, narrower paths, and wider spore zones—so hiding, sprinting, and choosing a safe route matter as much as speed. The game is inspired by the real <em>Ophiocordyceps</em> fungus in <a href="../../articles/nature/zombie-ants-fungus/">The Mind-Controlling Fungus: Nature's Real-Life Zombies</a>, which really does change an ant's behavior. Lina's adventure is a game; the fungus is not.</p>
             <p class="nota-ia" style="text-align:center">Game artwork is AI-generated.</p>
             <div class="game-links">
-                <a href="../">🎮 All mini games</a>
-                <a href="../../articles/nature/zombie-ants-fungus/">📖 Read the story</a>
+                <a href="../"><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v2.5a3 3 0 0 1-5.2 2L15 15.5H9L7.2 17.5A3 3 0 0 1 2 15.5V13a4 4 0 0 1 4-4z"/><path d="M6.5 12h3M8 10.5v3"/><path d="M15.5 11h.01M18 13.5h.01"/></svg>All mini games</a>
+                <a href="../../articles/nature/zombie-ants-fungus/"><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>Read the story</a>
             </div>
         </section>
     </main>
@@ -104,15 +104,19 @@
                 <p class="footer-tagline">Explore. Discover. Understand.</p>
             </div>
             <div class="footer-right">
-                <a href="../../about/" class="footer-link">About</a>
-                <a href="../../games/" class="footer-link">🎮 Games</a>
-                <a href="../../saved/" class="footer-link">🔖 Saved</a>
-                <a href="../../privacy-policy/" class="footer-link">Privacy Policy</a>
-                <a href="../../Terms of Use/curiono-terms-of-use.html" class="footer-link">Terms of Use</a>
-                <a href="../../contact/" class="footer-link">Contact</a>
+                <nav class="footer-explore" aria-label="Explore CurOLO">
+                    <a href="../../games/" class="footer-explore-link"><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v2.5a3 3 0 0 1-5.2 2L15 15.5H9L7.2 17.5A3 3 0 0 1 2 15.5V13a4 4 0 0 1 4-4z"/><path d="M6.5 12h3M8 10.5v3"/><path d="M15.5 11h.01M18 13.5h.01"/></svg>Games</a>
+                    <a href="../../saved/" class="footer-explore-link"><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>Saved</a>
+                </nav>
+                <nav class="footer-policy" aria-label="About and policies">
+                    <a href="../../about/" class="footer-link">About</a>
+                    <a href="../../privacy-policy/" class="footer-link">Privacy Policy</a>
+                    <a href="../../Terms of Use/curiono-terms-of-use.html" class="footer-link">Terms of Use</a>
+                    <a href="../../contact/" class="footer-link">Contact</a>
+                </nav>
             </div>
         </div>
     </footer>
-    <script src="../../js/curolo-icons-b.js?v=20261213-icones-b2"></script>
+    <script src="../../js/curolo-icons-b.js?v=20261213-icones-b3"></script>
 </body>
 </html>
