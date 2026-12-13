@@ -114,39 +114,9 @@
   }
  ],
  "history/how-were-the-pyramids-really-built": [
-  {
-   "q": "What evidence is cited in support of the internal ramp theory?",
-   "opts": [
-    "Wall paintings of a spiraling external ramp",
-    "Microgravity scans detecting hidden cavities inside the pyramid",
-    "Written instructions left by Pharaoh Khufu",
-    "Bakeries found in the worker villages"
-   ],
-   "ok": 1,
-   "feed": "The internal ramp theory is supported by microgravity scans that detected hidden cavities within the pyramid."
-  },
-  {
-   "q": "What did finds at the Giza worker sites suggest about the builders?",
-   "opts": [
-    "They were slaves kept without food or housing",
-    "They numbered only a few hundred people",
-    "They worked alone without organization",
-    "They were skilled, well-fed, and housed laborers"
-   ],
-   "ok": 3,
-   "feed": "Bakeries, breweries, and medical facilities indicate the builders were skilled laborers who were well-fed and housed."
-  },
-  {
-   "q": "Why might workers have poured water in front of sleds carrying stones?",
-   "opts": [
-    "To reduce friction on the sand",
-    "To mark the route to the pyramid",
-    "To cool the stone blocks before lifting",
-    "To wash away the workers' footprints"
-   ],
-   "ok": 0,
-   "feed": "Experiments confirm that water significantly reduces the force needed to move heavy loads across sand."
-  }
+  {"q":"Who built the Giza pyramids, according to the article?","opts":["Aliens","Organized Egyptian crews","A few hundred slaves","Roman soldiers"],"ok":1,"feed":"Evidence points to organized Egyptian craftsmen and laborers, paid mainly in food."},
+  {"q":"How did fine Tura limestone reach Giza?","opts":["By boat along the Nile and canals","By camel across the desert","It was already inside the pyramid","By rolling downhill"],"ok":0,"feed":"Boats carried Tura limestone along the Nile and canals to Giza."},
+  {"q":"What is still debated about pyramid construction?","opts":["Whether Egyptians existed","Whether stone was used","The exact ramp system","Whether Khufu was a king"],"ok":2,"feed":"Ramps are supported by evidence, but their exact layout for the Great Pyramid is still debated."}
  ],
  "history/machu-picchu-lost-city-of-the-incas": [
   {
