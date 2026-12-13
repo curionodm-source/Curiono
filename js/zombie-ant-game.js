@@ -2175,27 +2175,74 @@
             });
             addButton(W / 2 - 110, 448, 220, 44, '←  Menu', function () { state = 'menu'; }, true);
         } else if (state === 'story') {
-            panel('Zombie Ant — The Forager', [
-                'Deep in the rainforest, a fungus turns ants into zombies.',
-                'You are Lina, the colony’s bravest forager,',
-                'and the little ones are hungry.',
+            menuVeil();
+            ctx.save();
+            ctx.shadowColor = 'rgba(0,0,0,.5)';
+            ctx.shadowBlur = 26;
+            ctx.shadowOffsetY = 10;
+            ctx.fillStyle = 'rgba(8,38,22,.88)';
+            ctx.beginPath(); ctx.roundRect(56, 22, 688, 516, 26); ctx.fill();
+            ctx.restore();
+            ctx.beginPath(); ctx.roundRect(56, 22, 688, 516, 26);
+            ctx.strokeStyle = 'rgba(167,243,208,.45)';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#fff8ea';
+            ctx.font = '700 34px Lora, serif';
+            ctx.fillText('Zombie Ant — The Forager', W / 2, 72);
+            drawAntTop(168, 168, -0.45, elapsed * 6, false, 1, 1.25, { idle: true });
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#d9ecd9';
+            ctx.font = '400 17.5px Inter, sans-serif';
+            var storyLines = [
+                'Deep in the rainforest, a fungus',
+                'turns ants into zombies.',
                 '',
-                'Carry each piece of food back to the nest.',
-                'Heavy fruit is worth more, but it slows Lina down.',
-                '',
-                '🖱️ Drag to walk · Arrow keys or WASD also work.',
-                '🍓 Deliver all the food · ❤️ 3 hearts per level.',
-                '☠️ Never touch the glowing infected zones.'
-            ], 452, 54);
-            addButton(W / 2 - 130, 392, 260, 50, '▶  Start the story', function () { startRun(1); }, true);
+                'You are Lina, the colony’s bravest',
+                'forager — and the little ones',
+                'are hungry.'
+            ];
+            storyLines.forEach(function (line, i) {
+                ctx.fillText(line, 288, 118 + i * 26);
+            });
+            var rules = [
+                { img: 'berry', title: 'Gather food', text: 'heavy fruit is worth more, but slows Lina down' },
+                { img: 'fungus', title: 'Avoid the fungus', text: 'never touch the glowing infected zones' },
+                { img: 'nest', title: 'Feed the colony', text: 'carry each piece to the nest · ❤️❤️❤️ per level' }
+            ];
+            rules.forEach(function (r, i) {
+                var ry = 252 + i * 58;
+                ctx.beginPath(); ctx.roundRect(96, ry, 608, 50, 14);
+                ctx.fillStyle = 'rgba(255,255,255,.055)';
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(167,243,208,.25)';
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+                if (imgReady(r.img)) drawImgFit(r.img, 140, ry + 25, 64, 44);
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#fff8ea';
+                ctx.font = '700 16.5px Inter, sans-serif';
+                ctx.fillText(r.title, 186, ry + 31);
+                var tw = ctx.measureText(r.title).width;
+                ctx.fillStyle = '#c9e8d2';
+                ctx.font = '400 15.5px Inter, sans-serif';
+                ctx.fillText(' — ' + r.text, 186 + tw, ry + 31);
+            });
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#ffe9a8';
+            ctx.font = '600 15px Inter, sans-serif';
+            ctx.fillText('Drag to walk · Arrow keys or WASD also work', W / 2, 448);
             if (unlocked > 1) {
-                addButton(W / 2 - 130, 450, 260, 44, 'Continue · Level ' + unlocked, function () { startRun(unlocked); }, false);
-            }
-            if (best > 0 && unlocked <= 1) {
-                ctx.fillStyle = 'rgba(240,253,244,.75)';
-                ctx.font = '600 15px Inter, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText('Best score: ' + best + (totalStars() > 0 ? '   ·   ⭐ ' + totalStars() + '/30' : ''), W / 2, 472);
+                addButton(W / 2 - 272, 466, 264, 50, '▶  Start the story', function () { startRun(1); }, true);
+                addButton(W / 2 + 8, 466, 264, 50, 'Continue · Level ' + unlocked, function () { startRun(unlocked); }, false);
+            } else {
+                addButton(W / 2 - 140, 466, 280, 50, '▶  Start the story', function () { startRun(1); }, true);
+                if (best > 0) {
+                    ctx.fillStyle = 'rgba(240,253,244,.75)';
+                    ctx.font = '600 14px Inter, sans-serif';
+                    ctx.fillText('Best score: ' + best + (totalStars() > 0 ? '   ·   ⭐ ' + totalStars() + '/30' : ''), W / 2, 532 - 4);
+                }
             }
         } else if (state === 'banner') {
             ctx.fillStyle = 'rgba(3,20,14,.58)';
