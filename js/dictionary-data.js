@@ -95,6 +95,132 @@ const curOLODictionary = {
         }
     },
 
+    // ==========================================
+    // 5. CUNEIFORME
+    // ==========================================
+    "cuneiform": {
+        aliases: ["cuneiforme"],
+        en: {
+            phonetic: "/ˈkjuː.ni.ə.fɔːrm/",
+            pos: "NOUN • cuneiform",
+            definition: "An ancient writing system made with wedge-shaped marks pressed into clay tablets.",
+            extendedText: "Cuneiform was used in Mesopotamia for more than 3,000 years and was adapted to write several languages.",
+            audioSrc: ""
+        },
+        pt: {
+            phonetic: "/ˈkjuː.ni.ə.fɔːrm/",
+            pos: "SUBSTANTIVO • cuneiforme",
+            definition: "Sistema de escrita antigo feito com marcas em forma de cunha pressionadas em tabuletas de argila.",
+            extendedText: "A escrita cuneiforme foi usada na Mesopotâmia durante mais de 3.000 anos e foi adaptada para escrever várias línguas.",
+            audioSrc: ""
+        }
+    },
+
+    // ==========================================
+    // 6. LOGOGRÁFICO
+    // ==========================================
+    "logographic": {
+        aliases: ["logográfico", "logografico"],
+        en: {
+            phonetic: "/ˌlɒɡ.əˈɡræf.ɪk/",
+            pos: "ADJECTIVE • logographic",
+            definition: "Describing a writing system in which a sign represents a whole word.",
+            extendedText: "In a logographic system, one sign can carry the meaning of a complete word instead of only one sound.",
+            audioSrc: ""
+        },
+        pt: {
+            phonetic: "/ˌlɒɡ.əˈɡræf.ɪk/",
+            pos: "ADJETIVO • logográfico",
+            definition: "Que descreve um sistema de escrita em que um sinal representa uma palavra inteira.",
+            extendedText: "Num sistema logográfico, um sinal pode ter o significado de uma palavra completa, em vez de representar apenas um som.",
+            audioSrc: ""
+        }
+    },
+
+    // ==========================================
+    // 7. SILÁBICO
+    // ==========================================
+    "syllabic": {
+        aliases: ["silábico", "silabico"],
+        en: {
+            phonetic: "/sɪˈlæb.ɪk/",
+            pos: "ADJECTIVE • syllabic",
+            definition: "Describing a writing system in which a sign represents a syllable, such as “ka” or “mi.”",
+            extendedText: "Syllabic signs are larger sound blocks than alphabet letters. Writers combine them to build words.",
+            audioSrc: ""
+        },
+        pt: {
+            phonetic: "/sɪˈlæb.ɪk/",
+            pos: "ADJETIVO • silábico",
+            definition: "Que descreve um sistema de escrita em que um sinal representa uma sílaba, como “ka” ou “mi”.",
+            extendedText: "Os sinais silábicos são blocos de som maiores do que as letras do alfabeto. Os escritores combinam-nos para formar palavras.",
+            audioSrc: ""
+        }
+    },
+
+    // ==========================================
+    // 8. HIERÓGLIFOS
+    // ==========================================
+    "hieroglyphs": {
+        aliases: ["hieroglyph", "hieróglifos", "hieroglifos", "hieróglifo"],
+        en: {
+            phonetic: "/ˈhaɪ.rə.ɡlɪfs/",
+            pos: "NOUN • hieroglyphs",
+            definition: "The signs of ancient Egyptian writing, which could represent things, words, or sounds.",
+            extendedText: "Hieroglyphs were carved on temples and tombs, while faster forms of Egyptian writing were used for everyday records.",
+            audioSrc: ""
+        },
+        pt: {
+            phonetic: "/ˈhaɪ.rə.ɡlɪfs/",
+            pos: "SUBSTANTIVO • hieróglifos",
+            definition: "Sinais da escrita do Egito antigo, que podiam representar coisas, palavras ou sons.",
+            extendedText: "Os hieróglifos eram gravados em templos e túmulos, enquanto formas mais rápidas da escrita egípcia eram usadas nos registos do dia a dia.",
+            audioSrc: ""
+        }
+    },
+
+    // ==========================================
+    // 9. TIPOS MÓVEIS
+    // ==========================================
+    "movable type": {
+        aliases: ["tipos móveis", "tipos moveis"],
+        en: {
+            phonetic: "/ˈmuː.və.bəl taɪp/",
+            pos: "NOUN • movable type",
+            definition: "Separate letter or character pieces that can be arranged, printed, and used again.",
+            extendedText: "Movable type made printing faster because the same pieces could be rearranged to print many different pages.",
+            audioSrc: ""
+        },
+        pt: {
+            phonetic: "/ˈmuː.və.bəl taɪp/",
+            pos: "SUBSTANTIVO • tipos móveis",
+            definition: "Peças separadas com letras ou caracteres que podem ser organizadas, impressas e reutilizadas.",
+            extendedText: "Os tipos móveis tornaram a impressão mais rápida, porque as mesmas peças podiam ser reorganizadas para imprimir muitas páginas diferentes.",
+            audioSrc: ""
+        }
+    },
+
+    // ==========================================
+    // 10. UNICODE
+    // ==========================================
+    "Unicode": {
+        aliases: [],
+        en: {
+            phonetic: "/ˈjuː.nɪ.koʊd/",
+            pos: "NOUN • Unicode",
+            definition: "A standard that allows computers to represent characters from many writing systems.",
+            extendedText: "Unicode gives characters from modern and ancient scripts a consistent place in digital text, so devices can display them correctly.",
+            audioSrc: ""
+        },
+        pt: {
+            phonetic: "/ˈjuː.nɪ.koʊd/",
+            pos: "SUBSTANTIVO • Unicode",
+            definition: "Sistema que permite aos computadores representar caracteres de muitos sistemas de escrita.",
+            extendedText: "O Unicode dá aos caracteres de escritas modernas e antigas um lugar consistente no texto digital, para os aparelhos os mostrarem corretamente.",
+            audioSrc: ""
+        }
+    },
+
     // COPIE E COLE A PRÓXIMA PALAVRA AQUI EMBAIXO:
 
 };
