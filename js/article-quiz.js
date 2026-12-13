@@ -204,39 +204,9 @@
   }
  ],
  "science/fish-with-no-red-blood": [
-  {
-   "q": "How much oxygen can icefish blood carry compared with comparable red-blooded Antarctic fish?",
-   "opts": [
-    "About half as much",
-    "Roughly the same amount",
-    "Less than 10% as much",
-    "Twice as much"
-   ],
-   "ok": 2,
-   "feed": "Icefish blood's oxygen-carrying capacity can be less than 10% of that of comparable red-blooded Antarctic fish."
-  },
-  {
-   "q": "How do icefish mainly compensate for carrying so little oxygen in each unit of blood?",
-   "opts": [
-    "They stop needing oxygen altogether",
-    "They move much more blood, helped by unusually large hearts and wide vessels",
-    "They store oxygen in their bones for winter",
-    "They breathe air at the surface"
-   ],
-   "ok": 1,
-   "feed": "Icefish compensate by moving much more blood through large hearts, high blood flow, large blood volumes, and wide vessels."
-  },
-  {
-   "q": "What did the 2025 genomic study cited in the article find about hemoglobin loss?",
-   "opts": [
-    "The two major hemoglobin gene clusters were lost independently through different mechanisms",
-    "Icefish never had hemoglobin genes",
-    "Both hemoglobin clusters were lost in one single event",
-    "Hemoglobin genes moved into the heart"
-   ],
-   "ok": 0,
-   "feed": "The 2025 study found the two major hemoglobin clusters were lost independently through different genomic mechanisms."
-  }
+  {"q":"How much oxygen can icefish blood carry compared with the blood of comparable red-blooded Antarctic fish?","opts":["About half as much","Roughly the same amount","Less than 10% as much","Twice as much"],"ok":2,"feed":"With no hemoglobin, oxygen travels only dissolved in the plasma, so the fish compensates by moving far more blood."},
+  {"q":"What do antifreeze glycoproteins do inside an icefish?","opts":["They make its blood red","They bind tiny ice crystals and stop them from growing","They replace its heart","They store oxygen for winter"],"ok":1,"feed":"They hold microscopic ice crystals small so the fish does not freeze in water below the freezing point of ordinary fish blood."},
+  {"q":"What did scientists find in icefish DNA?","opts":["Icefish never had hemoglobin genes","A working spare copy of hemoglobin in the heart","Human hemoglobin genes","Broken remnants of hemoglobin genes, including a pseudogene"],"ok":3,"feed":"Their ancestors were red-blooded; 15 of the 16 species keep only a truncated alpha-globin pseudogene, and one species keeps a fuller but nonworking set."}
  ],
  "science/what-would-happen-if-you-walked-on-the-moon": [
   {"q":"If you weigh 60 kg on Earth, about how heavy would you feel on the Moon?","opts":["About 60 kg","About 30 kg","About 10 kg","Weightless"],"ok":2,"feed":"Moon gravity is about one-sixth of Earth's, so 60 kg would feel like about 10 kg."},
