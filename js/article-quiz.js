@@ -159,39 +159,9 @@
   }
  ],
  "history/the-lost-library-of-alexandria": [
-  {
-   "q": "What happened to books found on ships arriving in Alexandria's harbor?",
-   "opts": [
-    "They were burned to protect local scholars",
-    "They were returned untouched to their owners",
-    "Originals often stayed in the Library while copies were returned",
-    "They were sent to the Mouseion's temples as offerings"
-   ],
-   "ok": 2,
-   "feed": "Books from arriving ships were copied, and often the copies were returned while the originals stayed in the collection."
-  },
-  {
-   "q": "Which scholar calculated the circumference of the Earth at Alexandria?",
-   "opts": [
-    "Eratosthenes",
-    "Euclid",
-    "Hipparchus",
-    "Archimedes"
-   ],
-   "ok": 0,
-   "feed": "Eratosthenes calculated the circumference of the Earth with remarkable accuracy."
-  },
-  {
-   "q": "How does the article describe the Library's destruction?",
-   "opts": [
-    "It vanished in one known fire in 48 BCE",
-    "It may have declined gradually through fires, wars, and neglect",
-    "It was deliberately buried intact beneath Alexandria",
-    "It was moved whole to another city"
-   ],
-   "ok": 1,
-   "feed": "The Library may have been destroyed gradually over centuries through fires, wars, and neglect."
-  }
+  {"q":"What best describes the library's end?","opts":["One fire destroyed everything","It faded through politics, war, neglect, and decay","It was moved to Rome","It sank into the sea"],"ok":1,"feed":"No single fire explains it. The library faded over centuries through purges, wars, shrinking support, and decay."},
+  {"q":"Why is counting scrolls tricky?","opts":["A long work could fill many rolls","Scrolls were made of stone","Nobody could read Greek","Scrolls were kept underwater"],"ok":0,"feed":"A scroll was not a modern book. One long work could fill many rolls, plus duplicates and versions."},
+  {"q":"What is the Bibliotheca Alexandrina?","opts":["The original building restored","A modern library opened in 2002","A temple of Serapis","The lost scrolls, recovered"],"ok":1,"feed":"It is a modern library and cultural center opened in 2002. It honors the ancient library but is not a reconstruction."}
  ],
  "history/the-real-story-of-the-spartans": [
   {"q":"At what age did Spartan citizen boys enter the agoge?","opts":["Five","About seven","Twelve","Sixteen"],"ok":1,"feed":"Boys entered the agoge at about seven."},
