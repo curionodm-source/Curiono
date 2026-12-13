@@ -6775,3 +6775,41 @@ html.sem-cortina .sidebar-card { animation-delay: 0.3s; }
     .aq-ring-fg { transition: none; }
     .aq-opt:hover { transform: none; }
 }
+
+
+/* Article comparison boxes and illustrated figures (2026-12-13) */
+.article-compare {
+    background-color: var(--color-surface-2);
+    border-left: 4px solid var(--color-primary);
+    border-radius: 0 12px 12px 0;
+    padding: 18px 20px;
+    margin: 0 0 32px;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--color-text);
+}
+.article-compare strong { color: var(--color-primary); }
+.article-figure { margin: 36px 0; }
+.article-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid var(--color-border);
+}
+.article-figure figcaption {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+    text-align: center;
+    margin-top: 10px;
+    font-style: italic;
+}
+.article-sources-list a { word-break: normal; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+    .article-compare { padding: 15px 16px; font-size: 15px; margin-bottom: 26px; }
+    .article-figure { margin: 28px 0; }
+    .article-figure figcaption { font-size: 12px; }
+}
