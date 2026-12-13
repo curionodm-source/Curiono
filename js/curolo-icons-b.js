@@ -40,7 +40,7 @@
            mas os caminhos dos artigos contêm sempre "articles/" quando aplicável. */
         var idx = parts.indexOf('articles');
         if (idx > -1) depth = parts.length - idx;
-        else if (parts.length && ['about', 'contact', 'privacy-policy', 'games', 'Terms of Use'].indexOf(decodeURIComponent(parts[parts.length - 1])) > -1) depth = 1;
+        else if (parts.length && ['about', 'contact', 'privacy-policy', 'games', 'saved', 'Terms of Use'].indexOf(decodeURIComponent(parts[parts.length - 1])) > -1) depth = 1;
         else if (parts.length > 1 && decodeURIComponent(parts[parts.length - 2]) === 'games') depth = 2;
         else if (parts.length && decodeURIComponent(parts[0]) === 'Terms of Use') depth = 1;
         else depth = 0;
@@ -58,7 +58,7 @@
 
     /* ---------- toast ---------- */
     var toastEl = null, toastTimer = null;
-    function toast(msg) {
+    function toast(msg, linkHref, linkText) {
         if (!toastEl) {
             toastEl = document.createElement('div');
             toastEl.className = 'curolo-toast';
@@ -66,9 +66,17 @@
             document.body.appendChild(toastEl);
         }
         toastEl.textContent = msg;
+        if (linkHref) {
+            var a = document.createElement('a');
+            a.href = linkHref;
+            a.textContent = linkText || 'Open';
+            a.className = 'curolo-toast-link';
+            toastEl.appendChild(document.createTextNode(' '));
+            toastEl.appendChild(a);
+        }
         toastEl.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, linkHref ? 4500 : 2600);
     }
 
     /* ---------- guardados (localStorage, só neste aparelho) ---------- */
@@ -98,31 +106,37 @@
     }
     function removeSaved(path) {
         setSaved(getSaved().filter(function (p) { return p !== path; }));
-        renderSavedSection();
+        renderSavedPage();
     }
 
-    /* Secção "Saved for later" — só existe na homepage e só aparece
-       quando há artigos guardados. */
-    function renderSavedSection() {
-        var section = document.getElementById('curolo-saved-section');
-        if (!section) return;
+    /* Página /saved/ — lista dedicada dos guardados (decisão da dona,
+       2026-12-13). A homepage já não tem secção de guardados. */
+    function renderSavedPage() {
+        var listEl = document.getElementById('curolo-saved-page-list');
+        if (!listEl) return;
+        var emptyEl = document.getElementById('curolo-saved-empty');
+        var countEl = document.getElementById('curolo-saved-page-count');
         var list = getSaved();
-        if (!list.length) { section.hidden = true; section.innerHTML = ''; return; }
-        var items = list.map(function (path) {
+        if (countEl) countEl.textContent = list.length ? '(' + list.length + ')' : '';
+        if (!list.length) {
+            listEl.innerHTML = '';
+            if (emptyEl) emptyEl.hidden = false;
+            return;
+        }
+        if (emptyEl) emptyEl.hidden = true;
+        listEl.innerHTML = list.map(function (path) {
             var a = ARTICLES.filter(function (x) { return x.path === path; })[0];
             if (!a) return '';
             return '<li class="curolo-saved-item">' +
                 '<a class="curolo-saved-link" href="' + PREFIX + a.path + '">' +
+                '<img class="curolo-saved-thumb" src="' + PREFIX + a.path + 'cover-card.svg?v=20261213-dieta" alt="" loading="lazy" width="112" height="72">' +
+                '<span class="curolo-saved-text">' +
                 '<span class="curolo-saved-cat">' + esc(a.cat) + '</span>' +
-                '<span class="curolo-saved-title">' + esc(a.title) + '</span></a>' +
+                '<span class="curolo-saved-title">' + esc(a.title) + '</span></span></a>' +
                 '<button type="button" class="curolo-saved-remove" data-remove-saved="' + esc(a.path) +
                 '" aria-label="Remove from saved: ' + esc(a.title) + '" title="Remove from saved">×</button></li>';
         }).join('');
-        section.innerHTML =
-            '<h2 class="section-title">🔖 Saved for later <span class="curolo-saved-count">(' + list.length + ')</span></h2>' +
-            '<ul class="curolo-saved-list">' + items + '</ul>';
-        section.hidden = false;
-        section.querySelectorAll('[data-remove-saved]').forEach(function (btn) {
+        listEl.querySelectorAll('[data-remove-saved]').forEach(function (btn) {
             btn.addEventListener('click', function () {
                 removeSaved(btn.getAttribute('data-remove-saved'));
                 toast('Removed from saved');
@@ -220,7 +234,7 @@
         document.querySelectorAll('[data-curolo-search]').forEach(function (btn) {
             btn.addEventListener('click', openSearch);
         });
-        renderSavedSection();
+        renderSavedPage();
         buildBackToTop();
     }
     if (document.readyState === 'loading') {
