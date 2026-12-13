@@ -5,42 +5,39 @@ document.addEventListener('DOMContentLoaded', function() {
     // For pages in articles/category/article/ structure
     // We need to go up 3 levels to reach the root
     const isInArticles = currentPath.includes('/articles/');
-    const prefix = isInArticles ? '../../../' : '';
+    const prefix = (window.CurOLOIconsB && window.CurOLOIconsB.prefix) ||
+        (currentPath.includes('/articles/curiosity-of-the-day/') ? '../../' : '../../../');
 
     // 1. INJEÇÃO DO CABEÇALHO DO ARTIGO
     const headerContainer = document.querySelector('header.article-header');
     if (headerContainer) {
         headerContainer.innerHTML = `
             <div class="article-header-content">
-                
-                <!-- CONTAINER ESQUERDO: Logo -> Barrinha -> Casinha -->
                 <div class="article-header-left">
-                    <a href="${prefix}" class="article-logo-small">
+                    <a href="${prefix}" class="article-logo-small" aria-label="CurOLO home" title="CurOLO home">
                         <img src="${prefix}logo/logo.svg?v=20261213-dieta" width="29" height="28" alt="">
                         <span class="article-logo-small-text">CurOLO</span>
                     </a>
-                    
-                    <span class="article-header-divider">|</span>
-                    
-                    <a href="${prefix}" class="icon-btn" aria-label="Home" title="Home">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                        </svg>
-                    </a>
                 </div>
-                
-                <!-- CONTAINER DIREITO: Mini Games + Lua/Sol -->
                 <div class="article-header-right">
-                    <a href="${prefix}games/" class="icon-btn games-header-btn" aria-label="Mini Games" title="Mini Games">🎮</a>
+                    <button type="button" class="curolo-icon-btn" id="articleSearchBtn" aria-label="Search articles" title="Search">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+                    </button>
+                    <button type="button" class="curolo-icon-btn" id="articleDiceBtn" aria-label="Surprise article" title="Surprise me">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+                    </button>
+                    <button type="button" class="curolo-icon-btn curolo-font-btn" id="articleFontBtn" aria-label="Text size" title="Text size">Aa</button>
+                    <button type="button" class="curolo-icon-btn" id="articleSaveBtn" aria-label="Save article for later" aria-pressed="false" title="Save for later">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
+                    </button>
                     <button class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme">
-                        <span class="theme-icon moon-icon" aria-hidden="true">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <span class="theme-icon moon-icon" aria-hidden="true" style="display: none;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                             </svg>
                         </span>
-                        <span class="theme-icon sun-icon" aria-hidden="true" style="display: none;">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <span class="theme-icon sun-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="5"></circle>
                                 <line x1="12" y1="1" x2="12" y2="3"></line>
                                 <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -54,7 +51,6 @@ document.addEventListener('DOMContentLoaded', function() {
                         </span>
                     </button>
                 </div>
-
             </div>
         `;
     }
@@ -74,8 +70,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     
                     <div style="display: flex; flex-direction: column; gap: 12px;">
                         <a href="#" onclick="window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href), '_blank'); return false;" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--color-text); font-size: 14px; font-weight: 500;">
-                            <span style="width: 32px; height: 32px; border-radius: 50%; background: rgba(29, 161, 242, 0.1); display: flex; align-items: center; justify-content: center; color: #1DA1F2;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></span>
-                            Twitter
+                            <span style="width: 32px; height: 32px; border-radius: 50%; background: rgba(128, 128, 128, 0.14); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px;" aria-hidden="true">𝕏</span>
+                            Share on X
                         </a>
                         <a href="#" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href), '_blank'); return false;" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--color-text); font-size: 14px; font-weight: 500;">
                             <span style="width: 32px; height: 32px; border-radius: 50%; background: rgba(24, 119, 242, 0.1); display: flex; align-items: center; justify-content: center; color: #1877F2;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></span>
@@ -144,13 +140,14 @@ document.addEventListener('DOMContentLoaded', function() {
         
         function updateThemeIcon(theme) {
             if (theme === 'dark') {
-                moonIcon.style.display = 'block';
-                sunIcon.style.display = 'none';
+                /* O ícone mostra o destino: no escuro, o sol (tocar clareia). */
+                moonIcon.style.display = 'none';
+                sunIcon.style.display = 'block';
                 themeToggle.setAttribute('aria-label', 'Switch to light mode');
                 themeToggle.setAttribute('title', 'Switch to light mode');
             } else {
-                moonIcon.style.display = 'none';
-                sunIcon.style.display = 'block';
+                moonIcon.style.display = 'block';
+                sunIcon.style.display = 'none';
                 themeToggle.setAttribute('aria-label', 'Switch to dark mode');
                 themeToggle.setAttribute('title', 'Switch to dark mode');
             }
@@ -217,6 +214,112 @@ document.addEventListener('DOMContentLoaded', function() {
             </aside>`;
         }
         articleBody.insertAdjacentHTML('afterend', suggestionHtml);
+    }
+
+
+    // 5. ÍCONES OPÇÃO B — pesquisa, dado, Aa, guardar, tempo de leitura,
+    //    partilha também no fim do artigo.
+    const iconsB = window.CurOLOIconsB;
+    const searchBtn = document.getElementById('articleSearchBtn');
+    if (searchBtn && iconsB) searchBtn.addEventListener('click', iconsB.openSearch);
+    const diceBtn = document.getElementById('articleDiceBtn');
+    if (diceBtn && iconsB) diceBtn.addEventListener('click', iconsB.randomArticle);
+
+    // Aa: tamanho do texto do artigo, guardado no aparelho do leitor.
+    const FONT_KEY = 'curOLO-text-size';
+    const FONT_SIZES = [16, 18, 20, 22];
+    let fontSize = 18;
+    try {
+        const savedSize = parseInt(localStorage.getItem(FONT_KEY), 10);
+        if (FONT_SIZES.indexOf(savedSize) > -1) fontSize = savedSize;
+    } catch (e) {}
+    function applyFontSize() {
+        document.documentElement.style.setProperty('--curolo-article-size', fontSize + 'px');
+    }
+    applyFontSize();
+    const fontBtn = document.getElementById('articleFontBtn');
+    if (fontBtn) fontBtn.addEventListener('click', function() {
+        const next = FONT_SIZES[(FONT_SIZES.indexOf(fontSize) + 1) % FONT_SIZES.length];
+        fontSize = next;
+        applyFontSize();
+        try { localStorage.setItem(FONT_KEY, String(fontSize)); } catch (e) {}
+        if (iconsB) iconsB.toast('Text size: ' + fontSize + 'px');
+    });
+
+    // Guardar artigo: marcador dourado quando guardado; a lista vive na homepage.
+    const saveBtn = document.getElementById('articleSaveBtn');
+    if (saveBtn && iconsB) {
+        const articlePath = iconsB.currentArticlePath();
+        function paintSave() {
+            const saved = articlePath && iconsB.isSaved(articlePath);
+            saveBtn.classList.toggle('curolo-saved-on', !!saved);
+            saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+            saveBtn.setAttribute('aria-label', saved ? 'Remove from saved' : 'Save article for later');
+            saveBtn.title = saved ? 'Saved — tap to remove' : 'Save for later';
+        }
+        paintSave();
+        saveBtn.addEventListener('click', function() {
+            if (!articlePath) return;
+            const nowSaved = iconsB.toggleSaved(articlePath);
+            paintSave();
+            iconsB.toast(nowSaved ? '🔖 Saved for later — find it on the homepage' : 'Removed from saved');
+        });
+    }
+
+    // Tempo de leitura junto à data, calculado das palavras do artigo.
+    if (metaContainer && articleBody && !metaContainer.querySelector('.curolo-reading-time')) {
+        const words = (articleBody.textContent || '').trim().split(/\s+/).filter(Boolean).length;
+        const minutes = Math.max(1, Math.round(words / 200));
+        const timeItem = document.createElement('div');
+        timeItem.className = 'article-meta-item curolo-reading-time';
+        timeItem.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>' + minutes + ' min read</span>';
+        const shareBox = metaContainer.querySelector('.article-share-container');
+        if (shareBox) metaContainer.insertBefore(timeItem, shareBox);
+        else metaContainer.appendChild(timeItem);
+    }
+
+    // Partilha também no fim do artigo (depois do corpo, antes do cartão do jogo).
+    if (articleBody && !document.querySelector('.curolo-share-end')) {
+        const endShare = document.createElement('div');
+        endShare.className = 'curolo-share-end';
+        endShare.innerHTML =
+            '<p class="curolo-share-end-title">Enjoyed this one?</p>' +
+            '<p class="curolo-share-end-text">Share it with a curious friend, or let the dice choose your next rabbit hole.</p>' +
+            '<div class="curolo-share-end-actions">' +
+            '<button type="button" class="curolo-share-end-btn" id="shareEndBtn">↗ Share this article</button>' +
+            '<button type="button" class="curolo-share-end-dice" id="shareEndDice">🎲 Surprise me</button>' +
+            '</div>' +
+            '<div class="curolo-share-end-pop" id="shareEndPop" hidden>' +
+            '<a href="#" data-share-x>𝕏 &nbsp;Share on X</a>' +
+            '<a href="#" data-share-wa>💬 &nbsp;WhatsApp</a>' +
+            '<a href="#" data-share-copy>🔗 &nbsp;Copy link</a>' +
+            '</div>';
+        const gameCard = document.querySelector('.game-suggestion');
+        if (gameCard) gameCard.parentNode.insertBefore(endShare, gameCard);
+        else articleBody.insertAdjacentElement('afterend', endShare);
+        const endBtn = endShare.querySelector('#shareEndBtn');
+        const endPop = endShare.querySelector('#shareEndPop');
+        endBtn.addEventListener('click', function() { endPop.hidden = !endPop.hidden; });
+        endShare.querySelector('#shareEndDice').addEventListener('click', function() {
+            if (iconsB) iconsB.randomArticle();
+        });
+        endShare.querySelector('[data-share-x]').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href), '_blank');
+        });
+        endShare.querySelector('[data-share-wa]').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(window.location.href), '_blank');
+        });
+        endShare.querySelector('[data-share-copy]').addEventListener('click', async function(e) {
+            e.preventDefault();
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                if (iconsB) iconsB.toast('Link copied to clipboard!');
+            } catch (err) {
+                if (iconsB) iconsB.toast('Could not copy automatically. Please copy the link from the address bar.');
+            }
+        });
     }
 
 });

@@ -71,5 +71,5 @@
 }
 @media (max-width: 1024px) {
     #btn-dado-surpresa { padding: 8px; }
-    #btn-dado-surpresa .dado-rotulo { display: none; }
+    #btn-dado-surpresa .dado-rotulo { display: inline; font-size: 12px; }
 }
