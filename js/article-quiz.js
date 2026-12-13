@@ -209,39 +209,9 @@
   {"q":"What did ancient DNA suggest about Rapa Nui before European contact?","opts":["A severe population collapse in the 1600s","No sign of a severe collapse in the 1600s","The island was empty","Everyone arrived from Europe"],"ok":1,"feed":"Ancient genomes found no sign of a severe 1600s collapse; the population grew steadily until contact."}
  ],
  "mysteries/the-wow-signal-mystery": [
-  {
-   "q": "Why did the signal last exactly 72 seconds?",
-   "opts": [
-    "The transmitter shut down after 72 seconds",
-    "A passing comet blocked it after 72 seconds",
-    "That was the longest the telescope could observe that patch of sky before Earth's rotation moved it away",
-    "The recording equipment ran out of paper"
-   ],
-   "ok": 2,
-   "feed": "Seventy-two seconds was the maximum time the Big Ear telescope could observe that sector before Earth's rotation moved it away."
-  },
-  {
-   "q": "At what frequency was the signal received, and why is it special?",
-   "opts": [
-    "1,420 megahertz, the emission frequency of neutral hydrogen",
-    "142 megahertz, the frequency of ocean tides",
-    "14,200 megahertz, used by military radar",
-    "420 megahertz, reserved for weather satellites"
-   ],
-   "ok": 0,
-   "feed": "The signal registered at 1,420 megahertz, the emission frequency of neutral hydrogen, considered a logical \"watering hole\" for broadcasts."
-  },
-  {
-   "q": "Which natural explanation involving comets has been proposed for the signal?",
-   "opts": [
-    "A comet crashed into the telescope's antenna",
-    "Passing comets surrounded by vast hydrogen clouds emitted the frequency",
-    "A comet reflected a television broadcast back to Earth",
-    "Comet dust created static in the printout"
-   ],
-   "ok": 1,
-   "feed": "Recent research suggested a pair of passing comets surrounded by vast hydrogen clouds could have emitted the frequency."
-  }
+  {"q":"What does 6EQUJ5 mean?","opts":["A decoded alien message","Measurements of signal strength","The telescope's name","A star catalog number"],"ok":1,"feed":"Each character was a 10-second measurement of signal strength, rising to about 30 times the background noise."},
+  {"q":"Why does the signal's frequency matter?","opts":["It is near the hydrogen line","It is a television channel","It changed every second","It matched a satellite"],"ok":0,"feed":"It was near 1420 megahertz, the hydrogen line, a frequency any advanced astronomers would know."},
+  {"q":"Has the Wow! signal been explained?","opts":["Yes, it was a comet","Yes, it was aliens","No, it is still unconfirmed","Yes, it was a television broadcast"],"ok":2,"feed":"The comet idea was rejected and the 2024 hydrogen-cloud hypothesis is not confirmed. The origin is still open."}
  ],
  "nature/bizarre-animal-facts": [
   {
