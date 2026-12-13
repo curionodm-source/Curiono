@@ -189,39 +189,9 @@
   {"q":"Why is a flamingo pink?","opts":["It is born pink","Sunburn","Pigments from its food","Pink feathers grow only in summer"],"ok":2,"feed":"Carotenoids from algae and tiny shrimp color the growing feathers."}
  ],
  "nature/immortal-jellyfish-turritopsis": [
-  {
-   "q": "What does an adult Turritopsis do when it is injured, starving, or old?",
-   "opts": [
-    "It lays eggs and dies immediately",
-    "It swims to deeper water to hibernate",
-    "It shrinks into a blob of tissue and transforms back into a baby polyp",
-    "It splits into two adult jellyfish"
-   ],
-   "ok": 2,
-   "feed": "The adult pulls in its tentacles, shrinks into a tiny blob, drops to the ocean floor, and transforms back into a baby polyp."
-  },
-  {
-   "q": "What is cellular transdifferentiation, as described in the article?",
-   "opts": [
-    "Cells erasing their identity and taking on entirely new jobs",
-    "Cells dividing faster than they die",
-    "Cells freezing until conditions improve",
-    "Cells absorbing DNA from other species"
-   ],
-   "ok": 0,
-   "feed": "Through transdifferentiation, a muscle cell can rewrite its DNA expression, become a blank stem cell, and then turn into a nerve or egg cell."
-  },
-  {
-   "q": "In what way is the jellyfish not truly invincible?",
-   "opts": [
-    "It dies of old age after a few years",
-    "It can still be eaten by predators or succumb to disease",
-    "It can only reset its life cycle once",
-    "It cannot survive outside a laboratory"
-   ],
-   "ok": 1,
-   "feed": "It never dies of old age, but a sea turtle or larger fish can eat it, and it can succumb to oceanic diseases."
-  }
+  {"q":"What does the immortal jellyfish do when it is injured or starving?","opts":["It grows a shell","It turns back into a polyp and starts its cycle again","It swims to the deep ocean","It stops eating forever"],"ok":1,"feed":"The adult medusa shrinks into a cyst and reorganizes into a polyp colony."},
+  {"q":"What does \"immortal\" really mean for this jellyfish?","opts":["Nothing can kill it","It has already lived for thousands of years","It can escape old age by restarting, but predators can still eat it","It never needs food"],"ok":2,"feed":"It has potential immortality, not invincibility."},
+  {"q":"What did the 2022 genome study find?","opts":["A single magic immortality gene","Differences in genes linked to DNA repair, telomeres, and stem cells","Human DNA inside the jellyfish","Proof of a cure for aging"],"ok":1,"feed":"It looks like a whole toolkit kept in good repair, not one magic gene, and no human treatment comes from it today."}
  ],
  "nature/tardigrades-nature-survivors": [
   {
