@@ -9,39 +9,9 @@
 (function () {
     var QUIZZES = {
  "culture/gobekli-tepe-first-temple": [
-  {
-   "q": "Who built Göbekli Tepe, according to the article?",
-   "opts": [
-    "Settled farmers living in a permanent town beside it",
-    "Metalworkers using iron tools and the wheel",
-    "Hunter-gatherers, before settled farming",
-    "Medieval builders who used it as a cemetery"
-   ],
-   "ok": 2,
-   "feed": "Göbekli Tepe was built roughly 11,500 years ago by hunter-gatherers, not settled farmers."
-  },
-  {
-   "q": "What did archaeologists find instead of houses or granaries around the early enclosures?",
-   "opts": [
-    "Remains of great feasts, including wild animal bones and grinding stones",
-    "Rows of farmhouses and stored grain",
-    "A palace and a written archive",
-    "Workshops for metal tools"
-   ],
-   "ok": 0,
-   "feed": "No houses, granaries, or permanent town were found, but remains of great feasts were."
-  },
-  {
-   "q": "How does recent research complicate Schmidt's idea that the site was deliberately buried?",
-   "opts": [
-    "It proves the pillars were never buried at all",
-    "It shows the burial happened in 2018",
-    "It dates the pillars to the medieval period",
-    "It suggests some filling may have slid down naturally over centuries"
-   ],
-   "ok": 3,
-   "feed": "Some archaeologists now argue that at least some of the filling may have happened naturally as soil slid down the hill."
-  }
+  {"q":"Who built Göbekli Tepe's oldest stone circles, and when?","opts":["Settled farmers, around 2500 BCE","Hunter-gatherers, around 9600 BCE, before settled farming","Medieval builders, as a cemetery","Metalworkers using iron tools"],"ok":1,"feed":"The oldest enclosures are about 11,600 years old and were built by hunter-gatherers in the Pre-Pottery Neolithic."},
+  {"q":"What newer discoveries changed the idea that nobody lived at Göbekli Tepe?","opts":["A palace and a written archive","Rows of farmhouses with stored grain","Smaller domestic-looking buildings, hearths, a floor burial, and possible rainwater collection","Iron workshops"],"ok":2,"feed":"Deep test trenches since 2015 found domestic contexts, so the site now looks like a settlement with special communal buildings."},
+  {"q":"What does recent research say about how the enclosures were filled and buried?","opts":["They were never buried at all","The burial is proven to have happened in one ceremony in 8000 BCE","Some fill may have slid down naturally from higher parts of the mound, and the debate continues","The pillars were buried by the 1963 survey team"],"ok":2,"feed":"Deliberate backfill was Schmidt's idea; newer work shows long use, repairs, and slope slides mixing material of different ages."}
  ],
  "culture/the-code-that-changed-humanity": [
   {
