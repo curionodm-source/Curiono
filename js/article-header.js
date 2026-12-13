@@ -164,7 +164,7 @@ document.addEventListener('DOMContentLoaded', function() {
             name: 'Zombie Ant — The Forager',
             hook: 'You read the story — now guide Lina the forager and gather food for the colony.',
             url: 'games/zombie-ant/',
-            thumb: `<img src="/games/zombie-ant/cover.svg?v=20261213-capa2" alt="" loading="lazy" style="width:100%;height:100%;display:block;object-fit:cover">`
+            thumb: `<img src="/games/zombie-ant/cover.svg?v=20261213-capa2" alt="Zombie Ant — The Forager cover artwork (AI-generated)" loading="lazy" style="width:100%;height:100%;display:block;object-fit:cover">`
         }
     ];
     const articleBody = document.querySelector('.article-body');
@@ -181,17 +181,19 @@ document.addEventListener('DOMContentLoaded', function() {
                     <p class="game-suggestion-label">🎮 Play the mini game</p>
                     <h3>${matchedGame.name}</h3>
                     <p>${matchedGame.hook}</p>
+                    <p class="nota-ia">Game artwork is AI-generated.</p>
                 </div>
                 <a class="game-btn" href="${prefix}${matchedGame.url}">Play now →</a>
             </aside>`;
         } else {
             suggestionHtml = `
             <aside class="game-suggestion generic">
-                <div class="game-suggestion-thumb"><img src="/games/zombie-ant/cover.svg?v=20261213-capa2" alt="" loading="lazy" style="width:100%;height:100%;display:block;object-fit:cover"></div>
+                <div class="game-suggestion-thumb"><img src="/games/zombie-ant/cover.svg?v=20261213-capa2" alt="Zombie Ant — The Forager cover artwork (AI-generated)" loading="lazy" style="width:100%;height:100%;display:block;object-fit:cover"></div>
                 <div class="game-suggestion-text">
                     <p class="game-suggestion-label">🎮 CurOLO Mini Games</p>
                     <h3>Take a Playful Break</h3>
                     <p>Small games inspired by our stories—starting with Zombie Ant.</p>
+                    <p class="nota-ia">Game artwork is AI-generated.</p>
                 </div>
                 <a class="game-btn" href="${prefix}games/">See games →</a>
             </aside>`;
