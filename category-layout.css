@@ -62,6 +62,7 @@
     padding: 8px 14px;
     font-family: var(--font-sans);
 }
+#btn-dado-surpresa .icone-dado { flex: 0 0 auto; display: block; }
 #btn-dado-surpresa .dado-rotulo {
     font-size: 13px;
     font-weight: 600;
