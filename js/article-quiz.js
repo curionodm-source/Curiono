@@ -379,9 +379,39 @@
   }
  ],
  "nature/zombie-ants-fungus": [
-  {"q":"What surprising thing did imaging show about the fungus?","opts":["It replaces the brain","It surrounds muscles and does not invade the brain","It only grows on leaves","It makes ants fly"],"ok":1,"feed":"Fungal networks surround muscle fibers while the brain is not invaded."},
-  {"q":"Why does the ant die attached to a leaf?","opts":["To hide from rain only","So the fungus can grow and release spores in a good place","To feed the colony","To sleep safely"],"ok":1,"feed":"The leaf position helps the fungus grow and spread spores."},
-  {"q":"Can this fungus control humans?","opts":["Yes, proven","No evidence; it is specialized for particular insects","Only at night","Only in rainforests"],"ok":1,"feed":"There is no evidence it can infect or control humans."}
+  {
+   "q": "According to the article, how does the fungus take control of the ant?",
+   "opts": [
+    "It destroys the ant's brain and replaces it",
+    "It surrounds and penetrates the ant's muscle fibers, cutting off the brain's connection to them",
+    "It blocks the ant's eyes so it cannot find its colony",
+    "It grows inside the ant's jaw only"
+   ],
+   "ok": 1,
+   "feed": "Penn State imaging showed the fungus creates a 3D network around the muscle fibers rather than attacking the brain."
+  },
+  {
+   "q": "Where and when does the infected ant perform the \"death grip\"?",
+   "opts": [
+    "On the forest floor at dawn",
+    "At the top of the tallest tree at midnight",
+    "Inside its colony, whenever it returns",
+    "About 25 centimeters up a plant stem, precisely at solar noon"
+   ],
+   "ok": 3,
+   "feed": "The ant climbs about 25 centimeters up a stem and bites a leaf vein precisely at solar noon."
+  },
+  {
+   "q": "What ecological role does the article say this parasite plays?",
+   "opts": [
+    "It prevents any single ant species from dominating the rainforest",
+    "It helps ants find food more efficiently",
+    "It fertilizes plants so they grow taller",
+    "It protects colonies from other fungi"
+   ],
+   "ok": 0,
+   "feed": "The fungus helps maintain balance by preventing any single ant species from dominating the ecosystem."
+  }
  ],
  "science/fish-with-no-red-blood": [
   {
@@ -424,39 +454,9 @@
   {"q":"Why is bending difficult in a lunar spacesuit?","opts":["The suit is pressurized and resists bending","Moon gravity pulls joints straight","The boots are magnetic","The suit has no joints"],"ok":0,"feed":"Pressure keeps the astronaut alive, but it also makes the suit resist bending."}
  ],
  "science/why-earth-is-the-only-known-planet-with-life": [
-  {
-   "q": "Why is Earth's distance from the Sun called the \"Goldilocks zone\" in the article?",
-   "opts": [
-    "It is just right for liquid water to exist on the surface",
-    "It keeps Earth at exactly the same temperature all year",
-    "It is where gold-colored clouds form",
-    "It protects Earth from all radiation"
-   ],
-   "ok": 0,
-   "feed": "Earth is not too hot and not too cold, so liquid water can exist on its surface."
-  },
-  {
-   "q": "What does Earth's magnetosphere do, according to the article?",
-   "opts": [
-    "It creates the greenhouse effect",
-    "It deflects charged particles from the Sun known as the solar wind",
-    "It keeps the oceans from freezing",
-    "It produces nitrogen and oxygen"
-   ],
-   "ok": 1,
-   "feed": "The magnetic shield deflects the solar wind and helps protect Earth's atmosphere from being stripped away."
-  },
-  {
-   "q": "Why does the article mention Venus as a contrast to Earth?",
-   "opts": [
-    "Venus has no atmosphere at all",
-    "Venus is too far from the Sun for liquid water",
-    "A runaway greenhouse effect has made Venus's surface hot enough to melt lead",
-    "Venus lost its magnetic field last year"
-   ],
-   "ok": 2,
-   "feed": "Venus has a runaway greenhouse effect that made its surface hot enough to melt lead."
-  }
+  {"q":"What does the word \u201cknown\u201d mean in the article’s title?","opts":["Earth is certainly the only living planet","Earth is the only planet where life has been confirmed","No other planets exist","Life elsewhere is impossible"],"ok":1,"feed":"Earth is the only confirmed living planet; that does not prove life exists nowhere else."},
+  {"q":"Does being in the habitable zone guarantee a planet has life?","opts":["Yes, always","Yes, if it is rocky","No — it is only a first clue","Only for moons"],"ok":2,"feed":"The habitable zone only means liquid water could exist if the atmosphere is suitable."},
+  {"q":"Why would oxygen together with methane be a stronger clue of life?","opts":["They are easy to make without life","Together they are harder to explain without constant replenishment","They only exist on Earth","Telescopes see them directly"],"ok":1,"feed":"One gas alone can mislead; oxygen and methane together need constant replenishment."}
  ],
  "technology/crispr-the-gene-revolution": [
   {
