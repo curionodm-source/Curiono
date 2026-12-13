@@ -204,39 +204,9 @@
   {"q":"Which current can carry wreckage far from where a craft sank?","opts":["The Gulf Stream","The Labrador Current","The Canary Current","The Humboldt Current"],"ok":0,"feed":"The Gulf Stream is a powerful current in the region."}
  ],
  "mysteries/easter-island-moai-mystery": [
-  {
-   "q": "What shape helped the moai stay upright while being moved?",
-   "opts": [
-    "A flat back like a sled",
-    "A protruding belly that created the right center of gravity",
-    "Wheels carved into the base",
-    "A hollow center filled with water"
-   ],
-   "ok": 1,
-   "feed": "Moai abandoned along the paths were carved with a protruding belly, creating the perfect center of gravity to keep them standing upright."
-  },
-  {
-   "q": "How many people did it take to \"walk\" a statue with ropes, in the experiment described?",
-   "opts": [
-    "About 200 people",
-    "About 100 people",
-    "About 50 people",
-    "Just 18 people"
-   ],
-   "ok": 3,
-   "feed": "Teams of just 18 people, holding ropes in three different directions, rocked the statue from side to side so it swiveled forward."
-  },
-  {
-   "q": "How did the Rapa Nui people enrich the island's poor soil to grow sweet potatoes?",
-   "opts": [
-    "With crushed volcanic rock",
-    "With imported fertilizer from other islands",
-    "With ash from burning all the island's trees",
-    "With seaweed collected from the shore"
-   ],
-   "ok": 0,
-   "feed": "They fertilized the island's poor soil with crushed volcanic rock to grow sweet potatoes."
-  }
+  {"q":"What shape helped road moai move upright?","opts":["Wheels carved into the base","Wide D-shaped bases and a slight forward lean","A hollow center filled with water","A flat back like a sled"],"ok":1,"feed":"Road moai had wide, D-shaped bases and leaned forward, so teams could rock them from side to side."},
+  {"q":"In the experiment described, how was a 4.35-ton replica moved?","opts":["By 18 people with three ropes, 100 meters in 40 minutes","By one crane","On wooden rollers by 500 people","By boat around the coast"],"ok":0,"feed":"Eighteen people with three ropes walked the replica 100 meters in 40 minutes."},
+  {"q":"What did ancient DNA suggest about Rapa Nui before European contact?","opts":["A severe population collapse in the 1600s","No sign of a severe collapse in the 1600s","The island was empty","Everyone arrived from Europe"],"ok":1,"feed":"Ancient genomes found no sign of a severe 1600s collapse; the population grew steadily until contact."}
  ],
  "mysteries/the-wow-signal-mystery": [
   {
