@@ -6574,3 +6574,20 @@ a.footer-logo{text-decoration:none;color:inherit}
     color:var(--color-text);
   }
 }
+
+/* Reforço (2026-12-14): na página inicial o botão fica dentro de
+   .header e a regra antiga de hover bege era mais forte que a
+   correção acima. Mesma força, no fim do ficheiro, para toque. */
+@media (hover:none), (pointer:coarse){
+  [data-theme] .header .theme-toggle:hover,
+  [data-theme="light"] .header .theme-toggle:hover,
+  [data-theme] .header .theme-toggle:active,
+  [data-theme] .theme-toggle:hover,
+  [data-theme] .theme-toggle:active,
+  .policy-theme-toggle:hover,
+  .games-theme-toggle:hover,
+  .home-theme-toggle:hover{
+    background-color:var(--color-surface);
+    color:var(--color-text);
+  }
+}
