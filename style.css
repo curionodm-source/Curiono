@@ -5623,6 +5623,11 @@ body:has(.game-page-wrap.expandido) > main {
     .game-page-wrap.expandido .games-intro,
     .game-page-wrap.expandido .nota-ia { display: none; }
 }
+/* Mobile expandido: o aviso ao lado empurrava o jogo um pouco para fora da tela.
+   Esconder só o aviso, só no mobile expandido — tamanho e controles intactos. */
+@media (pointer: coarse) {
+    .game-page-wrap.expandido .nota-ia { display: none; }
+}
 .game-page-wrap.expandido .game-canvas {
     width: min(100vw, calc(100dvh * 800 / 560));
     height: auto;
