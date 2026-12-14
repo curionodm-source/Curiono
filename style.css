@@ -5613,6 +5613,16 @@ body:has(.game-page-wrap.expandido) > main {
 
 .game-page-wrap.expandido .game-howto,
 .game-page-wrap.expandido .game-links { display: none; }
+/* Desktop expandido: só o jogo, centralizado — sem o texto de explicação ao lado.
+   O mobile (pointer: coarse) não é afetado por esta regra. */
+@media (hover: hover) and (pointer: fine) {
+    .game-page-wrap.expandido {
+        align-items: center;
+        justify-content: center;
+    }
+    .game-page-wrap.expandido .games-intro,
+    .game-page-wrap.expandido .nota-ia { display: none; }
+}
 .game-page-wrap.expandido .game-canvas {
     width: min(100vw, calc(100dvh * 800 / 560));
     height: auto;
