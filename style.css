@@ -6591,3 +6591,9 @@ a.footer-logo{text-decoration:none;color:inherit}
     color:var(--color-text);
   }
 }
+
+/* Página de salvos: conteúdo curto, rodapé normal lá no final
+   da tela (sem a faixa vazia embaixo que parecia barra grossa). */
+body.curolo-saved-body{display:flex;flex-direction:column;min-height:100vh}
+body.curolo-saved-body .curolo-saved-page{flex:1 0 auto;width:100%}
+body.curolo-saved-body .footer{flex:none}
