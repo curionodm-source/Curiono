@@ -246,6 +246,118 @@
             o.start(); o.stop(audioCtx.currentTime + (dur || 0.16));
         } catch (e) {}
     }
+    var stepSide = 0;
+    function stepSound(speedRatio) {
+        if (muted) return;
+        try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            stepSide = 1 - stepSide;
+            var t = audioCtx.currentTime;
+            // terra macia: ruído grave e baixinho, como patinhas na terra
+            var dur = 0.09, len = Math.floor(audioCtx.sampleRate * dur);
+            var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+            var d = buf.getChannelData(0), last = 0;
+            for (var i = 0; i < len; i++) {
+                var white = Math.random() * 2 - 1;
+                last = last * 0.72 + white * 0.28;
+                d[i] = last * Math.sin(Math.PI * i / len);
+            }
+            var src = audioCtx.createBufferSource(); src.buffer = buf;
+            var f = audioCtx.createBiquadFilter(); f.type = 'lowpass';
+            f.frequency.value = stepSide ? 520 : 430;
+            var g = audioCtx.createGain();
+            g.gain.setValueAtTime(0.012 + speedRatio * 0.016, t);
+            g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+            src.connect(f); f.connect(g); g.connect(audioCtx.destination); src.start();
+            // de vez em quando, uma folhinha seca estala bem baixinho
+            if (Math.random() < 0.35) {
+                var dur2 = 0.035, len2 = Math.floor(audioCtx.sampleRate * dur2);
+                var buf2 = audioCtx.createBuffer(1, len2, audioCtx.sampleRate);
+                var d2 = buf2.getChannelData(0);
+                for (var j = 0; j < len2; j++)
+                    d2[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / len2, 2.6);
+                var src2 = audioCtx.createBufferSource(); src2.buffer = buf2;
+                var f2 = audioCtx.createBiquadFilter(); f2.type = 'bandpass';
+                f2.frequency.value = 2600 + Math.random() * 900; f2.Q.value = 0.9;
+                var g2 = audioCtx.createGain();
+                g2.gain.setValueAtTime(0.006 + speedRatio * 0.008, t + 0.012);
+                g2.gain.exponentialRampToValueAtTime(0.0008, t + 0.012 + dur2);
+                src2.connect(f2); f2.connect(g2); g2.connect(audioCtx.destination);
+                src2.start(t + 0.012);
+            }
+        } catch (e) {}
+    }
+
+    // Música de fundo 100% original, composta e gerada em código para o
+    // Zombie Ant (sem samples nem melodias de terceiros): marimba suave,
+    // baixo macio e almofada de floresta misteriosa, em loop baixinho.
+    var musicOn = false, musicTimer = null, musicStep = 0, musicNext = 0, musicGain = null;
+    function musicNote(freq, t, dur, vol, type) {
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type || 'sine'; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+        o.connect(g); g.connect(musicGain);
+        o.start(t); o.stop(t + dur + 0.05);
+    }
+    function scheduleMusic() {
+        if (!musicOn || !audioCtx) return;
+        var spb = 60 / 92 / 2; // colcheias a 92 bpm
+        while (musicNext < audioCtx.currentTime + 0.35) {
+            var bar = Math.floor(musicStep / 16) % 4;
+            var beat = musicStep % 16;
+            var roots = [110, 87.31, 130.81, 98];       // A2 F2 C3 G2
+            var chords = [[220, 261.63, 329.63], [174.61, 220, 261.63],
+                          [196, 261.63, 329.63], [196, 246.94, 293.66]];
+            var melody = [440, 0, 523.25, 0, 659.25, 0, 523.25, 587.33,
+                          440, 0, 392, 0, 440, 0, 0, 0,
+                          349.23, 0, 440, 0, 523.25, 0, 440, 392,
+                          349.23, 0, 0, 0, 329.63, 0, 0, 0,
+                          392, 0, 523.25, 0, 659.25, 0, 783.99, 659.25,
+                          587.33, 0, 523.25, 0, 0, 0, 0, 0,
+                          493.88, 0, 587.33, 0, 493.88, 440, 392, 0,
+                          440, 0, 0, 0, 0, 0, 0, 0];
+            if (beat === 0) {
+                musicNote(roots[bar], musicNext, 1.9, 0.16, 'triangle');
+                chords[bar].forEach(function (f) { musicNote(f, musicNext, 2.0, 0.028, 'sine'); });
+            }
+            if (beat === 8) musicNote(roots[bar] * 1.5, musicNext, 1.2, 0.07, 'triangle');
+            var m = melody[musicStep % 64];
+            if (m) {
+                musicNote(m, musicNext, 0.55, 0.11, 'sine');
+                musicNote(m * 2, musicNext, 0.22, 0.018, 'sine');
+            }
+            if (beat % 4 === 2) musicNote(roots[bar] * 4, musicNext, 0.18, 0.012, 'triangle');
+            musicStep++;
+            musicNext += spb;
+        }
+        if (musicGain) musicGain.gain.setTargetAtTime(muted ? 0.0001 : 0.32, audioCtx.currentTime, 0.15);
+    }
+    function startMusic() {
+        if (musicOn || muted) return;
+        try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            if (!musicGain) {
+                musicGain = audioCtx.createGain();
+                musicGain.gain.value = 0.0001;
+                var lp = audioCtx.createBiquadFilter();
+                lp.type = 'lowpass'; lp.frequency.value = 2400;
+                musicGain.connect(lp); lp.connect(audioCtx.destination);
+                var delay = audioCtx.createDelay(1); delay.delayTime.value = 0.326;
+                var fb = audioCtx.createGain(); fb.gain.value = 0.22;
+                var wet = audioCtx.createGain(); wet.gain.value = 0.16;
+                musicGain.connect(delay); delay.connect(fb); fb.connect(delay);
+                delay.connect(wet); wet.connect(lp);
+            }
+            musicOn = true;
+            musicNext = audioCtx.currentTime + 0.08;
+            scheduleMusic();
+            musicTimer = setInterval(scheduleMusic, 120);
+        } catch (e) {}
+    }
     function sfx(name) {
         if (name === 'food') { tone(660, 0.12, 'sine', 0.09); setTimeout(function () { tone(990, 0.16, 'sine', 0.08); }, 70); }
         else if (name === 'hurt') { tone(180, 0.3, 'sawtooth', 0.1); }
@@ -1058,7 +1170,7 @@
             burst(player.x, player.y, '#bae6fd', 10, 90);
         }
     }
-    canvas.addEventListener('pointerdown', function (e) {
+    canvas.addEventListener('pointerdown', function (e) { startMusic();
         e.preventDefault();
         try { canvas.focus({ preventScroll: true }); } catch (err) { canvas.focus(); }
         var p = toGame(e);
@@ -1105,6 +1217,7 @@
     canvas.addEventListener('pointerup', endPointer);
     canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     canvas.addEventListener('pointercancel', endPointer);
+    window.addEventListener('keydown', function () { startMusic(); }, { once: false });
     window.addEventListener('keydown', function (e) {
         // The page keeps its keyboard: when focus is on a link, button, or
         // field outside the canvas, Space/Enter/arrows belong to that
@@ -1421,11 +1534,11 @@
 
     // ---------- IA das zombies ----------
     var AI = {
-        wanderer:  { detect: 118, chaseMul: 1.5,  memory: 1.8, turn: 3.4 },
-        patroller: { detect: 142, chaseMul: 1.62, memory: 2.4, turn: 3.8 },
-        chaser:    { detect: 218, chaseMul: 1.92, memory: 3.4, turn: 4.6 },
-        guardian:  { detect: 185, chaseMul: 1.78, memory: 2.8, turn: 4.1 },
-        infected:  { detect: 165, chaseMul: 1.72, memory: 2.6, turn: 4.9 }
+        wanderer:  { detect: 138, chaseMul: 1.85, memory: 2.6, turn: 3.9 },
+        patroller: { detect: 162, chaseMul: 1.95, memory: 3.2, turn: 4.3 },
+        chaser:    { detect: 232, chaseMul: 2.15, memory: 4.2, turn: 5.0 },
+        guardian:  { detect: 202, chaseMul: 2.0,  memory: 3.6, turn: 4.6 },
+        infected:  { detect: 184, chaseMul: 1.98, memory: 3.4, turn: 5.3 }
     };
     function zombieCanSee(z, L) {
         var ai = AI[z.type];
@@ -1440,9 +1553,8 @@
         if (sprintT > 0 && !hidden) detect *= 1.16;
         if (d > detect) return false;
         if (!hasLineOfSight(z.x, z.y, player.x, player.y, 4)) return false;
-        if (d < 72 || hidden) return true;
-        var facing = Math.abs(angleDiff(Math.atan2(dy, dx), z.angle));
-        return facing < (z.type === 'chaser' ? 1.28 : 1.08);
+        // Percebe a Lina de qualquer lado: frente, lados e costas.
+        return true;
     }
     function randomPatrolTarget(z) {
         for (var i = 0; i < 42; i++) {
@@ -1513,6 +1625,15 @@
         var ai = AI[z.type];
         var dPlayer = Math.sqrt(dist2(z.x, z.y, player.x, player.y));
         var sees = zombieCanSee(z, L);
+        if (!sees && z.mode !== 'chase' && !hidden && player.speed > 85 && dPlayer < 185) {
+            z.suspectT = (z.suspectT || 0) + dt;
+            z.lastSeenX = player.x; z.lastSeenY = player.y;
+            if (z.suspectT > 0.45) {
+                if (z.mode !== 'search') z.alertT = 0.8;
+                z.mode = 'search';
+                z.searchT = Math.max(z.searchT || 0, 1.6);
+            }
+        } else z.suspectT = 0;
         if (sees) {
             if (z.mode !== 'chase') {
                 z.alertT = 0.85;
@@ -1542,7 +1663,7 @@
                 ty = clamp(player.y + player.vy * lead, PLAY.y + 28, PLAY.y + PLAY.h - 28);
                 if (pointInObstacle(tx, ty, 26)) { tx = player.x; ty = player.y; }
             }
-            speed = Math.min(baseSpeed * ai.chaseMul, L.smart ? 174 : 166);
+            speed = Math.min(baseSpeed * ai.chaseMul, L.smart ? 196 : 188);
             if (z.type === 'infected') {
                 z.burstT -= dt;
                 if (z.burstT < -0.72) z.burstT = rand(1.5, 3.1);
@@ -1550,10 +1671,11 @@
             }
         } else if (z.mode === 'search') {
             tx = z.lastSeenX; ty = z.lastSeenY;
-            speed = baseSpeed * 1.28;
+            speed = baseSpeed * 1.55;
             if (dist2(z.x, z.y, tx, ty) < 34 * 34) {
                 z.searchT -= dt;
                 z.angle += dt * (z.type === 'infected' ? 2.5 : 1.7);
+                if (dPlayer < 150 && !hidden) { tx = player.x; ty = player.y; }
                 tx = null;
                 if (z.searchT <= 0) { z.mode = 'return'; z.returnT = 0; }
             } else {
@@ -1881,7 +2003,10 @@
             var targetAngle = Math.atan2(player.y - beforeY, player.x - beforeX);
             var maxTurn = (player.speed < 70 ? 7.5 : 10.5) * dt;
             player.angle += clamp(angleDiff(targetAngle, player.angle), -maxTurn, maxTurn);
+            var stepIndex = Math.floor(player.phase / Math.PI);
             player.phase += travelled * 0.082;
+            if (Math.floor(player.phase / Math.PI) !== stepIndex)
+                stepSound(Math.min(1, player.speed / 220));
         }
         player.cover = coverAt(player.x, player.y);
         hidden = !!(player.cover && coverEnergy > 0 && sprintT <= 0 &&
@@ -2027,7 +2152,6 @@
                 hurtPlayer(player.x + Math.cos(player.angle) * 24, player.y + Math.sin(player.angle) * 24);
             }
         } else exposure = Math.max(0, exposure - dt * 1.8);
-
         if (queen && !queen.fallen) updateQueen(dt);
         for (var ri = rings.length - 1; ri >= 0; ri--) {
             var ring = rings[ri];
@@ -2119,25 +2243,46 @@
             var cropCx = (srcX + srcW / 2 - fullW / 2) / fullW * aw;
             var cropCy = (srcY + srcH / 2 - fullH / 2) / fullH * ah;
             var breathe2 = opts.idle ? 1 + Math.sin(elapsed * 2.6) * 0.018 : 1;
+            var gait = opts.idle ? 0 : Math.min(1, (opts.speed || 120) / 200);
+            var phGait = phase * 1.9;
+            var swayX = Math.sin(phGait) * 2.1 * gait * scale;
+            var bobY = Math.abs(Math.cos(phGait)) * 1.7 * gait * scale;
+            var roll = Math.sin(phGait) * 0.035 * gait;
             ctx.save();
-            ctx.translate(x, y);
-            ctx.rotate(angle + Math.PI / 2);
-            ctx.scale(breathe2, breathe2);
+            ctx.translate(x + Math.cos(angle + Math.PI / 2) * swayX, y + Math.sin(angle + Math.PI / 2) * swayX - bobY);
+            ctx.rotate(angle + Math.PI / 2 + roll);
+            ctx.scale(breathe2, breathe2 * (1 - Math.abs(Math.cos(phGait)) * 0.012 * gait));
             ctx.globalAlpha = alpha;
             ctx.fillStyle = 'rgba(0,0,0,.20)';
-            ctx.beginPath(); ctx.ellipse(2, 6, aw * 0.27, ah * 0.38, 0, 0, 6.29); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(2, 6 + bobY, aw * (0.27 - Math.abs(Math.cos(phGait)) * 0.02 * gait), ah * 0.38, 0, 0, 6.29); ctx.fill();
             var ph = opts.idle ? elapsed * 3.2 : phase * 1.9;
-            var amp = (opts.idle ? 0.9 : 2.6) * scale;
+            var amp = (opts.idle ? 0.9 : 2.2 + gait * 1.7) * scale;
             // Fewer, larger tiles on small screens; same leg-wave identity.
-            var cols = 8;
-            var rows = 12;
+            var cols = 16;
+            var rows = 24;
             var tw = cropW / cols, th = cropH / rows;
             for (var r2 = 0; r2 < rows; r2++) {
                 for (var c2 = 0; c2 < cols; c2++) {
                     var u = c2 / cols, v = r2 / rows;
                     var leg = Math.abs(u - 0.5) * 2;
-                    var offX = Math.sin(ph - v * 6.5) * amp * (0.25 + leg * 1.5);
-                    var offY = Math.cos(ph - v * 6.5 + (u < 0.5 ? 0 : Math.PI)) * amp * 0.8 * leg * leg;
+                    var legW = Math.max(0, leg - 0.34) / 0.66;
+                    legW = legW * legW * (3 - 2 * legW);
+                    var pair = v < 0.42 ? 0 : (v < 0.62 ? 1 : 2);
+                    var tripod = ((pair + (u < 0.5 ? 0 : 1)) % 2) * Math.PI;
+                    var cyc = ((ph + tripod) % (Math.PI * 2)) / (Math.PI * 2);
+                    var swingPhase = cyc < 0.5;
+                    var t01 = swingPhase ? cyc * 2 : (cyc - 0.5) * 2;
+                    var stride = swingPhase
+                        ? -1 + 2 * (t01 * t01 * (3 - 2 * t01))
+                        : 1 - 2 * t01;
+                    var lift = swingPhase ? Math.sin(t01 * Math.PI) : 0;
+                    var bodyW = 1 - legW;
+                    var offX = Math.sin(ph) * amp * 0.16 * bodyW
+                        + (u < 0.5 ? -1 : 1) * lift * amp * 0.34 * legW
+                        + (v < 0.22 ? Math.sin(ph - 0.9) * amp * 0.5 * (0.22 - v) * 4.5 : 0);
+                    var offY = stride * amp * 1.55 * legW
+                        - lift * amp * 0.22 * legW
+                        + Math.sin(ph + (v - 0.5) * 2.2) * amp * 0.14 * bodyW;
                     ctx.drawImage(im, srcX + u * srcW, srcY + v * srcH,
                         srcW / cols + 1, srcH / rows + 1,
                         cropCx - cropW / 2 + c2 * tw + offX,
@@ -3094,7 +3239,7 @@
             var alpha = player.inv > 0 ? (reduced ? 0.65 : (Math.sin(elapsed * 22) > 0 ? 0.35 : 0.85)) : (hidden ? 0.72 : 1);
             var lean = player.moving ? Math.max(-1, Math.min(1, (player.vx * Math.cos(player.angle) + player.vy * Math.sin(player.angle)) / 218)) : 0;
             drawAntTop(player.x, player.y, player.angle, player.phase, false, alpha, 1.12, {
-                idle: !player.moving, lean: lean, startle: startleT > 0
+                idle: !player.moving, lean: lean, startle: startleT > 0, speed: player.speed
             });
             if (carrying) {
                 drawFood({
