@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+
+<!-- ===== CABEÇALHO DO DOCUMENTO ===== -->
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KSX1R68DSR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-KSX1R68DSR');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Zombie Ant — Zbieraczka | Minigry CurOLO</title>
+    <meta name="robots" content="max-image-preview:large">
+    <meta name="description" content="Zagraj w Zombie Ant — Zbieraczka: poprowadź Linę przez zainfekowany las, zbieraj jedzenie na 10 poziomach, chowaj się pod liśćmi i unikaj świecących stref zarodników.">
+    <link rel="canonical" href="https://cur-olo.xyz/pl/games/zombie-ant/">
+<link rel="alternate" hreflang="en" href="https://cur-olo.xyz/games/zombie-ant/">
+<link rel="alternate" hreflang="pl" href="https://cur-olo.xyz/pl/games/zombie-ant/">
+<link rel="alternate" hreflang="x-default" href="https://cur-olo.xyz/games/zombie-ant/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Zombie Ant — Zbieraczka | Minigry CurOLO">
+    <meta property="og:description" content="Zagraj w Zombie Ant — Zbieraczka: poprowadź Linę przez zainfekowany las, zbieraj jedzenie na 10 poziomach, chowaj się pod liśćmi i unikaj świecących stref zarodników.">
+    <meta property="og:url" content="https://cur-olo.xyz/pl/games/zombie-ant/">
+    <meta property="og:image" content="https://cur-olo.xyz/articles/nature/zombie-ants-fungus/cover.svg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/style.css?v=20261214-botao-branco">
+    <!-- Imagens do jogo desde cedo, para a primeira tela já ser a versão realista -->
+    <link rel="preload" as="image" href="/images/game/floor.svg">
+    <link rel="preload" as="image" href="/images/game/lina.svg">
+    <link rel="preload" as="image" href="/images/game/zombie.svg">
+    <link rel="preload" as="image" href="/images/game/fungus.svg">
+    <link rel="preload" as="image" href="/images/game/nest.svg">
+    <link rel="preload" as="image" href="/images/game/queen.svg">
+    <link rel="preload" as="image" href="/images/game/leaf.svg">
+    <link rel="preload" as="image" href="/images/game/log.svg">
+    <link rel="preload" as="image" href="/images/game/rock.svg">
+    <link rel="preload" as="image" href="/images/game/berry.svg">
+    <link rel="preload" as="image" href="/images/game/crumb.svg">
+    <link rel="preload" as="image" href="/images/game/fruit.svg">
+    <link rel="preload" as="image" href="/images/game/honey.svg">
+    <link rel="preload" as="image" href="/images/game/mushroom.svg">
+    <link rel="preload" as="image" href="/images/game/aphid.svg">
+    <link rel="preload" as="image" href="/images/game/sugar.svg">
+    <link rel="preload" as="image" href="/images/game/crystal.svg">
+    <link rel="preload" as="image" href="/images/game/flower.svg">
+    <link rel="preload" as="image" href="/images/game/water.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="/logo/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/logo/logo.png">
+    <script>
+        (function() {
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem('curOLO-theme'); } catch (e) {}
+            const theme = savedTheme || 'dark'; // CurOLO opens dark by default; a saved choice wins
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</head>
+<body class="games-page">
+    <!-- ===== BOTÃO VOLTAR ===== -->
+    <div class="about-back-nav">
+        <a href="/pl/games/" class="about-back-button" aria-label="Wszystkie minigry" title="Wszystkie minigry">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </a>
+        <button class="theme-toggle games-theme-toggle" id="gamesThemeToggle" type="button" aria-label="Przełącz motyw" title="Przełącz motyw">
+            <span class="theme-icon moon-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+            <span class="theme-icon sun-icon" aria-hidden="true" style="display: none;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+        </button>
+    </div>
+    <script>
+    (function () {
+        var btn = document.getElementById('gamesThemeToggle');
+        if (!btn) return;
+        var moon = btn.querySelector('.moon-icon');
+        var sun = btn.querySelector('.sun-icon');
+        function paint(theme) {
+            var light = theme === 'light';
+            moon.style.display = light ? '' : 'none';
+            sun.style.display = light ? 'none' : '';
+            btn.setAttribute('aria-label', light ? 'Przełącz na tryb ciemny' : 'Przełącz na tryb jasny');
+            btn.setAttribute('title', light ? 'Przełącz na tryb ciemny' : 'Przełącz na tryb jasny');
+        }
+        paint(document.documentElement.getAttribute('data-theme') || 'dark');
+        btn.addEventListener('click', function () {
+            var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem('curOLO-theme', next); } catch (e) {}
+            paint(next);
+        });
+    })();
+    </script>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main class="main-content">
+        <section class="games-hero">
+            <h1 class="games-title">Zombie Ant — Zbieraczka</h1>
+            <p class="games-subtitle">Poprowadź Linę, zbieraczkę, przez zainfekowany las. Zbieraj jedzenie, chowaj się pod liśćmi, przechytrz patrole — i nigdy nie dotykaj świecących stref zarodników.</p>
+        </section>
+
+        <section class="game-page-wrap">
+            <canvas id="zombieAntGame" class="game-canvas" width="800" height="560" tabindex="0" role="application" aria-label="Minigra Zombie Ant — Zbieraczka. Używaj strzałek lub WASD, aby poruszać Liną, spacji do sprintu, Enter, aby potwierdzić, i P, aby pauzować. Zbieraj jedzenie, noś je do gniazda i unikaj świecących stref zarodników."></canvas>
+            <p class="game-howto">Przeciągaj, aby chodzić — albo kliknij grę i używaj strzałek / WASD, naciskając spację, aby sprintować. Noś jedzenie do gniazda, chowaj się pod liśćmi lub w tunelach, unikaj śladów zarodników i dotknij <span class="game-expand-icon" aria-hidden="true"><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span> aby powiększyć grę.</p>
+            <p class="nota-ia" style="text-align:center">Grafika gry została wygenerowana przez AI.</p>
+            <div class="game-links">
+                <a href="/pl/games/"><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v2.5a3 3 0 0 1-5.2 2L15 15.5H9L7.2 17.5A3 3 0 0 1 2 15.5V13a4 4 0 0 1 4-4z"/><path d="M6.5 12h3M8 10.5v3"/><path d="M15.5 11h.01M18 13.5h.01"/></svg>Wszystkie minigry</a>
+                <a href="/pl/articles/nature/zombie-ants-fungus/"><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>Przeczytaj historię</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/pl/zombie-ant-game.js?v=20261214-pl1" defer></script>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <a class="footer-logo" href="/pl/" aria-label="Strona główna CurOLO">
+                    <img width="320" height="306" src="/logo/logo.svg?v=20261213-dieta" alt="Logo CurOLO" class="footer-logo-image">
+                    <span class="footer-logo-text">CurOLO</span></a>
+                <p class="footer-tagline">Odkrywaj. Poznawaj. Rozumiej.</p>
+            </div>
+            <div class="footer-right">
+                <nav class="footer-policy" aria-label="O nas i zasady">
+                    <a href="/pl/about/" class="footer-link">O nas</a>
+                    <a href="/pl/privacy-policy/" class="footer-link">Polityka prywatności</a>
+                    <a href="/Regulamin/curiono-terms-of-use.html" class="footer-link">Regulamin</a>
+                    <a href="/pl/contact/" class="footer-link">Kontakt</a>
+                </nav>
+            </div>
+        </div>
+    </footer>
+    <script src="/js/pl/curolo-icons-b.js?v=20261214-pl1"></script>
+<script src="/js/lang.js?v=20261214-pl1" defer></script>
+</body>
+</html>

@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+
+<!-- ===== CABEÇALHO DA PÁGINA INICIAL ===== -->
+<head>
+
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KSX1R68DSR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KSX1R68DSR');
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>CurOLO - Odkrywaj. Poznawaj. Rozumiej.</title>
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://cur-olo.xyz/pl/">
+<link rel="alternate" hreflang="en" href="https://cur-olo.xyz/">
+<link rel="alternate" hreflang="pl" href="https://cur-olo.xyz/pl/">
+<link rel="alternate" hreflang="x-default" href="https://cur-olo.xyz/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CurOLO">
+    <meta property="og:title" content="CurOLO - Odkrywaj. Poznawaj. Rozumiej.">
+    <meta property="og:description" content="CurOLO odkrywa historię, naukę, przyrodę, kulturę i tajemnice prostym, jasnym językiem, wyjaśniając trudne słowa podczas czytania.">
+    <meta property="og:url" content="https://cur-olo.xyz/pl/">
+    <meta property="og:image" content="https://cur-olo.xyz/logo/logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="description" content="CurOLO odkrywa historię, naukę, przyrodę, kulturę i tajemnice prostym, jasnym językiem, wyjaśniając trudne słowa podczas czytania.">
+    <link rel="stylesheet" href="/style.css?v=20261214-botao-branco">
+    <link rel="stylesheet" href="/category-layout.css?v=20261213-icones-b9">
+    <style>
+    /* Cortina de abertura v2 — este CSS fica dentro da página para a cortina
+       nunca ficar sem os seus estilos (a página e os estilos chegam juntos). */
+#cortina {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100000;
+    background: radial-gradient(ellipse at 50% 42%, #0a1a33 0%, #03040f 68%);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    animation: cortina-subir 0.8s cubic-bezier(0.76, 0, 0.24, 1) 2.2s forwards;
+}
+.cortina-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+}
+.cortina-polvo {
+    width: 110px;
+    height: auto;
+    filter: brightness(0) sepia(1) hue-rotate(190deg) saturate(5) brightness(1.2) drop-shadow(0 0 22px rgba(60, 201, 214, 0.55));
+    animation: polvo-aparecer 0.9s ease 0.1s both;
+}
+.cortina-palavra {
+    overflow: hidden;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: clamp(32px, 8vw, 56px);
+    letter-spacing: 0.02em;
+    color: #f2f4ff;
+    white-space: nowrap;
+}
+.cortina-palavra span {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: letra-subir 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(0.35s + var(--i, 0) * 60ms);
+}
+.cortina-slogan {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #9db8d6;
+    opacity: 0;
+    animation: slogan-aparecer 0.8s ease 1.3s forwards;
+}
+@keyframes polvo-aparecer {
+    from { opacity: 0; transform: translateY(14px) scale(0.94); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes letra-subir {
+    to { transform: translateY(0); }
+}
+@keyframes slogan-aparecer {
+    to { opacity: 1; }
+}
+@keyframes cortina-subir {
+    to { transform: translateY(-101%); visibility: hidden; }
+}
+/* Cortina clara: creme quente como a página, polvo em sombra teal, letras escuras */
+[data-theme="light"] #cortina {
+    background: radial-gradient(ellipse at 50% 42%, #FFFDF7 0%, #F2EBDD 55%, #E9DEC9 100%);
+}
+[data-theme="light"] .cortina-polvo {
+    filter: brightness(0) sepia(1) hue-rotate(140deg) saturate(3) brightness(0.75) drop-shadow(0 0 18px rgba(13, 110, 126, 0.35));
+}
+[data-theme="light"] .cortina-palavra { color: #17242E; }
+[data-theme="light"] .cortina-slogan { color: #0D6E7E; }
+/* Já viu a cortina hoje: entra direto, sem esperar */
+html.sem-cortina #cortina { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    #cortina { display: none; }
+}
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        (function() {
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem('curOLO-theme'); } catch (e) {}
+            const theme = savedTheme || 'dark'; // CurOLO opens dark by default; a saved choice wins
+            document.documentElement.setAttribute('data-theme', theme);
+            // Curtain once a day: only on the first homepage entry of the day.
+            try {
+                const hoje = new Date();
+                const dia = hoje.getFullYear() + '-' + (hoje.getMonth() + 1) + '-' + hoje.getDate();
+                if (localStorage.getItem('curOLO-cortina-dia') === dia) {
+                    document.documentElement.classList.add('sem-cortina');
+                } else {
+                    localStorage.setItem('curOLO-cortina-dia', dia);
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="icon" href="/logo/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/logo/logo.png">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "WebSite", "name": "CurOLO", "url": "https://cur-olo.xyz/", "description": "CurOLO explores history, science, nature, culture, and mysteries in clear, simple language.", "publisher": {"@type": "Organization", "name": "CurOLO", "url": "https://cur-olo.xyz/about/", "logo": {"@type": "ImageObject", "url": "https://cur-olo.xyz/logo/logo.png"}}}
+    </script>
+</head>
+<body>
+    <div id="cortina" aria-hidden="true"><div class="cortina-conteudo"><img width="320" height="306" class="cortina-polvo" src="/logo/logo.svg?v=20261213-dieta" alt=""><div class="cortina-palavra" id="cortinaPalavra">CurOLO ✦</div><div class="cortina-slogan">Odkrywaj. Poznawaj. Rozumiej.</div></div></div>
+    <script>
+    (function () {
+        var el = document.getElementById('cortinaPalavra');
+        if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var texto = el.textContent;
+        el.innerHTML = '';
+        Array.prototype.forEach.call(texto, function (ch, i) {
+            var s = document.createElement('span');
+            s.style.setProperty('--i', i);
+            s.textContent = ch === ' ' ? '\u00A0' : ch;
+            el.appendChild(s);
+        });
+    })();
+    </script>
+    <!-- ===== CABEÇALHO E LOGO ===== -->
+    <header class="header header-non-sticky">
+        <div class="header-content">
+            <a class="logo-section" href="/pl/" aria-label="Strona główna CurOLO" style="text-decoration:none;color:inherit">
+                <img width="320" height="306" src="/logo/logo.svg?v=20261213-dieta" alt="Logo CurOLO" class="logo-image">
+                <div class="logo-text">
+                    <h1 class="logo-title">CurOLO</h1>
+                    <p class="tagline">Odkrywaj. Poznawaj. Rozumiej.</p>
+                </div>
+            </a>
+            
+            <!-- ===== MENU HAMBÚRGUER MOBILE ===== -->
+            <button
+    class="mobile-menu-toggle"
+    type="button"
+    aria-label="Otwórz menu nawigacji"
+    aria-expanded="false"
+    aria-controls="main-navigation">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+            
+            <!-- ===== NAVEGAÇÃO DESKTOP ===== -->
+            <nav class="nav" id="main-navigation">
+                <button class="nav-filter active" data-category="all" aria-pressed="true">Strona główna</button>
+                <button class="nav-filter" data-category="history" aria-pressed="false">Historia</button>
+                <button class="nav-filter" data-category="science" aria-pressed="false">Nauka</button>
+                <button class="nav-filter" data-category="culture" aria-pressed="false">Kultura</button>
+                <button class="nav-filter" data-category="nature" aria-pressed="false">Przyroda</button>
+                <button class="nav-filter" data-category="technology" aria-pressed="false">Technologia</button>
+                <button class="nav-filter" data-category="mysteries" aria-pressed="false">Tajemnice</button>
+                <span class="nav-explore-row"><a class="nav-filter nav-games-link" href="/pl/games/"><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v2.5a3 3 0 0 1-5.2 2L15 15.5H9L7.2 17.5A3 3 0 0 1 2 15.5V13a4 4 0 0 1 4-4z"/><path d="M6.5 12h3M8 10.5v3"/><path d="M15.5 11h.01M18 13.5h.01"/></svg>Gry</a><a class="nav-saved-icon" href="/pl/saved/" aria-label="Zapisane artykuły" title="Zapisane artykuły"><svg class="curolo-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></a></span>
+            </nav>
+
+            <button class="curolo-icon-btn" type="button" data-curolo-search aria-label="Szukaj artykułów" title="Szukaj">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+            </button>
+            <!-- Botão de luz normal (lua/sol), junto ao Mini Games -->
+            <button class="theme-toggle home-theme-toggle" id="homeThemeToggle" type="button" aria-label="Przełącz motyw" title="Przełącz motyw">
+                <span class="theme-icon moon-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+                <span class="theme-icon sun-icon" aria-hidden="true" style="display: none;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+            </button>
+            <script>
+            (function () {
+                var btn = document.getElementById('homeThemeToggle');
+                if (!btn) return;
+                var moon = btn.querySelector('.moon-icon');
+                var sun = btn.querySelector('.sun-icon');
+                function paint(theme) {
+                    var light = theme === 'light';
+                    moon.style.display = light ? '' : 'none';
+                    sun.style.display = light ? 'none' : '';
+                    btn.setAttribute('aria-label', light ? 'Przełącz na tryb ciemny' : 'Przełącz na tryb jasny');
+                    btn.setAttribute('title', light ? 'Przełącz na tryb ciemny' : 'Przełącz na tryb jasny');
+                }
+                paint(document.documentElement.getAttribute('data-theme') || 'dark');
+                btn.addEventListener('click', function () {
+                    var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                    document.documentElement.setAttribute('data-theme', next);
+                    try { localStorage.setItem('curOLO-theme', next); } catch (e) {}
+                    paint(next);
+                });
+            })();
+            </script>
+            
+<!-- Botão de Artigo Aleatório (Dado Novo) -->
+<button id="btn-dado-surpresa" class="icon-btn" type="button" title="Losowy artykuł" aria-label="Losowy artykuł" aria-haspopup="dialog">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icone-dado">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+        <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"></circle>
+        <circle cx="15.5" cy="15.5" r="1.5" fill="currentColor" stroke="none"></circle>
+        <circle cx="15.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"></circle>
+        <circle cx="8.5" cy="15.5" r="1.5" fill="currentColor" stroke="none"></circle>
+        <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"></circle>
+    </svg>
+</button>
+        </div>
+    </header>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main class="main-content">
+        <!-- ===== SEÇÃO DE DESTAQUE PRINCIPAL ===== -->
+        <section class="hero-section">
+            <div class="hero-main">
+                <div class="hero-text-panel">
+                    <span class="category-label">HISTORIA</span>
+                    <h2 class="hero-title">Zaginiona Biblioteka<br>Aleksandryjska</h2>
+                    <p class="hero-description">Nie została zniszczona w jedną noc. Największa biblioteka starożytnego świata gasła powoli przez politykę, wojny, zaniedbanie i czas.</p>
+                    <a href="/pl/articles/history/the-lost-library-of-alexandria/" class="cta-button">
+                        Czytaj całą historię
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                    <div class="hero-metadata">
+                        <span>13 grudnia 2026</span>
+                    </div>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img width="1200" height="771" fetchpriority="high" src="/articles/history/the-lost-library-of-alexandria/cover.svg?v=20261213-dieta" alt="Prawdziwe zdjęcie ruin Serapeum w Aleksandrii, gdzie stała mniejsza biblioteka-córka" class="hero-image">
+                    <span class="foto-credito">Zdjęcie: Iris Fernandez, CC BY 2.0</span>
+                </div>
+            </div>
+            
+            <!-- ===== CURIOSIDADE DO DIA ===== -->
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">Ciekawostka dnia</h3>
+                <div class="sidebar-image-wrapper">
+                    <img id="curiosidade-imagem" width="640" height="411" loading="lazy" decoding="async" src="/articles/curiosity-of-the-day/cover-card.svg?v=20261213-dieta" alt="Prawdziwe zdjęcie złotej maski grobowej Tutanchamona w muzeum" class="sidebar-image">
+                </div>
+                <p class="sidebar-credito" id="curiosidade-credito">Zdjęcie: Thomas Clouet, CC BY 4.0</p>
+                <h4 class="sidebar-article-title" id="curiosidade-titulo">Grobowiec Tutanchamona: odkrycie, które wstrząsnęło światem</h4>
+                <p class="sidebar-description" id="curiosidade-descricao">Szesnaście stopni, zapieczętowane drzwi i „cudowne rzeczy”.</p>
+                <a href="/pl/articles/curiosity-of-the-day/" class="sidebar-button" id="curiosidade-link">Dowiedz się więcej</a>
+            </div>
+        </section>
+
+        <!-- ===== ESTATÍSTICAS ===== -->
+        <section class="stats-strip revelar" aria-label="CurOLO w liczbach">
+            <div class="stat-item">
+                <span class="stat-number" data-contar="21">21</span>
+                <span class="stat-label">Artykułów</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-contar="6">6</span>
+                <span class="stat-label">Kategorii</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-contar="1">1</span>
+                <span class="stat-label">Codzienna ciekawostka</span>
+            </div>
+        </section>
+
+        
+
+
+
+
+        <!-- ===== MERGULHO NO OCEANO — 16 MERGULHO ===== -->
+        <section class="mergulho revelar" aria-label="Zanurkuj na dno oceanu">
+            <h2 class="section-title">Zanurkuj na dno oceanu</h2>
+            <p class="mergulho-descricao">Przeciągnij suwak, opadaj przez kolejne strefy i poznaj zwierzęta żyjące na każdej głębokości.</p>
+            <div class="ocean" id="ocean">
+                <canvas class="ocean-canvas" id="oceanCanvas" width="880" height="460" aria-hidden="true"></canvas>
+                <div class="ocean-cap">
+                    <h3 id="oceanTitle">Płytkie wody</h3>
+                    <p id="oceanNote">Światło słoneczne, koralowce i większość życia morskiego.</p>
+                </div>
+                <div class="ocean-card" id="oceanCard">
+                    <div class="ocean-card-name" id="oceanAnimalName">Żółw zielony</div>
+                    <div class="ocean-card-range" id="oceanAnimalRange">Żyje na głębokości 0–200 m · Strefa światła</div>
+                    <p class="ocean-card-fact" id="oceanAnimalFact">Oddycha powietrzem, więc musi wracać na powierzchnię — a mimo to potrafi odpoczywać pod wodą godzinami.</p>
+                </div>
+            </div>
+            <div class="depth-bar">
+                <label for="depthRange">Głębokość</label>
+                <input type="range" id="depthRange" min="0" max="100" value="0" aria-label="Głębokość nurkowania">
+                <span class="depth-read" id="depthRead">0 m</span>
+                <span class="depth-note" id="depthNote">Na powierzchni światło jest wszędzie.</span>
+            </div>
+            <noscript><p class="depth-note">Włącz JavaScript, aby zanurkować.</p></noscript>
+            <p class="nota-ia">Zwierzęta w tym nurkowaniu to ilustracje wygenerowane przez AI.</p>
+        </section>
+
+        <!-- ===== ÚLTIMOS ARTIGOS ===== -->
+        <section class="latest-articles" id="latest-articles">
+            <h2 class="section-title revelar">Najnowsze artykuły</h2>
+            <div class="articles-grid">
+                <!-- ===== ARTIGOS DE CIÊNCIA ===== -->
+                <!-- Card 1 -->
+                <a href="/pl/articles/science/why-earth-is-the-only-known-planet-with-life/" class="article-card-link revelar" data-category="science"> 
+                    <article class="article-card" data-category="science">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/science/why-earth-is-the-only-known-planet-with-life/cover-card.svg?v=20261213-dieta" alt="Dlaczego Ziemia jest jedyną znaną planetą z życiem" class="card-image">
+                            <span class="foto-credito">Zdjęcie: NASA, domena publiczna</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">NAUKA</span>
+                            <h3 class="card-title">Dlaczego Ziemia jest jedyną<br>znaną planetą z życiem</h3>
+                            <p class="card-excerpt">Znanych jest tysiące egzoplanet, ale na razie tylko jeden świat jest na pewno żywy: nasz.</p>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Card 4 -->
+                <a href="/pl/articles/science/what-would-happen-if-you-walked-on-the-moon/" class="article-card-link revelar" data-category="science">
+                    <article class="article-card" data-category="science">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/science/what-would-happen-if-you-walked-on-the-moon/cover-card.svg?v=20261213-dieta" alt="Prawdziwe zdjęcie astronauty Buzza Aldrina na Księżycu podczas misji Apollo 11" class="card-image">
+                            <span class="foto-credito">Zdjęcie: NASA, domena publiczna</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">NAUKA</span>
+                            <h3 class="card-title">Co by się stało, gdybyś<br>chodził po Księżycu?</h3>
+                            <p class="card-excerpt">Podskakiwałbyś, miałbyś trudności ze schylaniem się i zostawiałbyś ślady stóp w ostrym, szarym pyle pod czarnym niebem.</p>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Card: Ryba bez czerwonej krwi -->
+                <a href="/pl/articles/science/fish-with-no-red-blood/" class="article-card-link revelar" data-category="science">
+                    <article class="article-card" data-category="science">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/science/fish-with-no-red-blood/cover-card.svg?v=20261213-dieta" alt="Ryba bez czerwonej krwi" class="card-image">
+                            <span class="foto-credito">Zdjęcie: Valerie Loeb / NOAA, domena publiczna</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">NAUKA</span>
+                            <h3 class="card-title">Ryba bez<br>czerwonej krwi</h3>
+                            <p class="card-excerpt">W lodowatym Oceanie Południowym 16 gatunków ryb lodowych żyje w dorosłości bez hemoglobiny i dojrzałych krwinek czerwonych — i płaci za to ogromnymi sercami.</p>
+                        </div> 
+                    </article>
+                </a>
+
+                <!-- ===== ARTIGOS DE HISTÓRIA ===== -->
+                <!-- Card 2 -->
+                <a href="/pl/articles/history/the-real-story-of-the-spartans/" class="article-card-link revelar" data-category="history">
+                    <article class="article-card" data-category="history">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/history/the-real-story-of-the-spartans/cover-card.svg?v=20261213-dieta" alt="Prawdziwe zdjęcie ruin starożytnego teatru Sparty w Grecji dziś" class="card-image">
+                            <span class="foto-credito">Zdjęcie: Peulle, CC BY-SA 4.0</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">HISTORIA</span>
+                            <h3 class="card-title">Prawdziwa historia<br>Spartan</h3>
+                            <p class="card-excerpt">Dyscyplina, strach, sportsmenki, zniewoleni rolnicy i prawda o słynnych 300.</p>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Card 3 -->
+                <a href="/pl/articles/history/how-were-the-pyramids-really-built/" class="article-card-link revelar" data-category="history">
+                    <article class="article-card" data-category="history">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/history/how-were-the-pyramids-really-built/cover-card.svg?v=20261213-dieta" alt="Prawdziwe zdjęcie piramid w Gizie w Egipcie w świetle dziennym" class="card-image">
+                            <span class="foto-credito">Zdjęcie: Ricardo Liberato, CC BY-SA 2.0</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">HISTORIA</span>
+                            <h3 class="card-title">Jak naprawdę<br>zbudowano piramidy?</h3>
+                            <p class="card-excerpt">Zorganizowane egipskie ekipy, łodzie, sanie, rampy i niezwykłe planowanie wzniosły te kamienie.</p>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Card 6 -->
+                <a href="/pl/articles/history/machu-picchu-lost-city-of-the-incas/" class="article-card-link revelar" data-category="history">
+                    <article class="article-card" data-category="history">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/history/machu-picchu-lost-city-of-the-incas/cover-card.svg?v=20261213-dieta" alt="Prawdziwe zdjęcie Machu Picchu, XV-wiecznej inkaskiej cytadeli w Peru" class="card-image">
+                            <span class="foto-credito">Zdjęcie: Diego Delso, CC BY-SA 4.0</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">HISTORIA</span>
+                            <h3 class="card-title">Machu Picchu: zaginione miasto<br>Inków</h3>
+                            <p class="card-excerpt">Królewska posiadłość Inków w chmurach, zaprojektowana z myślą o kamieniu, wodzie, trzęsieniach ziemi i świętych górach.</p>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Card: Beneath the Pyramid of the Sun -->
+                <a href="/pl/articles/history/the-hidden-world-beneath-the-pyramid-of-the-sun/" class="article-card-link revelar" data-category="history">
+                    <article class="article-card" data-category="history">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/history/the-hidden-world-beneath-the-pyramid-of-the-sun/cover-card.svg?v=20261213-dieta" alt="Piramida Słońca w Teotihuacanie w Meksyku" class="card-image">
+                            <span class="foto-credito">Zdjęcie: Daniel Case, CC BY-SA 3.0</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">HISTORIA</span>
+                            <h3 class="card-title">Pod Piramidą Słońca: ukryty tunel Teotihuacán</h3>
+                            <p class="card-excerpt">103-metrowy korytarz odkryty w 1971 roku prowadzi pod największą piramidą Teotihuacanu do czterech komór. Prawdopodobnie było to święte miejsce, ale nikt nie wie dokładnie, co się tam działo.</p>
+                        </div> 
+                    </article>
+                </a>
+
+                <!-- Card: Zaginiona Biblioteka Aleksandryjska (History; also the hero above) -->
+                <a href="/pl/articles/history/the-lost-library-of-alexandria/" class="article-card-link revelar" data-category="history">
+                    <article class="article-card" data-category="history">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/history/the-lost-library-of-alexandria/cover-card.svg?v=20261213-dieta" alt="Prawdziwe zdjęcie ruin Serapeum w Aleksandrii, gdzie stała mniejsza biblioteka-córka" class="card-image">
+                            <span class="foto-credito">Zdjęcie: Iris Fernandez, CC BY 2.0</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">HISTORIA</span>
+                            <h3 class="card-title">Zaginiona Biblioteka<br>Aleksandryjska</h3>
+                            <p class="card-excerpt">Nie została zniszczona w jedną noc. Największa biblioteka starożytnego świata gasła powoli przez politykę, wojny, zaniedbanie i czas.</p>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Card: Tutankhamun's Tomb (History; also Ciekawostka dnia fallback) -->
+                <a href="/pl/articles/curiosity-of-the-day/" class="article-card-link revelar" data-category="history">
+                    <article class="article-card" data-category="history">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/curiosity-of-the-day/cover-card.svg?v=20261213-dieta" alt="Prawdziwe zdjęcie złotej maski grobowej Tutanchamona w muzeum" class="card-image">
+                            <span class="foto-credito">Zdjęcie: Thomas Clouet, CC BY 4.0</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">HISTORIA</span>
+                            <h3 class="card-title">Grobowiec Tutanchamona: odkrycie, które wstrząsnęło światem</h3>
+                            <p class="card-excerpt">Szesnaście stopni, zapieczętowane drzwi i „cudowne rzeczy”.</p>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- ===== ARTIGOS DE CULTURA ===== -->
+                <!-- Card 5 -->
+                <a href="/pl/articles/culture/the-code-that-changed-humanity/" class="article-card-link revelar" data-category="culture">
+                    <article class="article-card" data-category="culture">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/culture/the-code-that-changed-humanity/cover-card.svg?v=20261213-dieta" alt="Prawdziwe zdjęcie babilońskiej Mapy Świata, glinianej tabliczki zapisanej pismem klinowym" class="card-image">
+                            <span class="foto-credito">Zdjęcie: Osama S. M. Amin, CC BY-SA 4.0</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">KULTURA</span>
+                            <h3 class="card-title">Kod, który zmienił<br>ludzkość</h3>
+                            <p class="card-excerpt">Od glinianych tabliczek do smartfonów — jak pismo zmieniło ludzką pamięć.</p>
+                        </div>
+                    </article>
+                </a>
+                
+                <!-- Card: Göbekli Tepe (Culture) -->
+                <a href="/pl/articles/culture/gobekli-tepe-first-temple/" class="article-card-link revelar" data-category="culture">
+                    <article class="article-card" data-category="culture">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/culture/gobekli-tepe-first-temple/cover-card.svg?v=20261213-dieta" alt="Göbekli Tepe: zabytek, który przepisał historię ludzkości" class="card-image">
+                            <span class="foto-credito">Zdjęcie: Teomancimit, CC BY-SA 3.0</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">KULTURA</span>
+                            <h3 class="card-title">Göbekli Tepe: zabytek, który przepisał historię ludzkości</h3>
+                            <p class="card-excerpt">Łowcy-zbieracze zbudowali te rzeźbione kamienne kręgi około 11 600 lat temu, długo przed Stonehenge i piramidami. Czy była to pierwsza świątynia świata? To wciąż jest przedmiotem dyskusji.</p>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- ===== ARTIGOS DE MISTÉRIOS ===== -->
+                <!-- Card 7: Bermuda Triangle -->
+                <a href="/pl/articles/mysteries/bermuda-triangle-myth-or-reality/" class="article-card-link revelar" data-category="mysteries">
+                    <article class="article-card" data-category="mysteries">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/mysteries/bermuda-triangle-myth-or-reality/cover-card.svg?v=20261213-dieta" alt="Prawdziwe zdjęcie plaży Horseshoe Bay na Bermudach" class="card-image">
+                            <span class="foto-credito">Zdjęcie: Tomwsulcer, CC0</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">TAJEMNICE</span>
+                            <h3 class="card-title">The Bermuda Triangle:<br>Mit czy rzeczywistość?</h3>
+                            <p class="card-excerpt">Statki i samoloty naprawdę tam ginęły — ale burze, prądy, rafy i ludzkie błędy wyjaśniają więcej niż portale.</p>
+                        </div> 
+                    </article>
+                </a>
+
+                <!-- Card 8: Easter Island -->
+                <a href="/pl/articles/mysteries/easter-island-moai-mystery/" class="article-card-link revelar" data-category="mysteries">
+                    <article class="article-card" data-category="mysteries">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/mysteries/easter-island-moai-mystery/cover-card.svg?v=20261213-dieta" alt="Wyspa Wielkanocna: tajemnica &quot;chodzących&quot; moai" class="card-image">
+                            <span class="foto-credito">Zdjęcie: Docrgd, CC BY 4.0</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">TAJEMNICE</span>
+                            <h3 class="card-title">Wyspa Wielkanocna: tajemnica<br>„chodzących” moai</h3>
+                            <p class="card-excerpt">Ogromne posągi nie były po prostu ciągnięte przez wyspę. Ich kształt mógł być zaprojektowany tak, by małe zespoły mogły kołysać je do przodu, krok po kroku.</p>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Card: The Wow! Signal (Mysteries) -->
+                <a href="/pl/articles/mysteries/the-wow-signal-mystery/" class="article-card-link revelar" data-category="mysteries">
+                    <article class="article-card" data-category="mysteries">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/mysteries/the-wow-signal-mystery/cover-card.svg?v=20261213-dieta" alt="Sygnał Wow!: 72 sekundy, które nigdy się nie powtórzyły" class="card-image">
+                            <span class="foto-credito">Źródło: Big Ear / NAAPO, domena publiczna</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">TAJEMNICE</span>
+                            <h3 class="card-title">Sygnał Wow!: 72 sekundy, które nigdy się nie powtórzyły</h3>
+                            <p class="card-excerpt">W 1977 roku radioteleskop usłyszał coś silnego, wąskiego i dziwnego. Nigdy nie wróciło i nikt nie udowodnił, co to było.</p>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- ===== ARTIGOS DE TECNOLOGIA ===== -->
+                <a href="/pl/articles/technology/crispr-the-gene-revolution/" class="article-card-link revelar" data-category="technology">
+                    <article class="article-card" data-category="technology">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/technology/crispr-the-gene-revolution/cover-card.svg?v=20261213-dieta" alt="Prawdziwe zdjęcie naukowca pipetującego próbki w laboratorium" class="card-image">
+                            <span class="foto-credito">Zdjęcie: Diane A. Reid, domena publiczna</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">TECHNOLOGIA</span>
+                            <h3 class="card-title">CRISPR: rewolucja<br>genowa</h3>
+                            <p class="card-excerpt">Od obrony bakterii do zatwierdzonych leków — jak CRISPR edytuje DNA.</p>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Card: Living Biocomputers (Technology) -->
+                <a href="/pl/articles/technology/living-brain-biocomputers/" class="article-card-link revelar" data-category="technology">
+                    <article class="article-card" data-category="technology">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/technology/living-brain-biocomputers/cover-card.svg?v=20261213-dieta" alt="Prawdziwe zdjęcie mikroskopowe żywych neuronów korowych szczura hodowanych w kulturze" class="card-image">
+                            <span class="foto-credito">Zdjęcie: ZEISS Microscopy, CC BY 2.0</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">TECHNOLOGIA</span>
+                            <h3 class="card-title">Żywe biokomputery: ludzkie komórki mózgowe hodowane na mikrochipach</h3>
+                            <p class="card-excerpt">Neurony w naczyniu nauczyły się prostej gry. To nie czyni ich mózgiem — ale zmienia informatykę.</p>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Card: DNA Data Storage (Technology) -->
+                <a href="/pl/articles/technology/dna-data-storage/" class="article-card-link revelar" data-category="technology">
+                    <article class="article-card" data-category="technology">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/technology/dna-data-storage/cover-card.svg?v=20261213-dieta" alt="Przechowywanie danych w DNA: maleńkie archiwum, które może przetrwać wieki" class="card-image">
+                            <span class="foto-credito">Zdjęcie: Konrad Förstner, CC0</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">TECHNOLOGIA</span>
+                            <h3 class="card-title">Przechowywanie danych w DNA: maleńkie archiwum, które może przetrwać wieki</h3>
+                            <p class="card-excerpt">Naukowcy zapisali filmy, książki i system operacyjny w syntetycznym DNA. Taki zapis jest niezwykle gęsty i trwały, ale zapisywanie wciąż jest powolne i drogie.</p>
+                        </div>
+                    </article>
+                </a>
+                
+         
+                <!-- ===== ARTIGOS DE PRZYRODAZA ===== -->
+                <a href="/pl/articles/nature/tardigrades-nature-survivors/" class="article-card-link revelar" data-category="nature">
+                    <article class="article-card" data-category="nature">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/nature/tardigrades-nature-survivors/cover-card.svg?v=20261213-dieta" alt="Prawdziwy obraz niesporczaka Milnesium tardigradum ze skaningowego mikroskopu elektronowego" class="card-image">
+                            <span class="foto-credito">Obraz: Schokraie et al., CC BY 2.5</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">PRZYRODA</span>
+                            <h3 class="card-title">Niesporczaki: najwięksi<br>mistrzowie przetrwania w przyrodzie</h3>
+                            <p class="card-excerpt">Poznaj mikroskopijne „wodne niedźwiedzie”, które przetrwają wrzącą wodę i przestrzeń kosmiczną.</p>
+                        </div>
+                    </article>
+                </a>
+            
+
+            <!-- Card: Zombie Ants (Nature) -->
+                <a href="/pl/articles/nature/zombie-ants-fungus/" class="article-card-link revelar" data-category="nature">
+                    <article class="article-card" data-category="nature">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/nature/zombie-ants-fungus/cover-card.svg?v=20261213-dieta" alt="Real photograph of a dead carpenter ant infected by Ophiocordyceps fungus on a leaf" class="card-image">
+                            <span class="foto-credito">Zdjęcie: Hughes and Pontoppidan, CC BY 2.5</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">PRZYRODA</span>
+                            <h3 class="card-title">Grzyb kontrolujący umysł: prawdziwe zombie z natury</h3>
+                            <p class="card-excerpt">Mikroskopijny pasożyt zamienia mrówki w zdalnie sterowane pojazdy. Oto jak.</p>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Card: Bizarre Animal Facts (Nature) -->
+                <a href="/pl/articles/nature/bizarre-animal-facts/" class="article-card-link revelar" data-category="nature">
+                    <article class="article-card" data-category="nature">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/nature/bizarre-animal-facts/cover-card.svg?v=20261213-dieta" alt="Dziwna biologia: 10 szokujących supermocy zwierząt potwierdzonych przez naukę" class="card-image">
+                            <span class="foto-credito">Zdjęcie: Diego Delso, CC BY-SA 4.0</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">PRZYRODA</span>
+                            <h3 class="card-title">Dziwna biologia: 10 szokujących supermocy zwierząt potwierdzonych przez naukę</h3>
+                            <p class="card-excerpt">Dziesięć zwierzęcych supermocy, które brzmią jak wymyślone — sprawdzone w badaniach, bez viralowych przesad.</p>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Card: Immortal Jellyfish (Nature) -->
+                <a href="/pl/articles/nature/immortal-jellyfish-turritopsis/" class="article-card-link revelar" data-category="nature">
+                    <article class="article-card" data-category="nature">
+                        <div class="card-image-wrapper">
+                            <img width="640" height="411" loading="lazy" decoding="async" src="/articles/nature/immortal-jellyfish-turritopsis/cover-card.svg?v=20261213-dieta" alt="Nieśmiertelna meduza: jak jedno maleńkie stworzenie oszukuje śmierć" class="card-image">
+                            <span class="foto-credito">Zdjęcie: Dr. Karen J. Osborn, CC0</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-category">PRZYRODA</span>
+                            <h3 class="card-title">Nieśmiertelna meduza: jak jedno maleńkie stworzenie oszukuje śmierć</h3>
+                            <p class="card-excerpt">Nie może żyć wiecznie i nadal może zostać zjedzona. Ale ta meduza, mniejsza od paznokcia, potrafi wrócić do młodszej wersji siebie i zacząć od nowa.</p>
+                        </div>
+                    </article>
+                </a>
+            </div>
+
+            
+
+        </section>
+    </main>
+
+    <!-- ===== RODAPÉ ===== -->
+    <footer class="footer revelar">
+        <div class="footer-content">
+            <div class="footer-left">
+                <a class="footer-logo" href="" aria-label="Strona główna CurOLO">
+                    <img width="320" height="306" src="/logo/logo.svg?v=20261213-dieta" alt="Logo CurOLO" class="footer-logo-image">
+                    <span class="footer-logo-text">CurOLO</span></a>
+                <p class="footer-tagline">Odkrywaj. Poznawaj. Rozumiej.</p>
+            </div>
+            <div class="footer-right">
+                <nav class="footer-policy" aria-label="O nas i zasady">
+                    <a href="/pl/about/" class="footer-link">O nas</a>
+                    <a href="/pl/privacy-policy/" class="footer-link">Polityka prywatności</a>
+                    <a href="/Regulamin/curiono-terms-of-use.html" class="footer-link">Regulamin</a>
+                    <a href="/pl/contact/" class="footer-link">Kontakt</a>
+                </nav>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ===== MENU HAMBÚRGUER =====
+        document.addEventListener('DOMContentLoaded', function () {
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            const navigation = document.querySelector('#main-navigation');
+
+            if (!menuToggle || !navigation) return;
+
+            function closeMobileMenu() {
+                navigation.classList.remove('is-open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.setAttribute('aria-label', 'Otwórz menu nawigacji');
+            }
+
+            menuToggle.addEventListener('click', function () {
+                const isOpen = navigation.classList.toggle('is-open');
+
+                menuToggle.setAttribute('aria-expanded', String(isOpen));
+                menuToggle.setAttribute(
+                    'aria-label',
+                    isOpen ? 'Close navigation menu' : 'Otwórz menu nawigacji'
+                );
+            });
+
+            navigation.querySelectorAll('.nav-filter').forEach(function (categoryButton) {
+                categoryButton.addEventListener('click', function () {
+                    closeMobileMenu();
+                });
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    closeMobileMenu();
+                }
+            });
+
+            document.addEventListener('click', function (event) {
+                const clickedInsideMenu =
+                    navigation.contains(event.target) ||
+                    menuToggle.contains(event.target);
+
+                if (!clickedInsideMenu) {
+                    closeMobileMenu();
+                }
+            });
+        });
+    </script>
+
+
+    <script>
+        // ===== FILTRO DE CATEGORIAS (correção auditoria 2026-12-13) =====
+        document.addEventListener('DOMContentLoaded', function () {
+            var buttons = document.querySelectorAll('#main-navigation .nav-filter[data-category]');
+            var cards = document.querySelectorAll('.articles-grid .article-card-link[data-category]');
+            var section = document.getElementById('latest-articles');
+            var title = section ? section.querySelector('.section-title') : null;
+            if (!buttons.length || !cards.length) return;
+            var titles = { all: 'Najnowsze artykuły', history: 'Artykuły: Historia',
+                science: 'Artykuły: Nauka', culture: 'Artykuły: Kultura',
+                nature: 'Artykuły: Przyroda', technology: 'Artykuły: Technologia',
+                mysteries: 'Artykuły: Tajemnice' };
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            buttons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var cat = btn.getAttribute('data-category');
+                    buttons.forEach(function (b) {
+                        var on = b === btn;
+                        b.classList.toggle('active', on);
+                        b.setAttribute('aria-pressed', String(on));
+                    });
+                    cards.forEach(function (card) {
+                        var show = cat === 'all' || card.getAttribute('data-category') === cat;
+                        card.classList.toggle('is-hidden', !show);
+                        if (show) card.classList.add('visivel');
+                    });
+                    if (title && titles[cat]) title.textContent = titles[cat];
+                    var target = cat === 'all' ? 0
+                        : (section ? section.getBoundingClientRect().top + window.scrollY - 80 : 0);
+                    window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
+                });
+            });
+        });
+    </script>
+
+    <!-- Janela Flutuante (Modal) do Artigo Surpresa -->
+    <div id="modal-surpresa" class="modal-escondido" role="dialog" aria-modal="true" aria-labelledby="modal-surpresa-titulo">
+        <div class="modal-conteudo">
+            <button id="fechar-modal" class="btn-fechar" type="button" aria-label="Zamknij">&times;</button>
+            <h3 id="modal-surpresa-titulo">Kostki zostały rzucone...</h3><div id="dado-modal" style="font-size: 32px; line-height: 1; margin: 4px 0 2px; display: inline-block;"><svg class="curolo-inline-icon curolo-dice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></svg></div>
+            <p style="margin-bottom: 15px;">Oto niespodziewana lektura dla Ciebie:</p>
+            
+            <div id="resultado-artigo"></div>
+        </div>
+    </div>
+
+    <!-- SCRIPT DO DADO SURPRESA (COLOCADO DIRETO AQUI PARA GARANTIR FUNCIONAMENTO) -->
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const listaArtigos = [
+            {
+                        "titulo": "Zaginiona Biblioteka",
+                        "descricao": "Nie zniknęła w jedną noc. Gasła przez wieki.",
+                        "link": "articles/history/the-lost-library-of-alexandria/",
+                        "categoria": "HISTORIA",
+                        "imagem": "articles/history/the-lost-library-of-alexandria/cover-card.svg?v=20261213-dieta",
+                        "credito": "Zdjęcie: Iris Fernandez, CC BY 2.0"
+            },
+            {
+                        "titulo": "Jedyna żywa planeta",
+                        "descricao": "Znanych jest tysiące egzoplanet, ale tylko jeden świat jest na pewno żywy.",
+                        "link": "articles/science/why-earth-is-the-only-known-planet-with-life/",
+                        "categoria": "NAUKA",
+                        "imagem": "articles/science/why-earth-is-the-only-known-planet-with-life/cover-card.svg?v=20261213-dieta",
+                        "credito": "Zdjęcie: NASA, domena publiczna"
+            },
+            {
+                        "titulo": "Spacer po Księżycu",
+                        "descricao": "Twoje ciało poczułoby to w kilka sekund.",
+                        "link": "articles/science/what-would-happen-if-you-walked-on-the-moon/",
+                        "categoria": "NAUKA",
+                        "imagem": "articles/science/what-would-happen-if-you-walked-on-the-moon/cover-card.svg?v=20261213-dieta",
+                        "credito": "Zdjęcie: NASA, domena publiczna"
+            },
+            {
+                        "titulo": "Ryba bez czerwonej krwi",
+                        "descricao": "Przeżywa bez hemoglobiny. Jak?",
+                        "link": "articles/science/fish-with-no-red-blood/",
+                        "categoria": "NAUKA",
+                        "imagem": "articles/science/fish-with-no-red-blood/cover-card.svg?v=20261213-dieta",
+                        "credito": "Zdjęcie: Valerie Loeb / NOAA, domena publiczna"
+            },
+            {
+                        "titulo": "Prawdziwi Spartanie",
+                        "descricao": "Zapomnij o legendzie 300. Prawda jest dziwniejsza.",
+                        "link": "articles/history/the-real-story-of-the-spartans/",
+                        "categoria": "HISTORIA",
+                        "imagem": "articles/history/the-real-story-of-the-spartans/cover-card.svg?v=20261213-dieta",
+                        "credito": "Zdjęcie: Peulle, CC BY-SA 4.0"
+            },
+            {
+                        "titulo": "Jak zbudowano piramidy?",
+                        "descricao": "Bez dźwigów i kół. Jak to zrobili?",
+                        "link": "articles/history/how-were-the-pyramids-really-built/",
+                        "categoria": "HISTORIA",
+                        "imagem": "articles/history/how-were-the-pyramids-really-built/cover-card.svg?v=20261213-dieta",
+                        "credito": "Zdjęcie: Ricardo Liberato, CC BY-SA 2.0"
+            },
+            {
+                        "titulo": "Zaginione miasto w chmurach",
+                        "descricao": "Ukryte w Andach przez wieki.",
+                        "link": "articles/history/machu-picchu-lost-city-of-the-incas/",
+                        "categoria": "HISTORIA",
+                        "imagem": "articles/history/machu-picchu-lost-city-of-the-incas/cover-card.svg?v=20261213-dieta",
+                        "credito": "Zdjęcie: Diego Delso, CC BY-SA 4.0"
+            },
+            {
+                        "titulo": "Pod piramidą",
+                        "descricao": "103-metrowy tunel pod wielką piramidą.",
+                        "link": "articles/history/the-hidden-world-beneath-the-pyramid-of-the-sun/",
+                        "categoria": "HISTORIA",
+                        "imagem": "articles/history/the-hidden-world-beneath-the-pyramid-of-the-sun/cover-card.svg?v=20261213-dieta",
+                        "credito": "Zdjęcie: Daniel Case, CC BY-SA 3.0"
+            },
+            {
+                        "titulo": "Kod, który nas zmienił",
+                        "descricao": "Jak pismo zbudowało cywilizację.",
+                        "link": "articles/culture/the-code-that-changed-humanity/",
+                        "categoria": "KULTURA",
+                        "imagem": "articles/culture/the-code-that-changed-humanity/cover-card.svg?v=20261213-dieta",
+                        "credito": "Zdjęcie: Osama S. M. Amin, CC BY-SA 4.0"
+            },
+            {
+                        "titulo": "Göbekli Tepe",
+                        "descricao": "Kamienne kręgi starsze niż rolnictwo.",
+                        "link": "articles/culture/gobekli-tepe-first-temple/",
+                        "categoria": "KULTURA",
+                        "imagem": "articles/culture/gobekli-tepe-first-temple/cover-card.svg?v=20261213-dieta",
+                        "credito": "Zdjęcie: Teomancimit, CC BY-SA 3.0"
+            },
+            {
+                        "titulo": "Trójkąt Bermudzki",
+                        "descricao": "Statki znikają, samoloty przepadają. Dlaczego?",
+                        "link": "articles/mysteries/bermuda-triangle-myth-or-reality/",
+                        "categoria": "TAJEMNICE",
+                        "imagem": "articles/mysteries/bermuda-triangle-myth-or-reality/cover-card.svg?v=20261213-dieta",
+                        "credito": "Zdjęcie: Tomwsulcer, CC0"
+            },
+            {
+                        "titulo": "Chodzące moai",
+                        "descricao": "Małe zespoły mogły kołysać gigantyczne moai do przodu, krok po kroku.",
+                        "link": "articles/mysteries/easter-island-moai-mystery/",
+                        "categoria": "TAJEMNICE",
+                        "imagem": "articles/mysteries/easter-island-moai-mystery/cover-card.svg?v=20261213-dieta",
+                        "credito": "Zdjęcie: Docrgd, CC BY 4.0"
+            },
+            {
+                        "titulo": "Sygnał Wow!",
+                        "descricao": "72 sekundy sygnału radiowego w 1977 roku i cisza od tamtej pory.",
+                        "link": "articles/mysteries/the-wow-signal-mystery/",
+                        "categoria": "TAJEMNICE",
+                        "imagem": "articles/mysteries/the-wow-signal-mystery/cover-card.svg?v=20261213-dieta",
+                        "credito": "Źródło: Big Ear / NAAPO, domena publiczna"
+            },
+            {
+                        "titulo": "CRISPR: rewolucja genowa",
+                        "descricao": "Edycja genów może przepisać naszą przyszłość.",
+                        "link": "articles/technology/crispr-the-gene-revolution/",
+                        "categoria": "TECHNOLOGIA",
+                        "imagem": "articles/technology/crispr-the-gene-revolution/cover-card.svg?v=20261213-dieta",
+                        "credito": "Zdjęcie: Diane A. Reid, domena publiczna"
+            },
+            {
+                        "titulo": "Komórki mózgowe na chipach",
+                        "descricao": "Ludzkie komórki mózgowe na chipach grają w gry.",
+                        "link": "articles/technology/living-brain-biocomputers/",
+                        "categoria": "TECHNOLOGIA",
+                        "imagem": "articles/technology/living-brain-biocomputers/cover-card.svg?v=20261213-dieta",
+                        "credito": "Zdjęcie: ZEISS Microscopy, CC BY 2.0"
+            },
+            {
+                        "titulo": "Przechowywanie danych w DNA",
+                        "descricao": "Maleńkie archiwum, które może przetrwać wieki.",
+                        "link": "articles/technology/dna-data-storage/",
+                        "categoria": "TECHNOLOGIA",
+                        "imagem": "articles/technology/dna-data-storage/cover-card.svg?v=20261213-dieta",
+                        "credito": "Zdjęcie: Konrad Förstner, CC0"
+            },
+            {
+                        "titulo": "Niezniszczalne zwierzę",
+                        "descricao": "Wrząca woda, przestrzeń kosmiczna — przetrwa wszystko.",
+                        "link": "articles/nature/tardigrades-nature-survivors/",
+                        "categoria": "PRZYRODA",
+                        "imagem": "articles/nature/tardigrades-nature-survivors/cover-card.svg?v=20261213-dieta",
+                        "credito": "Obraz: Schokraie et al., CC BY 2.5"
+            },
+            {
+                        "titulo": "Grzyb kontrolujący umysł",
+                        "descricao": "Pasożyt zamienia mrówki w marionetki.",
+                        "link": "articles/nature/zombie-ants-fungus/",
+                        "categoria": "PRZYRODA",
+                        "imagem": "articles/nature/zombie-ants-fungus/cover-card.svg?v=20261213-dieta",
+                        "credito": "Zdjęcie: Hughes and Pontoppidan, CC BY 2.5"
+            },
+            {
+                        "titulo": "Dziwna biologia",
+                        "descricao": "Dziesięć zdolności zwierząt, które brzmią jak wymyślone, sprawdzonych w badaniach.",
+                        "link": "articles/nature/bizarre-animal-facts/",
+                        "categoria": "PRZYRODA",
+                        "imagem": "articles/nature/bizarre-animal-facts/cover-card.svg?v=20261213-dieta",
+                        "credito": "Zdjęcie: Diego Delso, CC BY-SA 4.0"
+            },
+            {
+                        "titulo": "Nieśmiertelna meduza",
+                        "descricao": "Potrafi wrócić do młodszej postaci.",
+                        "link": "articles/nature/immortal-jellyfish-turritopsis/",
+                        "categoria": "PRZYRODA",
+                        "imagem": "articles/nature/immortal-jellyfish-turritopsis/cover-card.svg?v=20261213-dieta",
+                        "credito": "Zdjęcie: Dr. Karen J. Osborn, CC0"
+            },
+            {
+                        "titulo": "Grobowiec Tutanchamona",
+                        "descricao": "Szesnaście stopni prowadziło do cudownych rzeczy.",
+                        "link": "articles/curiosity-of-the-day/",
+                        "categoria": "CIEKAWOSTKA",
+                        "imagem": "articles/curiosity-of-the-day/cover-card.svg?v=20261213-dieta",
+                        "credito": "Zdjęcie: Thomas Clouet, CC BY 4.0"
+            }
+];
+
+        const btnDado = document.getElementById('btn-dado-surpresa');
+        const iconeDado = btnDado ? btnDado.querySelector('svg') : null;
+        const modal = document.getElementById('modal-surpresa');
+        const btnFechar = document.getElementById('fechar-modal');
+        const containerResultado = document.getElementById('resultado-artigo');
+        const dadoModal = document.getElementById('dado-modal');
+        let ultimoIndice = -1;
+
+        // Ciekawostka dnia: rotates deterministically by date through the
+        // same 21 articles as the dice (no second data source). Day of the
+        // year picks the article, so it changes once a day and cycles all 21.
+        // Without JavaScript, the static Tutankhamun card in the HTML stays.
+        (function () {
+            var img = document.getElementById('curiosidade-imagem');
+            var credito = document.getElementById('curiosidade-credito');
+            var titulo = document.getElementById('curiosidade-titulo');
+            var descricao = document.getElementById('curiosidade-descricao');
+            var link = document.getElementById('curiosidade-link');
+            if (!img || !credito || !titulo || !descricao || !link || !listaArtigos.length) return;
+            var hoje = new Date();
+            var diaDoAno = Math.floor((Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()) - Date.UTC(hoje.getFullYear(), 0, 0)) / 86400000);
+            var artigo = listaArtigos[(diaDoAno - 1) % listaArtigos.length];
+            img.src = artigo.imagem;
+            img.alt = artigo.titulo;
+            credito.textContent = artigo.credito;
+            titulo.textContent = artigo.titulo;
+            descricao.textContent = artigo.descricao;
+            link.href = artigo.link;
+        })();
+
+        function fecharModal() {
+            if (!modal || modal.classList.contains('modal-escondido')) return;
+            modal.classList.add('modal-escondido');
+            if (btnDado) btnDado.focus();
+        }
+
+        if (btnDado && modal) {
+            btnDado.addEventListener('click', rolarDado);
+
+            if (btnFechar) btnFechar.addEventListener('click', fecharModal);
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) fecharModal();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') fecharModal();
+            });
+        }
+
+        function girarDado(el) {
+            if (!el) return;
+            el.classList.remove('girar-dado');
+            void el.offsetWidth;
+            el.classList.add('girar-dado');
+        }
+
+        function rolarDado() {
+            girarDado(iconeDado);
+            girarDado(dadoModal);
+            setTimeout(() => {
+                if (iconeDado) iconeDado.classList.remove('girar-dado');
+                if (dadoModal) dadoModal.classList.remove('girar-dado');
+                mostrarArtigo(sortearArtigo());
+                modal.classList.remove('modal-escondido');
+                if (btnFechar) btnFechar.focus();
+                if (typeof lancarConfete === 'function') lancarConfete();
+            }, 800);
+        }
+
+        function sortearArtigo() {
+            let indice;
+            do {
+                indice = Math.floor(Math.random() * listaArtigos.length);
+            } while (listaArtigos.length > 1 && indice === ultimoIndice);
+            ultimoIndice = indice;
+            return listaArtigos[indice];
+        }
+
+        function mostrarArtigo(artigo) {
+            containerResultado.innerHTML = `
+                <a href="/${artigo.link}" class="cartao-sorteado">
+                    <img loading="lazy" decoding="async" src="/${artigo.imagem}" alt="${artigo.titulo}">
+                    <div class="cartao-sorteado-texto">
+                        <span class="cartao-sorteado-categoria">${artigo.categoria}</span>
+                        <h4>${artigo.titulo}</h4>
+                        <p>${artigo.descricao}</p>
+                        <span class="dado-credito">${artigo.credito}</span>
+                        <span class="cartao-sorteado-ler">Read article &rarr;</span>
+                    </div>
+                </a>
+                <button id="btn-sortear-outra-vez" type="button" style="margin-top: 12px; width: 100%; padding: 10px; border-radius: 999px; border: none; background-color: #0D6E7E; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;"><svg class="curolo-inline-icon curolo-dice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></svg>Roll again</button>
+            `;
+            document.getElementById('btn-sortear-outra-vez').addEventListener('click', (e) => {
+                e.stopPropagation();
+                rolarDado();
+            });
+        }
+    });
+    </script>
+
+    <script src="/js/entrada-em-cena.js?v=20261213-auditoria" defer></script>
+    <script src="/js/confete.js?v=20261213-auditoria" defer></script>
+    <script src="/js/cartoes-3d.js?v=20261213-auditoria" defer></script>
+    <script src="/js/pl/mergulho-oceano.js?v=20261214-pl1" defer></script>
+      <script src="/js/pl/curolo-icons-b.js?v=20261214-pl1"></script>
+<script src="/js/lang.js?v=20261214-pl1" defer></script>
+</body>
+</html>
