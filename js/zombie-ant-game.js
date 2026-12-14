@@ -358,7 +358,9 @@
             musicTimer = setInterval(scheduleMusic, 120);
         } catch (e) {}
     }
+    var lastAlertSfx = 0;
     function sfx(name) {
+        if (name === 'alert') { var nowA = performance.now(); if (nowA - lastAlertSfx < 900) return; lastAlertSfx = nowA; }
         if (name === 'food') { tone(660, 0.12, 'sine', 0.09); setTimeout(function () { tone(990, 0.16, 'sine', 0.08); }, 70); }
         else if (name === 'hurt') { tone(180, 0.3, 'sawtooth', 0.1); }
         else if (name === 'alert') { tone(880, 0.1, 'square', 0.045); }
@@ -1534,11 +1536,11 @@
 
     // ---------- IA das zombies ----------
     var AI = {
-        wanderer:  { detect: 138, chaseMul: 1.85, memory: 2.6, turn: 3.9 },
-        patroller: { detect: 162, chaseMul: 1.95, memory: 3.2, turn: 4.3 },
-        chaser:    { detect: 232, chaseMul: 2.15, memory: 4.2, turn: 5.0 },
-        guardian:  { detect: 202, chaseMul: 2.0,  memory: 3.6, turn: 4.6 },
-        infected:  { detect: 184, chaseMul: 1.98, memory: 3.4, turn: 5.3 }
+        wanderer:  { detect: 138, chaseMul: 1.85, memory: 4.5, turn: 3.9 },
+        patroller: { detect: 162, chaseMul: 1.95, memory: 5.2, turn: 4.3 },
+        chaser:    { detect: 232, chaseMul: 2.15, memory: 6.5, turn: 5.0 },
+        guardian:  { detect: 202, chaseMul: 2.0,  memory: 5.8, turn: 4.6 },
+        infected:  { detect: 184, chaseMul: 1.98, memory: 5.5, turn: 5.3 }
     };
     function zombieCanSee(z, L) {
         var ai = AI[z.type];
@@ -1551,6 +1553,12 @@
         }
         if (hidden) detect = Math.min(detect, z.mode === 'chase' ? 54 : 42);
         if (sprintT > 0 && !hidden) detect *= 1.16;
+        if (z.mode === 'chase' && !hidden) detect = Math.max(detect, 640);
+        // Na direção da cabeça enxerga bem mais longe: passar na frente dela
+        // é o mais perigoso, como uma formiga de verdade percebendo à frente.
+        var headFacing = Math.abs(angleDiff(Math.atan2(dy, dx), z.angle));
+        if (!hidden && headFacing < 0.85) detect += 130;
+        else if (!hidden && headFacing < 1.5) detect += 55;
         if (d > detect) return false;
         if (!hasLineOfSight(z.x, z.y, player.x, player.y, 4)) return false;
         // Percebe a Lina de qualquer lado: frente, lados e costas.
@@ -1625,6 +1633,9 @@
         var ai = AI[z.type];
         var dPlayer = Math.sqrt(dist2(z.x, z.y, player.x, player.y));
         var sees = zombieCanSee(z, L);
+        if (dist2(player.x, player.y, nest.x, nest.y) < 58 * 58 && z.mode !== 'patrol') {
+            z.mode = 'return'; z.returnT = 0; sees = false;
+        }
         if (!sees && z.mode !== 'chase' && !hidden && player.speed > 85 && dPlayer < 185) {
             z.suspectT = (z.suspectT || 0) + dt;
             z.lastSeenX = player.x; z.lastSeenY = player.y;
@@ -1647,7 +1658,7 @@
         } else if (z.mode === 'chase') {
             z.loseT += dt;
             var memory = ai.memory * (L.smart && z.type === 'chaser' ? 1.35 : 1);
-            if (z.loseT > memory || dPlayer > 430) {
+            if (z.loseT > memory) {
                 z.mode = 'search';
                 z.searchT = z.type === 'chaser' ? 2.4 : 1.7;
                 z.alertT = 0.65;
@@ -3238,9 +3249,22 @@
         if (player) {
             var alpha = player.inv > 0 ? (reduced ? 0.65 : (Math.sin(elapsed * 22) > 0 ? 0.35 : 0.85)) : (hidden ? 0.72 : 1);
             var lean = player.moving ? Math.max(-1, Math.min(1, (player.vx * Math.cos(player.angle) + player.vy * Math.sin(player.angle)) / 218)) : 0;
-            drawAntTop(player.x, player.y, player.angle, player.phase, false, alpha, 1.12, {
+            var nestD = Math.sqrt(dist2(player.x, player.y, nest.x, nest.y));
+            var nestDepth = Math.max(0, Math.min(1, (78 - nestD) / 58));
+            nestDepth = nestDepth * nestDepth * (3 - 2 * nestDepth);
+            drawAntTop(player.x, player.y, player.angle, player.phase, false,
+                alpha * (1 - nestDepth * 0.55), 1.12 * (1 - nestDepth * 0.42), {
                 idle: !player.moving, lean: lean, startle: startleT > 0, speed: player.speed
             });
+            if (nestDepth > 0.02) {
+                var shG = ctx.createRadialGradient(nest.x, nest.y - 4, 4, nest.x, nest.y - 4, 62);
+                shG.addColorStop(0, 'rgba(12,6,2,' + (0.78 * nestDepth) + ')');
+                shG.addColorStop(0.55, 'rgba(20,10,3,' + (0.5 * nestDepth) + ')');
+                shG.addColorStop(1, 'rgba(20,10,3,0)');
+                ctx.save(); ctx.fillStyle = shG;
+                ctx.beginPath(); ctx.ellipse(nest.x, nest.y - 2, 64, 46, 0, 0, 6.29); ctx.fill();
+                ctx.restore();
+            }
             if (carrying) {
                 drawFood({
                     x: player.x + Math.cos(player.angle) * 46,
