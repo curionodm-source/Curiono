@@ -1633,8 +1633,12 @@
         var ai = AI[z.type];
         var dPlayer = Math.sqrt(dist2(z.x, z.y, player.x, player.y));
         var sees = zombieCanSee(z, L);
-        if (dist2(player.x, player.y, nest.x, nest.y) < 58 * 58 && z.mode !== 'patrol') {
-            z.mode = 'return'; z.returnT = 0; sees = false;
+        var playerInNest = dist2(player.x, player.y, nest.x, nest.y) < 58 * 58;
+        if (playerInNest) z.nestCd = 2.5;
+        else if (z.nestCd > 0) z.nestCd -= dt;
+        if (z.nestCd > 0) sees = false;
+        if (playerInNest && z.mode !== 'patrol' && z.mode !== 'return') {
+            z.mode = 'return'; z.returnT = 0; z.alertT = 0;
         }
         if (!sees && z.mode !== 'chase' && !hidden && player.speed > 85 && dPlayer < 185) {
             z.suspectT = (z.suspectT || 0) + dt;
@@ -1649,8 +1653,11 @@
             if (z.mode !== 'chase') {
                 z.alertT = 0.85;
                 startleT = Math.max(startleT, 0.32);
-                sfx('alert');
-                pulse(z.x, z.y - 34, 'rgba(253,224,71,', 42);
+                if (!z.alertCd || z.alertCd <= 0) {
+                    sfx('alert');
+                    pulse(z.x, z.y - 34, 'rgba(253,224,71,', 42);
+                    z.alertCd = 1.4;
+                }
             }
             z.mode = 'chase';
             z.lastSeenX = player.x; z.lastSeenY = player.y;
@@ -1779,7 +1786,8 @@
             }
         }
         if (z.alertT > 0) z.alertT -= dt;
-        if (dPlayer < 38 && (!hidden || dPlayer < 29)) hurtPlayer(z.x, z.y);
+        if (z.alertCd > 0) z.alertCd -= dt;
+        if (!playerInNest && dPlayer < 38 && (!hidden || dPlayer < 29)) hurtPlayer(z.x, z.y);
     }
 
     function updateQueen(dt) {
