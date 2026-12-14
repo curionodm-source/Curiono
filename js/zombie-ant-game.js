@@ -83,6 +83,9 @@
             SPRITES[k] = { canvas: c, x: box.x, y: box.y, w: box.w, h: box.h, iw: c.width, ih: c.height };
         } catch (e) {}
     }
+    // Segura a primeira tela até as imagens realistas carregarem, para nunca
+    // piscar os desenhos antigos de reserva. Erro ou demora longa libera o jogo.
+    var assetsTotal = 0, assetsSettled = 0, assetsReady = false, assetsStart = Date.now();
     (function loadImages() {
         var files = {
             lina: '/images/game/lina.svg', zombie: '/images/game/zombie.svg', queen: '/images/game/queen.svg',
@@ -93,9 +96,15 @@
             rock: '/images/game/rock.svg', nest: '/images/game/nest.svg', fungus: '/images/game/fungus.svg',
             floor: '/images/game/floor.svg'
         };
+        assetsTotal = Object.keys(files).length;
+        function assetSettled() {
+            assetsSettled++;
+            if (assetsSettled >= assetsTotal) assetsReady = true;
+        }
         Object.keys(files).forEach(function (k) {
             var im = new Image();
-            im.onload = function () { if (['lina', 'zombie', 'queen', 'fungus'].indexOf(k) >= 0) makeSprite(k); if (k === 'floor' && bgCanvas) renderBackground(bgLevel); };
+            im.onload = function () { if (['lina', 'zombie', 'queen', 'fungus'].indexOf(k) >= 0) makeSprite(k); if (k === 'floor' && bgCanvas) renderBackground(bgLevel); assetSettled(); };
+            im.onerror = assetSettled;
             im.src = files[k];
             IMG[k] = im;
         });
@@ -2982,8 +2991,37 @@
         } catch (e) {}
         copyScore();
     }
+    function drawLoading() {
+        var g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#1c4a2e');
+        g.addColorStop(1, '#0d2c1b');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fff8ea';
+        ctx.font = '700 54px Lora, serif';
+        ctx.fillText('Zombie Ant', W / 2, 238);
+        ctx.font = 'italic 600 30px Lora, serif';
+        ctx.fillStyle = '#86efac';
+        ctx.fillText('— The Forager —', W / 2, 278);
+        ctx.font = '400 16.5px Inter, sans-serif';
+        ctx.fillStyle = '#c9e8d2';
+        ctx.fillText('Loading the forest…', W / 2, 322);
+        var bw = 280, bx = W / 2 - bw / 2, by = 344;
+        ctx.fillStyle = 'rgba(255,255,255,.16)';
+        ctx.beginPath(); ctx.roundRect(bx, by, bw, 10, 5); ctx.fill();
+        var frac = assetsTotal ? Math.min(1, assetsSettled / assetsTotal) : 1;
+        if (frac > 0) {
+            ctx.fillStyle = '#4ade80';
+            ctx.beginPath(); ctx.roundRect(bx, by, Math.max(10, bw * frac), 10, 5); ctx.fill();
+        }
+    }
     function draw() {
         buttons = [];
+        if (!assetsReady) {
+            if (Date.now() - assetsStart > 8000) assetsReady = true;
+            else { drawLoading(); return; }
+        }
         ctx.save();
         if (shake > 0) ctx.translate(rand(-shake, shake), rand(-shake, shake));
         if (bgCanvas) ctx.drawImage(bgCanvas, 0, 0);
