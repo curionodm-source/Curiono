@@ -6550,3 +6550,27 @@ a.footer-logo{text-decoration:none;color:inherit}
   color:var(--color-primary);
 }
 [data-theme] .curolo-icon-btn.curolo-saved-on{border-color:#d97706;color:#d97706}
+
+/* ===== Páginas obrigatórias: logo + CurOLO no topo (2026-12-14) ===== */
+.curolo-brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;flex:none}
+.curolo-brand-logo{height:36px;width:auto;display:block}
+.curolo-brand .curolo-brand-text{margin-left:0}
+@media (max-width:560px){
+  .curolo-brand-logo{height:32px}
+  .curolo-brand{gap:7px}
+}
+/* Mobile: o toque deixa o :hover preso no botão de tema e o fundo
+   bege do hover parecia transparente depois de trocar lua/sol.
+   Em aparelhos de toque, o círculo mantém o fundo normal (branco
+   no claro), igual aos outros botões. */
+@media (hover:none){
+  [data-theme] .theme-toggle:hover,
+  [data-theme] .about-back-button:hover,
+  [data-theme] .icon-btn:hover,
+  [data-theme] .mobile-menu-toggle:hover,
+  [data-theme] .nav-saved-icon:hover,
+  [data-theme] .curolo-icon-btn:hover{
+    background-color:var(--color-surface);
+    color:var(--color-text);
+  }
+}
