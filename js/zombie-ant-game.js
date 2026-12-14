@@ -267,7 +267,7 @@
             var f = audioCtx.createBiquadFilter(); f.type = 'lowpass';
             f.frequency.value = stepSide ? 520 : 430;
             var g = audioCtx.createGain();
-            g.gain.setValueAtTime(0.012 + speedRatio * 0.016, t);
+            g.gain.setValueAtTime(0.05 + speedRatio * 0.06, t);
             g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
             src.connect(f); f.connect(g); g.connect(audioCtx.destination); src.start();
             // de vez em quando, uma folhinha seca estala bem baixinho
@@ -281,7 +281,7 @@
                 var f2 = audioCtx.createBiquadFilter(); f2.type = 'bandpass';
                 f2.frequency.value = 2600 + Math.random() * 900; f2.Q.value = 0.9;
                 var g2 = audioCtx.createGain();
-                g2.gain.setValueAtTime(0.006 + speedRatio * 0.008, t + 0.012);
+                g2.gain.setValueAtTime(0.02 + speedRatio * 0.025, t + 0.012);
                 g2.gain.exponentialRampToValueAtTime(0.0008, t + 0.012 + dur2);
                 src2.connect(f2); f2.connect(g2); g2.connect(audioCtx.destination);
                 src2.start(t + 0.012);
@@ -333,7 +333,7 @@
             musicStep++;
             musicNext += spb;
         }
-        if (musicGain) musicGain.gain.setTargetAtTime(muted ? 0.0001 : 0.32, audioCtx.currentTime, 0.15);
+        if (musicGain) musicGain.gain.setTargetAtTime(muted ? 0.0001 : 0.9, audioCtx.currentTime, 0.15);
     }
     function startMusic() {
         if (musicOn || muted) return;
@@ -3253,12 +3253,12 @@
             var nestDepth = Math.max(0, Math.min(1, (78 - nestD) / 58));
             nestDepth = nestDepth * nestDepth * (3 - 2 * nestDepth);
             drawAntTop(player.x, player.y, player.angle, player.phase, false,
-                alpha * (1 - nestDepth * 0.55), 1.12 * (1 - nestDepth * 0.42), {
+                alpha * Math.max(0, 1 - nestDepth * 1.15), 1.12 * (1 - nestDepth * 0.68), {
                 idle: !player.moving, lean: lean, startle: startleT > 0, speed: player.speed
             });
             if (nestDepth > 0.02) {
                 var shG = ctx.createRadialGradient(nest.x, nest.y - 4, 4, nest.x, nest.y - 4, 62);
-                shG.addColorStop(0, 'rgba(12,6,2,' + (0.78 * nestDepth) + ')');
+                shG.addColorStop(0, 'rgba(12,6,2,' + (0.92 * nestDepth) + ')');
                 shG.addColorStop(0.55, 'rgba(20,10,3,' + (0.5 * nestDepth) + ')');
                 shG.addColorStop(1, 'rgba(20,10,3,0)');
                 ctx.save(); ctx.fillStyle = shG;
