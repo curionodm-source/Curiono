@@ -2697,9 +2697,9 @@
         var pulse = reduced ? 0 : Math.sin(elapsed * 2.1 + z.seed) * 4;
         var r = z.r + pulse;
         var g = ctx.createRadialGradient(z.x, z.y, 6, z.x, z.y, r);
-        g.addColorStop(0, 'rgba(163,230,53,.20)');
-        g.addColorStop(0.65, 'rgba(101,163,13,.13)');
-        g.addColorStop(1, 'rgba(74,222,128,0)');
+        g.addColorStop(0, 'rgba(239,68,68,.22)');
+        g.addColorStop(0.65, 'rgba(220,38,38,.14)');
+        g.addColorStop(1, 'rgba(248,113,113,0)');
         ctx.fillStyle = g;
         ctx.beginPath(); ctx.arc(z.x, z.y, r, 0, 6.29); ctx.fill();
         if (imgReady('fungus')) {
@@ -2727,7 +2727,7 @@
             ctx.beginPath(); ctx.arc(z.x, z.y, r + 34, 0, 6.29); ctx.stroke();
             ctx.restore();
         }
-        ctx.strokeStyle = 'rgba(190,242,100,.45)';
+        ctx.strokeStyle = 'rgba(248,113,113,.75)';
         ctx.lineWidth = 2.6;
         ctx.setLineDash([10, 8]);
         ctx.lineDashOffset = reduced ? 0 : -elapsed * 18;
@@ -2741,7 +2741,7 @@
                 var sx = z.x + Math.cos(sa) * z.r * 0.55 + Math.sin(elapsed + s) * 7;
                 var sy = z.y + Math.sin(sa) * z.r * 0.4 - ph * 52;
                 ctx.globalAlpha = (1 - ph) * 0.65;
-                ctx.fillStyle = '#d9f99d';
+                ctx.fillStyle = '#fca5a5';
                 ctx.beginPath(); ctx.arc(sx, sy, 2.3, 0, 6.29); ctx.fill();
             }
             ctx.globalAlpha = 1;
@@ -2797,7 +2797,7 @@
                 var sx = z.x + Math.cos(sa) * z.r * 0.55 + Math.sin(elapsed + s) * 7;
                 var sy = z.y + Math.sin(sa) * z.r * 0.4 - ph * 52;
                 ctx.globalAlpha = (1 - ph) * 0.65;
-                ctx.fillStyle = '#d9f99d';
+                ctx.fillStyle = '#fca5a5';
                 ctx.beginPath(); ctx.arc(sx, sy, 2.3, 0, 6.29); ctx.fill();
             }
             ctx.globalAlpha = 1;
