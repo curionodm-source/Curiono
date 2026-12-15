@@ -263,10 +263,16 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Tempo de leitura junto à data, calculado das palavras do artigo.
+    // Tempo de leitura junto à data: só o texto do artigo, sem a lista
+    // de fontes nem as legendas das imagens, a 200 palavras/minuto,
+    // arredondado para cima — o número exibido bate com a leitura real.
     if (metaContainer && articleBody && !metaContainer.querySelector('.curolo-reading-time')) {
-        const words = (articleBody.textContent || '').trim().split(/\s+/).filter(Boolean).length;
-        const minutes = Math.max(1, Math.round(words / 200));
+        const clone = articleBody.cloneNode(true);
+        clone.querySelectorAll('.article-sources, figcaption').forEach(function (el) { el.remove(); });
+        const sourcesHeading = Array.from(clone.querySelectorAll('h2')).find(function (el) { return el.textContent.trim() === 'Sources'; });
+        if (sourcesHeading) sourcesHeading.remove();
+        const words = (clone.textContent || '').trim().split(/\s+/).filter(Boolean).length;
+        const minutes = Math.max(1, Math.ceil(words / 200));
         const timeItem = document.createElement('div');
         timeItem.className = 'article-meta-item curolo-reading-time';
         timeItem.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>' + minutes + ' min read</span>';

@@ -1,6 +1,6 @@
 /* ============================================================
    Article quiz — "Did You Catch That?"
-   Three questions at the end of each article, drawn only from
+   Questions at the end of each article, drawn only from
    that article's text. No auto-advance: the reader taps Next.
    Injected after .article-body, before the Mini Games card
    (article-header.js runs first and inserts its card; this
@@ -104,10 +104,95 @@
   {"q":"What is the Bibliotheca Alexandrina?","opts":["The original building restored","A modern library opened in 2002","A temple of Serapis","The lost scrolls, recovered"],"ok":1,"feed":"It is a modern library and cultural center opened in 2002. It honors the ancient library but is not a reconstruction."}
  ],
  "history/the-real-story-of-the-spartans": [
-  {"q":"At what age did Spartan citizen boys enter the agoge?","opts":["Five","About seven","Twelve","Sixteen"],"ok":1,"feed":"Boys entered the agoge at about seven."},
-  {"q":"Who farmed the land so Spartan citizens could train for war?","opts":["Athenians","Helots","Roman slaves","Persian merchants"],"ok":1,"feed":"Helots farmed the land and handed over part of the harvest."},
-  {"q":"What is the truth about the 300 at Thermopylae?","opts":["They fought completely alone","They were part of a larger Greek force","They defeated Persia alone","They never existed"],"ok":1,"feed":"The 300 Spartans fought with thousands of Greek allies at first."}
- ],
+ {
+  "q": "Why could Spartan citizens spend their lives training for war instead of farming?",
+  "opts": [
+   "Because Sparta imported all its food from Athens",
+   "Because helots farmed the land and handed over part of the harvest",
+   "Because citizen boys did all the farm work in the agoge",
+   "Because Sparta had no farmland, only barracks"
+  ],
+  "ok": 1,
+  "feed": "Helots — conquered, unfree people — worked the estates. Their harvest paid for the citizens' training and common meals."
+ },
+ {
+  "q": "Sparta had two kings at the same time. Who watched over them?",
+  "opts": [
+   "The 300 Spartiates of the royal guard",
+   "The women who owned the land",
+   "Five ephors, elected every year",
+   "The priests of the oracle at Delphi"
+  ],
+  "ok": 2,
+  "feed": "The five ephors supervised daily affairs and could even put a king on trial. Nobody stood above the rules."
+ },
+ {
+  "q": "What happened to a Spartan citizen who could no longer pay his share of the common mess?",
+  "opts": [
+   "He ate at home instead, with no penalty",
+   "He lost his place in the mess and his full citizenship",
+   "He had to borrow barley from the ephors",
+   "He was sent to farm with the helots for a year"
+  ],
+  "ok": 1,
+  "feed": "Citizenship worked almost like a subscription: stop contributing to the common table, and you were no longer a full Spartan."
+ },
+ {
+  "q": "How did Cynisca become the first woman to win at the Olympic Games?",
+  "opts": [
+   "She disguised herself as a man and drove the chariot",
+   "She won a women's running race held at Olympia",
+   "She owned, bred, and entered the winning four-horse chariot team",
+   "She was given the crown by her brother, the king"
+  ],
+  "ok": 2,
+  "feed": "In equestrian events the victory went to the owner. Cynisca's team won in 396 and again in 392 BCE."
+ },
+ {
+  "q": "What is the truth about the 300 at Thermopylae?",
+  "opts": [
+   "They fought completely alone against millions of Persians",
+   "They were the core of a Greek force of roughly 7,000 men",
+   "They defeated the Persian Empire in that battle",
+   "They were not Spartans, but Athenians in red cloaks"
+  ],
+  "ok": 1,
+  "feed": "Herodotus lists thousands of Greek allies at the pass. Thermopylae was a heroic defeat; the victory came a year later at Plataea."
+ },
+ {
+  "q": "Why could Sparta not recover after the defeat at Leuctra in 371 BCE?",
+  "opts": [
+   "Its citizen body had shrunk, and losing Messenia ended the helot labor the system depended on",
+   "An earthquake destroyed the city in the same year",
+   "Athens occupied Sparta and banned the agoge",
+   "The two kings abolished the army"
+  ],
+  "ok": 0,
+  "feed": "From about 8,000 citizens to fewer than 1,000, Sparta had no reserve left. Leuctra and the loss of Messenia broke the system for good."
+ },
+ {
+  "q": "How was Sparta different from Athens?",
+  "opts": [
+   "Athens had two kings, and Sparta had a navy",
+   "Athens was a sea power with direct voting by male citizens; Sparta was a land power built around its army",
+   "Athens trained girls as athletes, and Sparta kept women at home",
+   "Athens had no unfree labor, and Sparta invented it"
+  ],
+  "ok": 1,
+  "feed": "Athens argued in public and rowed warships. Sparta trained on land and answered in one word. Both excluded women from voting and depended on unfree labor."
+ },
+ {
+  "q": "How did Sparta finally win the long war against Athens?",
+  "opts": [
+   "By taking Persian gold to build a fleet and destroying the Athenian navy",
+   "By sending the 300 to capture Athens",
+   "By freeing all the helots, who then volunteered",
+   "By refusing to fight until Athens gave up"
+  ],
+  "ok": 0,
+  "feed": "The city that taught boys to despise wealth won with foreign money — the rule was real, and so was the exception."
+ }
+],
  "mysteries/bermuda-triangle-myth-or-reality": [
   {"q":"What does NOAA say about disappearances in the Bermuda Triangle?","opts":["They happen more often than anywhere else","There is no evidence they happen more often than in other busy ocean areas","Aliens are the likely cause","Official maps mark the Triangle"],"ok":1,"feed":"NOAA says there is no evidence of a higher rate than in other large, well-traveled ocean areas."},
   {"q":"What happened to Flight 19 in 1945?","opts":["It landed in Bermuda","Five Navy planes were lost after disorientation, bad weather, and low fuel","It was captured on camera by aliens","It returned the next day"],"ok":1,"feed":"Flight 19 was lost after disorientation, worsening weather, and low fuel."},
@@ -286,7 +371,7 @@
             '<svg width="54" height="54" viewBox="0 0 92 92">' +
             '<circle class="aq-ring-bg" cx="46" cy="46" r="40"/>' +
             '<circle class="aq-ring-fg" id="aqRingFg" cx="46" cy="46" r="40"/></svg>' +
-            '<span class="aq-ring-label"><b id="aqScore">0/3</b></span></div></div>' +
+            '<span class="aq-ring-label"><b id="aqScore">0/' + QUIZ.length + '</b></span></div></div>' +
             '<p class="aq-q" id="aqQuestion"></p>' +
             '<div class="aq-opts" id="aqOptions"></div>' +
             '<div class="aq-foot">' +
