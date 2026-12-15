@@ -360,10 +360,95 @@
  }
 ],
  "history/the-hidden-world-beneath-the-pyramid-of-the-sun": [
-  {"q":"What was found beneath the Pyramid of the Sun in 1971?","opts":["A treasure room full of gold","A passage about 103 meters long ending in four chambers","A second, identical pyramid","An inscription explaining the ritual"],"ok":1,"feed":"The passage runs toward the pyramid's center and ends in a four-lobed space."},
-  {"q":"Why is the chambers' exact purpose still uncertain?","opts":["No one has ever entered them","The Aztecs destroyed all the records","No surviving inscription explains them in the builders' own words","They were built in 1971"],"ok":2,"feed":"The ritual role is a strong hypothesis, not a translated message."},
-  {"q":"Where were the liquid mercury pools found?","opts":["Under the Pyramid of the Sun","Under the Temple of the Feathered Serpent","Inside the Pyramid of the Moon's staircase","In the Avenue of the Dead"],"ok":1,"feed":"The mercury belongs to Sergio Gómez Chávez's Tlalocan Project tunnel, a different discovery."}
- ],
+ {
+  "q": "Who built Teotihuacan?",
+  "opts": [
+   "The Aztecs",
+   "A people whose name and language are still unknown; the Aztecs named the ruins later",
+   "The Maya, as a colony",
+   "Spanish colonists"
+  ],
+  "ok": 1,
+  "feed": "Place where the gods were created is an Aztec name for someone else's city."
+ },
+ {
+  "q": "How long is the passage under the Pyramid of the Sun?",
+  "opts": [
+   "About 10 meters",
+   "About 103 meters, ending in four chambers",
+   "About 1 kilometer",
+   "It does not exist"
+  ],
+  "ok": 1,
+  "feed": "A soccer field of darkness under a mountain of stone."
+ },
+ {
+  "q": "What was found inside it?",
+  "opts": [
+   "A gold room",
+   "Few objects, mostly out of context; it was broken into long ago",
+   "Liquid mercury pools",
+   "A written explanation"
+  ],
+  "ok": 1,
+  "feed": "Looters steal the arrangement that gives objects meaning."
+ },
+ {
+  "q": "Cave or dug tunnel?",
+  "opts": [
+   "Proven natural lava cave, untouched",
+   "Debated; recent excavation argues people dug it for ritual",
+   "A modern mining shaft",
+   "A drainage system"
+  ],
+  "ok": 1,
+  "feed": "Either way, the hidden place is why the pyramid stands there."
+ },
+ {
+  "q": "Where was the liquid mercury actually found?",
+  "opts": [
+   "Under the Pyramid of the Sun",
+   "In the separate tunnel under the Temple of the Feathered Serpent",
+   "In the Avenue of the Dead",
+   "It was never found"
+  ],
+  "ok": 1,
+  "feed": "Two hidden basements, two different stories."
+ },
+ {
+  "q": "What did the Feathered Serpent tunnel contain?",
+  "opts": [
+   "Nothing at all",
+   "Over 100,000 objects, pyrite spheres, mercury pools, flower bouquets",
+   "A royal mummy with a nameplate",
+   "Machinery"
+  ],
+  "ok": 1,
+  "feed": "Sealed intact around 200-250 CE, opened by a sinkhole in 2003."
+ },
+ {
+  "q": "Why do the construction dates argue back?",
+  "opts": [
+   "Radiocarbon dates measure an event; which event is an argument",
+   "Nobody has dated anything",
+   "The pyramid was built twice in one year",
+   "Dates are chosen by vote"
+  ],
+  "ok": 1,
+  "feed": "Charcoal dates a fire, not always the house."
+ },
+ {
+  "q": "How did Teotihuacan's center end around 550 CE?",
+  "opts": [
+   "A volcano buried it",
+   "Temples and elite buildings were burned, suggesting internal revolt",
+   "The Aztecs destroyed it",
+   "It sank into a lake"
+  ],
+  "ok": 1,
+  "feed": "The tunnel below was already sealed and half-forgotten."
+ }
+],
  "history/the-lost-library-of-alexandria": [
  {
   "q": "What was the Mouseion?",
