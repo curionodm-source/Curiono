@@ -916,10 +916,95 @@
  }
 ],
  "nature/immortal-jellyfish-turritopsis": [
-  {"q":"What does the immortal jellyfish do when it is injured or starving?","opts":["It grows a shell","It turns back into a polyp and starts its cycle again","It swims to the deep ocean","It stops eating forever"],"ok":1,"feed":"The adult medusa shrinks into a cyst and reorganizes into a polyp colony."},
-  {"q":"What does \"immortal\" really mean for this jellyfish?","opts":["Nothing can kill it","It has already lived for thousands of years","It can escape old age by restarting, but predators can still eat it","It never needs food"],"ok":2,"feed":"It has potential immortality, not invincibility."},
-  {"q":"What did the 2022 genome study find?","opts":["A single magic immortality gene","Differences in genes linked to DNA repair, telomeres, and stem cells","Human DNA inside the jellyfish","Proof of a cure for aging"],"ok":1,"feed":"It looks like a whole toolkit kept in good repair, not one magic gene, and no human treatment comes from it today."}
- ],
+ {
+  "q": "What does the immortal jellyfish actually escape?",
+  "opts": [
+   "Death itself",
+   "Old age; it can still be eaten or killed",
+   "The ocean",
+   "Reproduction"
+  ],
+  "ok": 1,
+  "feed": "A save point, not an invincibility shield."
+ },
+ {
+  "q": "What are the two life stages?",
+  "opts": [
+   "Egg and adult only",
+   "Polyp fixed to a surface, then swimming medusa",
+   "Caterpillar and butterfly",
+   "Larva and fossil"
+  ],
+  "ok": 1,
+  "feed": "The flower that can become a plant again."
+ },
+ {
+  "q": "What triggers the reset?",
+  "opts": [
+   "A full moon",
+   "Injury, starvation, or stress",
+   "Finding a mate",
+   "Warm water only"
+  ],
+  "ok": 1,
+  "feed": "The reversal is a response to crisis."
+ },
+ {
+  "q": "How long does the transformation take?",
+  "opts": [
+   "About a year",
+   "About 24 to 36 hours into a polyp colony",
+   "Ten years",
+   "It is instant"
+  ],
+  "ok": 1,
+  "feed": "A sinking medusa reorganizes itself in about a day."
+ },
+ {
+  "q": "What is transdifferentiation?",
+  "opts": [
+   "Changing color",
+   "Specialized cells reprogramming into different specialized cells",
+   "Swimming backward",
+   "Making eggs"
+  ],
+  "ok": 1,
+  "feed": "Unglued bricks, rebuilt into a different castle."
+ },
+ {
+  "q": "What did the 2022 genome study find?",
+  "opts": [
+   "A human immortality recipe",
+   "Extra DNA-repair, telomere, and stem-cell genes",
+   "That it is not a jellyfish",
+   "Nothing new"
+  ],
+  "ok": 1,
+  "feed": "A natural experiment in resetting an adult body."
+ },
+ {
+  "q": "How did it spread around the world?",
+  "opts": [
+   "It swam across oceans",
+   "Probably in ships' ballast water and on hulls",
+   "Birds carried it",
+   "It was always everywhere"
+  ],
+  "ok": 1,
+  "feed": "A silent invasion, so far without known harm."
+ },
+ {
+  "q": "Why can't humans simply copy the trick?",
+  "opts": [
+   "We are too big to fit in the ocean",
+   "Our bodies are far more complex; cells forgetting jobs can mean cancer",
+   "Scientists have not heard of it",
+   "It only works in Italy"
+  ],
+  "ok": 1,
+  "feed": "Aging is biology, not destiny, but the lesson is narrow."
+ }
+],
  "nature/tardigrades-nature-survivors": [
  {
   "q": "What is a tun?",
