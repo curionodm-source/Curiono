@@ -279,10 +279,95 @@
  }
 ],
  "mysteries/bermuda-triangle-myth-or-reality": [
-  {"q":"What does NOAA say about disappearances in the Bermuda Triangle?","opts":["They happen more often than anywhere else","There is no evidence they happen more often than in other busy ocean areas","Aliens are the likely cause","Official maps mark the Triangle"],"ok":1,"feed":"NOAA says there is no evidence of a higher rate than in other large, well-traveled ocean areas."},
-  {"q":"What happened to Flight 19 in 1945?","opts":["It landed in Bermuda","Five Navy planes were lost after disorientation, bad weather, and low fuel","It was captured on camera by aliens","It returned the next day"],"ok":1,"feed":"Flight 19 was lost after disorientation, worsening weather, and low fuel."},
-  {"q":"Which current can carry wreckage far from where a craft sank?","opts":["The Gulf Stream","The Labrador Current","The Canary Current","The Humboldt Current"],"ok":0,"feed":"The Gulf Stream is a powerful current in the region."}
- ],
+ {
+  "q": "What does NOAA say about disappearances in the Bermuda Triangle?",
+  "opts": [
+   "They happen far more often than elsewhere",
+   "There is no evidence they happen more often than in other busy ocean areas",
+   "Aliens are the leading explanation",
+   "The area is officially closed to ships"
+  ],
+  "ok": 1,
+  "feed": "Busy ocean, normal loss rate. Traffic explains the count, not a curse."
+ },
+ {
+  "q": "Where does the name \"Bermuda Triangle\" come from?",
+  "opts": [
+   "Ancient sailors' charts",
+   "A 1964 pulp magazine article by Vincent Gaddis",
+   "The U.S. Navy",
+   "Christopher Columbus"
+  ],
+  "ok": 1,
+  "feed": "Writers invented the zone, then gathered old tragedies into it."
+ },
+ {
+  "q": "What most likely happened to Flight 19 in 1945?",
+  "opts": [
+   "The planes were taken by a time portal",
+   "The leader became disoriented, weather worsened, and fuel ran out",
+   "They landed safely in secret",
+   "A magnetic vortex pulled them down"
+  ],
+  "ok": 1,
+  "feed": "The radio transcripts tell a human story of disorientation and fuel exhaustion."
+ },
+ {
+  "q": "Why is Lloyd's of London important evidence?",
+  "opts": [
+   "It sells Bermuda Triangle books",
+   "Insurers found no unusual losses and charge no extra premium to cross",
+   "It owns the Triangle",
+   "It banned ships from the area"
+  ],
+  "ok": 1,
+  "feed": "People who price danger for a living treat it as normal ocean."
+ },
+ {
+  "q": "What did librarian Lawrence Kusche find when he checked original records?",
+  "opts": [
+   "Proof of Atlantis",
+   "Cases exaggerated, storms omitted, some incidents outside the Triangle or invented",
+   "The Navy was hiding aliens",
+   "Every case was truly unexplained"
+  ],
+  "ok": 1,
+  "feed": "He called it a manufactured mystery — careless research plus sensational writing."
+ },
+ {
+  "q": "Which natural dangers in the region are real?",
+  "opts": [
+   "Spinning compasses and time warps",
+   "Hurricanes, the Gulf Stream current, and sudden storms",
+   "Boiling seas",
+   "Gravity failures"
+  ],
+  "ok": 1,
+  "feed": "Real ocean dangers, found in other busy waters too."
+ },
+ {
+  "q": "What is true about methane bubbles sinking ships?",
+  "opts": [
+   "Proven cause of the Cyclops loss",
+   "Possible in laboratory experiments, unproven for real ships there",
+   "Happens every week in the Triangle",
+   "Invented by NOAA"
+  ],
+  "ok": 1,
+  "feed": "A decoration added later; it explains none of the famous cases specifically."
+ },
+ {
+  "q": "Why do the Triangle's borders matter?",
+  "opts": [
+   "They are marked on all official charts",
+   "They move between writers, so cases can be included to fit the story",
+   "They follow a magnetic field line",
+   "Ships must report when crossing them"
+  ],
+  "ok": 1,
+  "feed": "Draw the circle after seeing the dots, and randomness looks like a target."
+ }
+],
  "mysteries/easter-island-moai-mystery": [
   {"q":"What shape helped road moai move upright?","opts":["Wheels carved into the base","Wide D-shaped bases and a slight forward lean","A hollow center filled with water","A flat back like a sled"],"ok":1,"feed":"Road moai had wide, D-shaped bases and leaned forward, so teams could rock them from side to side."},
   {"q":"In the experiment described, how was a 4.35-ton replica moved?","opts":["By 18 people with three ropes, 100 meters in 40 minutes","By one crane","On wooden rollers by 500 people","By boat around the coast"],"ok":0,"feed":"Eighteen people with three ropes walked the replica 100 meters in 40 minutes."},
