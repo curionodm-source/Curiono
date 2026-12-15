@@ -6598,3 +6598,55 @@ body.curolo-saved-body{display:flex;flex-direction:column;min-height:100vh}
 body.curolo-saved-body .about-back-nav{width:100%}
 body.curolo-saved-body .curolo-saved-page{flex:1 0 auto;width:100%}
 body.curolo-saved-body .footer{flex:none}
+
+/* Varredura de artigos (2026-12-15): títulos de secção bem destacados,
+   separados do texto principal, e listas organizadas (mito/realidade e
+   linha do tempo). No telemóvel o título tinha o mesmo tamanho do texto. */
+.article-body .article-section-heading {
+    font-size: 30px;
+    line-height: 1.2;
+    margin-top: 56px;
+    margin-bottom: 20px;
+    padding-top: 28px;
+    border-top: 2px solid var(--color-border);
+    position: relative;
+}
+.article-body .article-section-heading::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 56px;
+    height: 2px;
+    background: var(--color-primary);
+}
+.article-body > .article-section-heading:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+.article-body > .article-section-heading:first-child::before { display: none; }
+.article-checklist, .article-timeline {
+    list-style: none;
+    margin: 0 0 36px;
+    padding: 0;
+}
+.article-checklist li, .article-timeline li {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-primary);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+.article-timeline li strong { color: var(--color-primary); }
+@media (max-width: 640px) {
+    .article-body .article-section-heading {
+        font-size: 24px;
+        margin-top: 44px;
+        padding-top: 22px;
+        margin-bottom: 16px;
+    }
+    .article-checklist li, .article-timeline li { padding: 12px 14px; }
+}
