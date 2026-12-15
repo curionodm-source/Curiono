@@ -1310,10 +1310,95 @@
   }
  ],
  "technology/dna-data-storage": [
-  {"q":"What is the DNA used for storage made from?","opts":["Human blood","Laboratory-made synthetic DNA","Plant leaves","Bacteria from the ocean"],"ok":1,"feed":"The DNA is synthetic, manufactured in a laboratory letter by letter to hold digital files."},
-  {"q":"What does \"215 petabytes per gram\" actually describe?","opts":["A gram of DNA already filled with files","The weight of a sequencer","A calculated density from a diluted sample","The size of a hard drive"],"ok":2,"feed":"It is an extrapolated density, not a gram of DNA that anyone has actually filled with files."},
-  {"q":"Why is DNA storage not used in laptops today?","opts":["It is too slow and expensive","DNA cannot hold letters","Files become heavier","Sequencers do not exist"],"ok":0,"feed":"Writing DNA is still slow and expensive, so it suits write-once, read-rarely archives."}
- ],
+ {
+  "q": "How is a file stored in DNA?",
+  "opts": [
+   "Inside a living animal",
+   "Bits are translated into A, C, G, T letters and synthesized as short strands",
+   "The file is printed on DNA-shaped plastic",
+   "By freezing a hard drive"
+  ],
+  "ok": 1,
+  "feed": "Synthetic DNA, made letter by letter in a lab."
+ },
+ {
+  "q": "How do you find one file in the DNA soup?",
+  "opts": [
+   "Read everything, always",
+   "Molecular primers act like search tags",
+   "Shake the tube",
+   "Files float to the top"
+  ],
+  "ok": 1,
+  "feed": "Shown in 2018 with 35 files recovered individually."
+ },
+ {
+  "q": "What was in the 2013 archive?",
+  "opts": [
+   "A full movie library",
+   "Shakespeare's sonnets and part of a famous speech",
+   "The human genome",
+   "A video game"
+  ],
+  "ok": 1,
+  "feed": "739 kilobytes, reconstructed with 100 percent accuracy."
+ },
+ {
+  "q": "What does 215 petabytes per gram really mean?",
+  "opts": [
+   "A gram was filled with that much data",
+   "A calculated density from a diluted sample",
+   "The weight of a data center",
+   "A marketing invention with no research behind it"
+  ],
+  "ok": 1,
+  "feed": "Real research, but the shoebox describes molecules, not the system."
+ },
+ {
+  "q": "How was the 2,000-year durability tested?",
+  "opts": [
+   "By waiting 2,000 years",
+   "Accelerated aging: heating silica-sealed DNA to simulate centuries",
+   "By burying it in a pyramid",
+   "It was not tested at all"
+  ],
+  "ok": 1,
+  "feed": "A projection from experiments, honestly labeled."
+ },
+ {
+  "q": "Why is DNA storage not in your laptop?",
+  "opts": [
+   "It is illegal",
+   "Cost and speed: thousands of dollars per megabyte, hours to read",
+   "DNA cannot hold photos",
+   "It only works in Antarctica"
+  ],
+  "ok": 1,
+  "feed": "Millions of times more expensive than silicon storage."
+ },
+ {
+  "q": "What is DNA storage actually for?",
+  "opts": [
+   "Everyday apps and photos",
+   "Cold archives read rarely but kept for centuries",
+   "Faster gaming",
+   "Replacing the internet"
+  ],
+  "ok": 1,
+  "feed": "Write once, read rarely — a vault, not a desk drawer."
+ },
+ {
+  "q": "What boundary does the field keep?",
+  "opts": [
+   "Storage DNA is synthetic and inert, with no instructions for life",
+   "Files are stored inside volunteers",
+   "Only governments may read it",
+   "It must be kept alive and fed"
+  ],
+  "ok": 0,
+  "feed": "A book in life's alphabet, not a life."
+ }
+],
  "technology/living-brain-biocomputers": [
  {
   "q": "Where do the brain cells in a biocomputer come from?",
