@@ -615,10 +615,95 @@
   {"q":"What did scientists find in icefish DNA?","opts":["Icefish never had hemoglobin genes","A working spare copy of hemoglobin in the heart","Human hemoglobin genes","Broken remnants of hemoglobin genes, including a pseudogene"],"ok":3,"feed":"Their ancestors were red-blooded; 15 of the 16 species keep only a truncated alpha-globin pseudogene, and one species keeps a fuller but nonworking set."}
  ],
  "science/what-would-happen-if-you-walked-on-the-moon": [
-  {"q":"If you weigh 60 kg on Earth, about how heavy would you feel on the Moon?","opts":["About 60 kg","About 30 kg","About 10 kg","Weightless"],"ok":2,"feed":"Moon gravity is about one-sixth of Earth's, so 60 kg would feel like about 10 kg."},
-  {"q":"Why can lunar footprints last for a very long time?","opts":["Rain freezes them","There is almost no wind or rain to erase them","The dust is wet","Astronauts cover them"],"ok":1,"feed":"With almost no atmosphere, there is no wind or rain to quickly erase footprints."},
-  {"q":"Why is bending difficult in a lunar spacesuit?","opts":["The suit is pressurized and resists bending","Moon gravity pulls joints straight","The boots are magnetic","The suit has no joints"],"ok":0,"feed":"Pressure keeps the astronaut alive, but it also makes the suit resist bending."}
- ],
+ {
+  "q": "If you weigh 60 kilograms on Earth, how hard does the Moon pull on you?",
+  "opts": [
+   "The same, 60 kilograms",
+   "Like about 10 kilograms on Earth",
+   "Nothing; you are weightless",
+   "Like 120 kilograms"
+  ],
+  "ok": 1,
+  "feed": "One-sixth gravity — but your mass and inertia stay exactly the same."
+ },
+ {
+  "q": "Why did Apollo astronauts bunny-hop instead of walking normally?",
+  "opts": [
+   "The suit had no knees",
+   "Normal steps turned into unexpected floats, and the stiff suit made walking clumsy",
+   "Mission control ordered it for cameras",
+   "The ground was too hot for walking"
+  ],
+  "ok": 1,
+  "feed": "Loping worked better — and turning still meant wrestling 90 kilograms of suit and backpack."
+ },
+ {
+  "q": "What is lunar dust really like?",
+  "opts": [
+   "Soft beach sand",
+   "Sharp as broken glass, clinging to everything, smelling of gunpowder indoors",
+   "Wet mud",
+   "Harmless powder"
+  ],
+  "ok": 1,
+  "feed": "No wind or water ever smoothed the grains. It scratched visors and gave Schmitt lunar hay fever."
+ },
+ {
+  "q": "Why is the lunar sky black at noon?",
+  "opts": [
+   "The Sun is weaker there",
+   "Almost no air exists to scatter sunlight into blue",
+   "Dust blocks the sky",
+   "The Moon is always in Earth's shadow"
+  ],
+  "ok": 1,
+  "feed": "No atmosphere, no blue — just a fierce Sun in a black sky."
+ },
+ {
+  "q": "How long can Apollo footprints last?",
+  "opts": [
+   "A few days",
+   "Until the next rain",
+   "Millions of years, with no wind or rain to erase them",
+   "They already vanished"
+  ],
+  "ok": 2,
+  "feed": "Among the longest-lasting marks our species has ever made."
+ },
+ {
+  "q": "What would you hear standing on the Moon?",
+  "opts": [
+   "Wind and crunching boots",
+   "Silence outside; breathing, fans, and radio inside your helmet",
+   "Birds from the lander",
+   "Earth's oceans"
+  ],
+  "ok": 1,
+  "feed": "Sound needs air. Even a rockslide nearby would be silent."
+ },
+ {
+  "q": "What really happens without a spacesuit?",
+  "opts": [
+   "You explode instantly",
+   "You freeze solid in seconds",
+   "You lose consciousness in about 10–15 seconds as moisture boils from low pressure",
+   "Nothing, if you hold your breath"
+  ],
+  "ok": 2,
+  "feed": "Holding your breath is the worst mistake. The 1965 vacuum-chamber survivor remembered water boiling on his tongue."
+ },
+ {
+  "q": "Why does Earth hang almost fixed in the lunar sky?",
+  "opts": [
+   "Earth does not move",
+   "The Moon always shows the same face to Earth",
+   "The suit visor freezes the view",
+   "Earth is too far to move"
+  ],
+  "ok": 1,
+  "feed": "It changes phase over the month but never rises or sets from a given spot."
+ }
+],
  "science/why-earth-is-the-only-known-planet-with-life": [
  {
   "q": "What does \"only known planet with life\" actually mean?",
