@@ -280,10 +280,95 @@
   {"q":"Where were the liquid mercury pools found?","opts":["Under the Pyramid of the Sun","Under the Temple of the Feathered Serpent","Inside the Pyramid of the Moon's staircase","In the Avenue of the Dead"],"ok":1,"feed":"The mercury belongs to Sergio Gómez Chávez's Tlalocan Project tunnel, a different discovery."}
  ],
  "history/the-lost-library-of-alexandria": [
-  {"q":"What best describes the library's end?","opts":["One fire destroyed everything","It faded through politics, war, neglect, and decay","It was moved to Rome","It sank into the sea"],"ok":1,"feed":"No single fire explains it. The library faded over centuries through purges, wars, shrinking support, and decay."},
-  {"q":"Why is counting scrolls tricky?","opts":["A long work could fill many rolls","Scrolls were made of stone","Nobody could read Greek","Scrolls were kept underwater"],"ok":0,"feed":"A scroll was not a modern book. One long work could fill many rolls, plus duplicates and versions."},
-  {"q":"What is the Bibliotheca Alexandrina?","opts":["The original building restored","A modern library opened in 2002","A temple of Serapis","The lost scrolls, recovered"],"ok":1,"feed":"It is a modern library and cultural center opened in 2002. It honors the ancient library but is not a reconstruction."}
- ],
+ {
+  "q": "What was the Mouseion?",
+  "opts": [
+   "A temple with no scholars",
+   "A royal research institution — academy, library, and laboratory in one",
+   "A warehouse for grain",
+   "A Roman prison"
+  ],
+  "ok": 1,
+  "feed": "Scholars got salaries, housing, and meals to think full-time. It gave us the word museum."
+ },
+ {
+  "q": "How did Alexandria collect books?",
+  "opts": [
+   "Only by writing them locally",
+   "Agents bought scrolls abroad, and stories say ships were searched and books copied",
+   "Books were donated by Athens freely",
+   "It printed them"
+  ],
+  "ok": 1,
+  "feed": "The ship stories may be exaggerated, but the reputation for aggressive collecting was real."
+ },
+ {
+  "q": "How did Eratosthenes measure Earth's circumference?",
+  "opts": [
+   "By sailing around it",
+   "Comparing the Sun's shadow in Alexandria with no shadow in Syene",
+   "Using a telescope",
+   "Counting steps to the horizon"
+  ],
+  "ok": 1,
+  "feed": "About 7 degrees of shadow, one-fiftieth of a circle, times the distance between cities."
+ },
+ {
+  "q": "What did Callimachus create?",
+  "opts": [
+   "The first printing press",
+   "The Pinakes, a 120-scroll catalog of authors and works",
+   "The steam turbine",
+   "The Septuagint alone"
+  ],
+  "ok": 1,
+  "feed": "Arguably the first library catalog — without it, the rolls were nearly useless."
+ },
+ {
+  "q": "What really happened in Caesar's fire of 48 BCE?",
+  "opts": [
+   "The entire library burned in one night",
+   "Dockside buildings and stored books burned, but the Mouseion kept functioning",
+   "Nothing burned at all",
+   "The Serapeum was destroyed"
+  ],
+  "ok": 1,
+  "feed": "Strabo visited about 25 years later and described scholars in residence."
+ },
+ {
+  "q": "What probably dealt the fatal blow to the great library?",
+  "opts": [
+   "Hypatia's murder in 415 CE",
+   "Fighting under Aurelian around 272 CE devastated the palace quarter",
+   "Caliph Omar's bathhouse order",
+   "An earthquake in 331 BCE"
+  ],
+  "ok": 1,
+  "feed": "After that, the library vanishes from the record."
+ },
+ {
+  "q": "Why is papyrus central to the story?",
+  "opts": [
+   "It never decays",
+   "It rots within centuries, so texts survived only if constantly recopied",
+   "It was too expensive to use",
+   "It burns without flame"
+  ],
+  "ok": 1,
+  "feed": "When funding and copying stopped, the collection dissolved — a slow fire."
+ },
+ {
+  "q": "Which statement about Hypatia is honest?",
+  "opts": [
+   "She was the last librarian, killed as the library burned",
+   "She led a philosophy school and was murdered in 415 CE, long after the library had faded",
+   "She founded the Mouseion",
+   "She burned the Serapeum"
+  ],
+  "ok": 1,
+  "feed": "A real atrocity, but tying it to the library's end is a modern device."
+ }
+],
  "history/the-real-story-of-the-spartans": [
  {
   "q": "Why could Spartan citizens spend their lives training for war instead of farming?",
