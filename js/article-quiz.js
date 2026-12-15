@@ -399,10 +399,73 @@
   {"q":"Why is DNA storage not used in laptops today?","opts":["It is too slow and expensive","DNA cannot hold letters","Files become heavier","Sequencers do not exist"],"ok":0,"feed":"Writing DNA is still slow and expensive, so it suits write-once, read-rarely archives."}
  ],
  "technology/living-brain-biocomputers": [
-  {"q":"What did DishBrain show?","opts":["Neurons proved consciousness","Neuron cultures showed apparent learning in a Pong-like game","A whole brain grew on a chip","Cells replaced laptops"],"ok":1,"feed":"DishBrain cultures showed apparent learning within minutes in a simulated Pong world."},
-  {"q":"How did neurons receive game information?","opts":["They watched a screen","Electrical stimulation patterns from electrodes","Sound only","They read text"],"ok":1,"feed":"Software translated ball position into electrical stimulation patterns."},
-  {"q":"What is a brain organoid?","opts":["A whole human brain","A tiny lab-grown tissue resembling part of an organ","A robot","A silicon chip"],"ok":1,"feed":"An organoid is tiny lab-grown tissue, not a whole brain."}
- ]
+ {
+  "q": "Where do the brain cells in a biocomputer come from?",
+  "opts": [
+   "They are taken directly from a donor's brain",
+   "Skin or blood cells are reprogrammed into stem cells, then guided to become neurons",
+   "They are printed by a 3D printer from plastic",
+   "They grow inside the chip by themselves"
+  ],
+  "ok": 1,
+  "feed": "No one opens a brain for this. Donated cells are reset and grown into neurons in the lab."
+ },
+ {
+  "q": "How did the cells \"play\" Pong if they have no eyes?",
+  "opts": [
+   "A tiny screen was placed over the dish",
+   "The computer turned the game into electrical pulses, and read the cells' electrical replies as paddle movements",
+   "Scientists moved the paddle for them",
+   "The cells watched through the microscope"
+  ],
+  "ok": 1,
+  "feed": "The chip is a keyboard and microphone: electricity in, electricity out."
+ },
+ {
+  "q": "What happened when the paddle missed the ball?",
+  "opts": [
+   "Nothing changed",
+   "The cells received four seconds of random, unpredictable signals",
+   "The experiment ended",
+   "The cells were given sugar as a reward"
+  ],
+  "ok": 1,
+  "feed": "Predictable feedback for a hit, unpredictable noise for a miss — and the cells reorganized to get more hits."
+ },
+ {
+  "q": "About how many cells did DishBrain use, compared with a human brain?",
+  "opts": [
+   "About 800,000 — more than 100,000 times fewer than the brain's 86 billion neurons",
+   "About 86 billion, the same as a brain",
+   "About 800, fewer than a housefly",
+   "Nobody counted"
+  ],
+  "ok": 0,
+  "feed": "Closer to an insect's brain in cell count than to yours."
+ },
+ {
+  "q": "Why are researchers interested in living computers?",
+  "opts": [
+   "They are already faster than all silicon chips",
+   "Brains compute on about 20 watts, so biology might one day help with efficient learning and drug testing",
+   "They never need food or warmth",
+   "They can replace laptops next year"
+  ],
+  "ok": 1,
+  "feed": "Energy and learning from few examples are the promise — but it is not measured or ready yet."
+ },
+ {
+  "q": "Is the dish conscious?",
+  "opts": [
+   "Yes, it understands the game",
+   "Yes, but only during Pong",
+   "No sign of that — sensing and responding is not the same as feelings or self-awareness",
+   "Scientists proved it dreams"
+  ],
+  "ok": 2,
+  "feed": "\"Sentience\" in the paper meant sensing and responding. Complexity alone does not prove experience."
+ }
+]
 };
     var path = window.location.pathname;
     var key = null;
