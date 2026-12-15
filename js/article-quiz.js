@@ -84,10 +84,106 @@
   }
  ],
  "history/how-were-the-pyramids-really-built": [
-  {"q":"Who built the Giza pyramids, according to the article?","opts":["Aliens","Organized Egyptian crews","A few hundred slaves","Roman soldiers"],"ok":1,"feed":"Evidence points to organized Egyptian craftsmen and laborers, paid mainly in food."},
-  {"q":"How did fine Tura limestone reach Giza?","opts":["By boat along the Nile and canals","By camel across the desert","It was already inside the pyramid","By rolling downhill"],"ok":0,"feed":"Boats carried Tura limestone along the Nile and canals to Giza."},
-  {"q":"What is still debated about pyramid construction?","opts":["Whether Egyptians existed","Whether stone was used","The exact ramp system","Whether Khufu was a king"],"ok":2,"feed":"Ramps are supported by evidence, but their exact layout for the Great Pyramid is still debated."}
- ],
+ {
+  "q": "Who built the Great Pyramid, according to the evidence?",
+  "opts": [
+   "Enslaved crowds whipped by guards",
+   "Organized Egyptian workers, paid in food, in named gangs",
+   "Aliens with advanced machines",
+   "A lost civilization before Egypt"
+  ],
+  "ok": 1,
+  "feed": "Workers' town, bakeries, medical care, honored burials, and gang graffiti like \"Friends of Khufu.\""
+ },
+ {
+  "q": "How many blocks are in the Great Pyramid, roughly?",
+  "opts": [
+   "23,000",
+   "230,000",
+   "2.3 million, averaging about 2.5 tonnes each",
+   "23 million"
+  ],
+  "ok": 2,
+  "feed": "Most stone sits near the bottom, where lifting was easiest."
+ },
+ {
+  "q": "Where did most of the stone come from?",
+  "opts": [
+   "Imported from Greece",
+   "Limestone quarried on the Giza plateau itself",
+   "Concrete poured on site",
+   "The Red Sea coast"
+  ],
+  "ok": 1,
+  "feed": "The white casing came from Tura and granite from Aswan, by boat."
+ },
+ {
+  "q": "What is the Diary of Merer?",
+  "opts": [
+   "A treasure map",
+   "A real logbook of boat trips carrying limestone to Giza",
+   "A religious spell",
+   "Herodotus's notebook"
+  ],
+  "ok": 1,
+  "feed": "The oldest inscribed papyri in the world — a delivery notebook from the construction office."
+ },
+ {
+  "q": "Why pour water in front of a sledge?",
+  "opts": [
+   "To bless the stone",
+   "Wet sand firms up, so the sledge glides with far less force",
+   "To cool the workers",
+   "To mark the path"
+  ],
+  "ok": 1,
+  "feed": "Small physics, huge savings, multiplied by millions of blocks."
+ },
+ {
+  "q": "What is honestly known about the ramps?",
+  "opts": [
+   "The exact design is proven",
+   "Ramps were used, but their exact shape is still debated",
+   "No ramps existed anywhere in Egypt",
+   "Aliens removed the ramps"
+  ],
+  "ok": 1,
+  "feed": "Ramp remains exist at other sites; the configuration at Giza is the open question."
+ },
+ {
+  "q": "How precise is the pyramid's base?",
+  "opts": [
+   "Roughly level, within a meter",
+   "Level within about two centimeters across 230 meters",
+   "Tilted on purpose toward the Nile",
+   "Impossible to measure"
+  ],
+  "ok": 1,
+  "feed": "Water-filled trenches as a giant level, stars for true north, checked course by course."
+ },
+ {
+  "q": "What did the finished pyramid look like?",
+  "opts": [
+   "Bare stepped stone, as today",
+   "Smooth, shining white casing with a capstone, possibly gilded",
+   "Painted red and black",
+   "Covered in gold plates"
+  ],
+  "ok": 1,
+  "feed": "Later builders carried the casing away for Cairo; today we see the skeleton."
+ },
+ {
+  "q": "How did the builders get so good?",
+  "opts": [
+   "Sudden inspiration",
+   "A century of practice: Step Pyramid, Bent Pyramid, Red Pyramid, then Giza",
+   "Foreign engineers",
+   "Machines from Atlantis"
+  ],
+  "ok": 1,
+  "feed": "The masterpiece of a learning curve, mistakes included."
+ }
+],
  "history/machu-picchu-lost-city-of-the-incas": [
  {
   "q": "What was Machu Picchu, most likely?",
