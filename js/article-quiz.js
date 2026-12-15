@@ -99,40 +99,117 @@
  }
 ],
  "culture/the-code-that-changed-humanity": [
-  {
-   "q": "Why did the Sumerians originally develop cuneiform?",
-   "opts": [
-    "To write poetry for religious festivals",
-    "To keep track of trade and administrative records",
-    "To replace the alphabet in the Levant",
-    "To communicate with Mesoamerican civilizations"
-   ],
-   "ok": 1,
-   "feed": "Cuneiform was developed by the Sumerians to keep track of trade and administrative records."
-  },
-  {
-   "q": "What made alphabets more accessible than earlier writing systems?",
-   "opts": [
-    "They used pictures for every word",
-    "They were written only on clay tablets",
-    "They required royal funding to learn",
-    "They used a small set of symbols for individual sounds"
-   ],
-   "ok": 3,
-   "feed": "Alphabets used a small set of symbols to represent individual sounds, making literacy more accessible."
-  },
-  {
-   "q": "Which writing system combined logographic and syllabic elements?",
-   "opts": [
-    "Maya hieroglyphs",
-    "Phoenician writing",
-    "Chinese characters",
-    "Latin writing"
-   ],
-   "ok": 0,
-   "feed": "Maya hieroglyphs combined logographic and syllabic elements."
-  }
- ],
+ {
+  "q": "Why did writing first appear?",
+  "opts": [
+   "For poetry",
+   "For counting, taxes, and records",
+   "For decoration",
+   "For music"
+  ],
+  "ok": 1,
+  "feed": "Accounting first; literature followed."
+ },
+ {
+  "q": "What came before writing in Mesopotamia?",
+  "opts": [
+   "Paper",
+   "Clay tokens for counting goods",
+   "Coins",
+   "Alphabets"
+  ],
+  "ok": 1,
+  "feed": "Marks on the envelope made tokens unnecessary."
+ },
+ {
+  "q": "How long was cuneiform used?",
+  "opts": [
+   "100 years",
+   "More than 3,000 years",
+   "Until printing",
+   "50 years"
+  ],
+  "ok": 1,
+  "feed": "Longer than any other script."
+ },
+ {
+  "q": "What was the rebus principle?",
+  "opts": [
+   "Writing backwards",
+   "Using a picture for its sound, not its meaning",
+   "Carving in stone",
+   "A type of ink"
+  ],
+  "ok": 1,
+  "feed": "Bee plus leaf spells belief."
+ },
+ {
+  "q": "Where was writing independently invented?",
+  "opts": [
+   "Only Mesopotamia",
+   "Mesopotamia, Egypt, China, Mesoamerica",
+   "Only Europe",
+   "Everywhere at once"
+  ],
+  "ok": 1,
+  "feed": "Large societies converged on the same solution."
+ },
+ {
+  "q": "What did the Greeks add to the alphabet?",
+  "opts": [
+   "Numbers",
+   "Letters for vowels",
+   "Punctuation only",
+   "Paper"
+  ],
+  "ok": 1,
+  "feed": "A decisive improvement for readers."
+ },
+ {
+  "q": "Why did printing matter beyond copies?",
+  "opts": [
+   "It made books heavier",
+   "Standardized texts and spread ideas faster than control",
+   "It ended writing",
+   "It replaced language"
+  ],
+  "ok": 1,
+  "feed": "Same words, argued over in different cities."
+ },
+ {
+  "q": "How were hieroglyphs deciphered?",
+  "opts": [
+   "Guessing",
+   "The Rosetta Stone's three versions, cracked in 1822",
+   "A computer",
+   "They were never lost"
+  ],
+  "ok": 1,
+  "feed": "Greek was the key."
+ },
+ {
+  "q": "How many Maya codices survive?",
+  "opts": [
+   "Hundreds",
+   "Four",
+   "None",
+   "Fifty"
+  ],
+  "ok": 1,
+  "feed": "Most were destroyed in the colonial period."
+ },
+ {
+  "q": "What is today's version of the old problem?",
+  "opts": [
+   "Too little text",
+   "Digital records may vanish; clay lasted 5,000 years",
+   "No one writes",
+   "Ink shortages"
+  ],
+  "ok": 1,
+  "feed": "Preservation is still the challenge."
+ }
+],
  "curiosity-of-the-day": [
   {
    "q": "What did workers find on November 4, 1922, while clearing ancient workmen's huts?",
