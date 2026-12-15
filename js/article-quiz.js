@@ -931,10 +931,95 @@
  }
 ],
  "science/fish-with-no-red-blood": [
-  {"q":"How much oxygen can icefish blood carry compared with the blood of comparable red-blooded Antarctic fish?","opts":["About half as much","Roughly the same amount","Less than 10% as much","Twice as much"],"ok":2,"feed":"With no hemoglobin, oxygen travels only dissolved in the plasma, so the fish compensates by moving far more blood."},
-  {"q":"What do antifreeze glycoproteins do inside an icefish?","opts":["They make its blood red","They bind tiny ice crystals and stop them from growing","They replace its heart","They store oxygen for winter"],"ok":1,"feed":"They hold microscopic ice crystals small so the fish does not freeze in water below the freezing point of ordinary fish blood."},
-  {"q":"What did scientists find in icefish DNA?","opts":["Icefish never had hemoglobin genes","A working spare copy of hemoglobin in the heart","Human hemoglobin genes","Broken remnants of hemoglobin genes, including a pseudogene"],"ok":3,"feed":"Their ancestors were red-blooded; 15 of the 16 species keep only a truncated alpha-globin pseudogene, and one species keeps a fuller but nonworking set."}
- ],
+ {
+  "q": "What makes icefish blood pale?",
+  "opts": [
+   "It is full of white paint-like cells",
+   "They have no functional hemoglobin and no mature red blood cells",
+   "Their blood is frozen",
+   "They drink seawater instead of blood"
+  ],
+  "ok": 1,
+  "feed": "The only known adult vertebrates without hemoglobin."
+ },
+ {
+  "q": "How does oxygen travel in icefish blood?",
+  "opts": [
+   "Bound to copper, like an octopus",
+   "Simply dissolved in the plasma",
+   "Carried by ice crystals",
+   "It does not; they do not need oxygen"
+  ],
+  "ok": 1,
+  "feed": "Less than 10 percent of the carrying capacity of red-blooded relatives."
+ },
+ {
+  "q": "Why can this work in the Southern Ocean?",
+  "opts": [
+   "The water is warm and still",
+   "Cold water holds far more dissolved oxygen, and their metabolism is slow",
+   "There are no predators",
+   "The fish surface to breathe air"
+  ],
+  "ok": 1,
+  "feed": "The one ocean where a weak supply line can be enough."
+ },
+ {
+  "q": "How does the heart compensate?",
+  "opts": [
+   "It beats a thousand times a minute",
+   "It is enormous and pumps four to five times as much blood",
+   "There are three hearts",
+   "It stops when swimming"
+  ],
+  "ok": 1,
+  "feed": "Wide vessels, greater blood volume, and spongy heart muscle help too."
+ },
+ {
+  "q": "What do antifreeze glycoproteins do?",
+  "opts": [
+   "Warm the blood like a heater",
+   "Bind tiny ice crystals and stop them growing",
+   "Replace hemoglobin",
+   "Make the fish glow"
+  ],
+  "ok": 1,
+  "feed": "Tiny guards holding every crystal small at -2 degrees."
+ },
+ {
+  "q": "What is the alpha-globin pseudogene?",
+  "opts": [
+   "A working extra hemoglobin gene",
+   "A broken remnant proving their ancestors were red-blooded",
+   "A gene for antifreeze",
+   "A parasite in the DNA"
+  ],
+  "ok": 1,
+  "feed": "A torn page in the recipe book — a genomic fossil."
+ },
+ {
+  "q": "Did losing hemoglobin make icefish superior?",
+  "opts": [
+   "Yes, it is an upgrade in every way",
+   "No; it looks like a loss the body had to compensate for, at energy cost",
+   "It made them faster than all other fish",
+   "It let them live in warm water"
+  ],
+  "ok": 1,
+  "feed": "First the loss, then the compensation. Evolution patched them."
+ },
+ {
+  "q": "Why does warming worry researchers?",
+  "opts": [
+   "Warmer water holds less oxygen while a warmer fish needs more",
+   "Icefish melt above 0 degrees instantly",
+   "Their antifreeze turns to poison",
+   "They cannot swim in summer"
+  ],
+  "ok": 0,
+  "feed": "Short-term tests show some tolerance; the long term is unknown."
+ }
+],
  "science/what-would-happen-if-you-walked-on-the-moon": [
  {
   "q": "If you weigh 60 kilograms on Earth, how hard does the Moon pull on you?",
