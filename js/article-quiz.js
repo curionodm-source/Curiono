@@ -89,10 +89,95 @@
   {"q":"What is still debated about pyramid construction?","opts":["Whether Egyptians existed","Whether stone was used","The exact ramp system","Whether Khufu was a king"],"ok":2,"feed":"Ramps are supported by evidence, but their exact layout for the Great Pyramid is still debated."}
  ],
  "history/machu-picchu-lost-city-of-the-incas": [
-  {"q":"What was Machu Picchu most likely built to be?","opts":["A Spanish settler city","A royal estate for Pachacuti","A market hidden from the Inca","A Roman fortress"],"ok":1,"feed":"Most archaeologists think it was a royal estate for the Inca ruler Pachacuti."},
-  {"q":"What do radiocarbon dates suggest about Machu Picchu?","opts":["It was occupied from about 1420 to 1530","It was built in 1911","It is 4,500 years old","It was never occupied"],"ok":0,"feed":"Radiocarbon results suggest occupation from about 1420 to 1530."},
-  {"q":"Who guided Hiram Bingham to Machu Picchu in 1911?","opts":["A Spanish official","Pachacuti","Local farmer Melchor Arteaga","A Yale professor"],"ok":2,"feed":"Local farmer Melchor Arteaga guided Bingham to the ruins."}
- ],
+ {
+  "q": "What was Machu Picchu, most likely?",
+  "opts": [
+   "A huge Inca capital city",
+   "A royal estate for the ruler Pachacuti",
+   "A Spanish fortress",
+   "A prison in the mountains"
+  ],
+  "ok": 1,
+  "feed": "Palace, temple, farm, and lookout combined — with only about 750 residents at its busiest."
+ },
+ {
+  "q": "How do the finest Inca walls hold together?",
+  "opts": [
+   "With cement mortar",
+   "With iron clamps",
+   "With precisely fitted stones and no mortar at all",
+   "With wooden beams inside"
+  ],
+  "ok": 2,
+  "feed": "Each block was pounded, ground, tested, and adjusted until it fit its neighbors."
+ },
+ {
+  "q": "Why do the walls lean inward with trapezoidal doors?",
+  "opts": [
+   "To keep out rain",
+   "To resist earthquakes, shifting and settling instead of cracking",
+   "To make rooms warmer",
+   "Pure decoration"
+  ],
+  "ok": 1,
+  "feed": "Peru is earthquake country. The puzzle was designed to move a little rather than break."
+ },
+ {
+  "q": "How much of Machu Picchu's construction is underground?",
+  "opts": [
+   "Almost none",
+   "About 10 percent",
+   "About 60 percent — foundations and drainage",
+   "All of it; the buildings are fake"
+  ],
+  "ok": 2,
+  "feed": "The invisible engineering is why it survived 500 years of mountain rain."
+ },
+ {
+  "q": "What did radiocarbon dating of 26 buried people reveal in 2021?",
+  "opts": [
+   "The site is only 200 years old",
+   "Occupation began around 1420, earlier than documents suggested",
+   "The residents were Spanish",
+   "Nobody ever lived there"
+  ],
+  "ok": 1,
+  "feed": "A faint clock in bones and teeth corrected the calendar by at least two decades."
+ },
+ {
+  "q": "Why was Machu Picchu abandoned?",
+  "opts": [
+   "A volcano destroyed it",
+   "The Spanish burned it",
+   "Disease, civil war, and the empire's collapse cut off its support",
+   "The river dried up"
+  ],
+  "ok": 2,
+  "feed": "A royal estate needs a royal system. When the empire broke, the flow of people and supplies stopped."
+ },
+ {
+  "q": "What really happened in 1911?",
+  "opts": [
+   "Bingham discovered an unknown city alone",
+   "Local farmers who knew the ruins guided Bingham up the mountain",
+   "The Incas returned",
+   "UNESCO built the site"
+  ],
+  "ok": 1,
+  "feed": "Families were living and farming there. Bingham publicized Machu Picchu; he was shown it."
+ },
+ {
+  "q": "What happened to the thousands of objects taken to Yale?",
+  "opts": [
+   "They are still all at Yale",
+   "They were lost at sea",
+   "After a long dispute, they were returned to Peru by 2012",
+   "They were sold to collectors"
+  ],
+  "ok": 2,
+  "feed": "Pottery, metalwork, jewelry, and human remains came back and are now displayed in Cusco."
+ }
+],
  "history/the-hidden-world-beneath-the-pyramid-of-the-sun": [
   {"q":"What was found beneath the Pyramid of the Sun in 1971?","opts":["A treasure room full of gold","A passage about 103 meters long ending in four chambers","A second, identical pyramid","An inscription explaining the ritual"],"ok":1,"feed":"The passage runs toward the pyramid's center and ends in a four-lobed space."},
   {"q":"Why is the chambers' exact purpose still uncertain?","opts":["No one has ever entered them","The Aztecs destroyed all the records","No surviving inscription explains them in the builders' own words","They were built in 1971"],"ok":2,"feed":"The ritual role is a strong hypothesis, not a translated message."},
