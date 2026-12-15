@@ -354,10 +354,84 @@
   {"q":"Why is bending difficult in a lunar spacesuit?","opts":["The suit is pressurized and resists bending","Moon gravity pulls joints straight","The boots are magnetic","The suit has no joints"],"ok":0,"feed":"Pressure keeps the astronaut alive, but it also makes the suit resist bending."}
  ],
  "science/why-earth-is-the-only-known-planet-with-life": [
-  {"q":"What does the word \u201cknown\u201d mean in the article’s title?","opts":["Earth is certainly the only living planet","Earth is the only planet where life has been confirmed","No other planets exist","Life elsewhere is impossible"],"ok":1,"feed":"Earth is the only confirmed living planet; that does not prove life exists nowhere else."},
-  {"q":"Does being in the habitable zone guarantee a planet has life?","opts":["Yes, always","Yes, if it is rocky","No — it is only a first clue","Only for moons"],"ok":2,"feed":"The habitable zone only means liquid water could exist if the atmosphere is suitable."},
-  {"q":"Why would oxygen together with methane be a stronger clue of life?","opts":["They are easy to make without life","Together they are harder to explain without constant replenishment","They only exist on Earth","Telescopes see them directly"],"ok":1,"feed":"One gas alone can mislead; oxygen and methane together need constant replenishment."}
- ],
+ {
+  "q": "What does \"only known planet with life\" actually mean?",
+  "opts": [
+   "Earth is proven to be the only living planet in the universe",
+   "Earth is the only planet where life has been confirmed so far",
+   "No other planets exist",
+   "Scientists have stopped searching"
+  ],
+  "ok": 1,
+  "feed": "\"Known\" is the key word. Absence of proof is not proof of absence."
+ },
+ {
+  "q": "A planet sits in its star's habitable zone. What does that guarantee?",
+  "opts": [
+   "It has oceans",
+   "It has life",
+   "Liquid water could exist on its surface if conditions are right",
+   "Its climate is like Earth's"
+  ],
+  "ok": 2,
+  "feed": "Mars and the Moon are in the Sun's zone. A good neighborhood does not prove someone lives there."
+ },
+ {
+  "q": "Why are oxygen and methane together a stronger clue than either alone?",
+  "opts": [
+   "They are the two most common gases in space",
+   "They destroy each other, so both being present means something keeps remaking them",
+   "Only telescopes can see them",
+   "They always come from volcanoes"
+  ],
+  "ok": 1,
+  "feed": "On Earth, that something is life. Each gas alone can be made without life."
+ },
+ {
+  "q": "What happened with the claimed life gas on K2-18b?",
+  "opts": [
+   "It was confirmed by three telescopes",
+   "Independent reanalysis found the signal was not statistically convincing",
+   "The planet was found not to exist",
+   "NASA announced life in 2025"
+  ],
+  "ok": 1,
+  "feed": "Possible, disputed, unconfirmed — the standard every claim must survive."
+ },
+ {
+  "q": "Which places in our solar system are top targets in the search?",
+  "opts": [
+   "Venus, Mercury, and the Sun",
+   "Mars, and the ocean moons Europa and Enceladus",
+   "Only the Moon",
+   "Pluto and the asteroid belt"
+  ],
+  "ok": 1,
+  "feed": "Ancient lake beds on Mars, and salty oceans under ice on Europa and Enceladus."
+ },
+ {
+  "q": "How did life change Earth itself?",
+  "opts": [
+   "It did not; Earth was ready-made",
+   "Photosynthetic microbes filled the air with oxygen over billions of years",
+   "Animals built the continents",
+   "Life cooled the Sun"
+  ],
+  "ok": 1,
+  "feed": "The house was renovated by its tenants. Oxygen in our air is a product of life."
+ },
+ {
+  "q": "Why might we not have found life yet, even if it is common?",
+  "opts": [
+   "Telescopes cannot see other stars",
+   "Life may be quiet and small, distances are vast, and we have only just begun to look properly",
+   "Life only exists on Earth by law of physics",
+   "Scientists are not interested"
+  ],
+  "ok": 1,
+  "feed": "For most of Earth's history, even Earth would have looked like microbes, not cities."
+ }
+],
  "technology/crispr-the-gene-revolution": [
   {
    "q": "Where did CRISPR technology originally come from, according to the article?",
