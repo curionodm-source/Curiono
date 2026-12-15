@@ -1530,40 +1530,106 @@
  }
 ],
  "technology/crispr-the-gene-revolution": [
-  {
-   "q": "Where did CRISPR technology originally come from, according to the article?",
-   "opts": [
-    "A defense mechanism in bacteria that cuts invading virus DNA",
-    "A computer program that simulates DNA",
-    "A plant that repairs its own leaves",
-    "A medical device invented for surgery"
-   ],
-   "ok": 0,
-   "feed": "CRISPR was adapted from bacteria, which use RNA to recognize and cut up the DNA of invading viruses."
-  },
-  {
-   "q": "What did Jennifer Doudna and Emmanuelle Charpentier show in 2012?",
-   "opts": [
-    "That CRISPR only works in bacteria",
-    "That CRISPR could be programmed to cut a chosen DNA sequence",
-    "That genes cannot be edited safely",
-    "That viruses use CRISPR to attack humans"
-   ],
-   "ok": 1,
-   "feed": "In 2012 they showed CRISPR could be programmed to cut a chosen DNA sequence, work that earned the 2020 Nobel Prize in Chemistry."
-  },
-  {
-   "q": "How does the article say CRISPR crops can differ from traditional genetic modification?",
-   "opts": [
-    "They need no water to grow",
-    "They always contain foreign DNA",
-    "Some can be made with precise changes without foreign DNA remaining",
-    "They cannot be eaten by people"
-   ],
-   "ok": 2,
-   "feed": "Unlike traditional genetic modification, CRISPR can make precise changes without introducing foreign DNA."
-  }
- ],
+ {
+  "q": "Where did CRISPR come from?",
+  "opts": [
+   "A computer simulation",
+   "A bacterial defense system against viruses",
+   "A plant hormone",
+   "A space experiment"
+  ],
+  "ok": 1,
+  "feed": "A single cell's immune memory became biology's editor."
+ },
+ {
+  "q": "What does the guide RNA do?",
+  "opts": [
+   "Cuts the DNA itself",
+   "Carries the address matching the target",
+   "Makes proteins",
+   "Repairs the cut"
+  ],
+  "ok": 1,
+  "feed": "Cas9 cuts; the cell repairs; the guide aims."
+ },
+ {
+  "q": "Who received the 2020 Nobel for CRISPR?",
+  "opts": [
+   "Watson and Crick",
+   "Charpentier and Doudna",
+   "Pasteur and Koch",
+   "No one yet"
+  ],
+  "ok": 1,
+  "feed": "Eight years after the 2012 paper."
+ },
+ {
+  "q": "How does Casgevy help sickle cell patients?",
+  "opts": [
+   "It repairs the sickle mutation directly",
+   "It switches fetal hemoglobin back on",
+   "It replaces the blood",
+   "It removes the spleen"
+  ],
+  "ok": 1,
+  "feed": "The backup lamp, turned back on."
+ },
+ {
+  "q": "What is a base editor?",
+  "opts": [
+   "Bigger scissors",
+   "A tool that changes one DNA letter without cutting both strands",
+   "A type of virus",
+   "A microscope"
+  ],
+  "ok": 1,
+  "feed": "A pencil, not scissors."
+ },
+ {
+  "q": "What was special about baby KJ's treatment?",
+  "opts": [
+   "It was mass-produced",
+   "Designed for his exact mutation, built in about six months",
+   "It edited his embryos",
+   "It needed no testing"
+  ],
+  "ok": 1,
+  "feed": "One child, one genome, one bespoke editor."
+ },
+ {
+  "q": "What is an off-target edit?",
+  "opts": [
+   "Editing at night",
+   "Cutting a similar-looking wrong place",
+   "Editing plants",
+   "A failed experiment"
+  ],
+  "ok": 1,
+  "feed": "Reduced by better guides, never honestly impossible."
+ },
+ {
+  "q": "Where is the line society has drawn?",
+  "opts": [
+   "No editing at all",
+   "Somatic editing of patients yes; heritable embryo editing not now",
+   "Only plants may be edited",
+   "Anyone may edit embryos"
+  ],
+  "ok": 1,
+  "feed": "The technology does not decide; societies do."
+ },
+ {
+  "q": "What is Casgevy's access problem?",
+  "opts": [
+   "It does not work",
+   "About 2.2 million dollars per patient before hospital costs",
+   "It is banned everywhere",
+   "It requires a donor"
+  ],
+  "ok": 1,
+  "feed": "A cure that exists is not yet a cure everyone can reach."
+ }
+],
  "technology/dna-data-storage": [
  {
   "q": "How is a file stored in DNA?",
