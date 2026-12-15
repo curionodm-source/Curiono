@@ -470,10 +470,95 @@
   {"q":"What did ancient DNA suggest about Rapa Nui before European contact?","opts":["A severe population collapse in the 1600s","No sign of a severe collapse in the 1600s","The island was empty","Everyone arrived from Europe"],"ok":1,"feed":"Ancient genomes found no sign of a severe 1600s collapse; the population grew steadily until contact."}
  ],
  "mysteries/the-wow-signal-mystery": [
-  {"q":"What does 6EQUJ5 mean?","opts":["A decoded alien message","Measurements of signal strength","The telescope's name","A star catalog number"],"ok":1,"feed":"Each character was a 10-second measurement of signal strength, rising to about 30 times the background noise."},
-  {"q":"Why does the signal's frequency matter?","opts":["It is near the hydrogen line","It is a television channel","It changed every second","It matched a satellite"],"ok":0,"feed":"It was near 1420 megahertz, the hydrogen line, a frequency any advanced astronomers would know."},
-  {"q":"Has the Wow! signal been explained?","opts":["Yes, it was a comet","Yes, it was aliens","No, it is still unconfirmed","Yes, it was a television broadcast"],"ok":2,"feed":"The comet idea was rejected and the 2024 hydrogen-cloud hypothesis is not confirmed. The origin is still open."}
- ],
+ {
+  "q": "How long did the Wow! signal last, and why?",
+  "opts": [
+   "72 seconds, the time the sky took to drift through Big Ear's fixed beam",
+   "72 minutes, until the telescope was switched off",
+   "7.2 seconds, one computer sample",
+   "All night"
+  ],
+  "ok": 0,
+  "feed": "Big Ear sat still and let Earth's rotation carry the sky past."
+ },
+ {
+  "q": "What does 6EQUJ5 actually mean?",
+  "opts": [
+   "A coded alien word",
+   "Signal strengths rising to about 30 times the background noise, then falling",
+   "The coordinates of a planet",
+   "The telescope's serial number"
+  ],
+  "ok": 1,
+  "feed": "A volume meter going up and down, not a sentence."
+ },
+ {
+  "q": "Why did the frequency excite astronomers?",
+  "opts": [
+   "It matched a popular radio station",
+   "It was near the hydrogen line, the channel searchers had chosen for a possible artificial signal",
+   "It was the loudest frequency possible",
+   "It spelled a musical note"
+  ],
+  "ok": 1,
+  "feed": "Hydrogen is the most common element; every advanced civilization would know its frequency."
+ },
+ {
+  "q": "What made the signal look artificial at first glance?",
+  "opts": [
+   "It contained a picture",
+   "It was narrowband, like a transmitter's pure tone, in a protected band",
+   "It repeated every hour",
+   "It arrived with a voice"
+  ],
+  "ok": 1,
+  "feed": "Natural sources usually spread energy broadly, like static."
+ },
+ {
+  "q": "Why are there two possible positions for the source?",
+  "opts": [
+   "Two telescopes recorded it",
+   "The system did not record which of Big Ear's two feed horns caught it",
+   "The signal moved between stars",
+   "Ehman lost the printout"
+  ],
+  "ok": 1,
+  "feed": "And it appeared in only one horn, so it faded or stopped within minutes."
+ },
+ {
+  "q": "What happened in follow-up searches?",
+  "opts": [
+   "The signal repeated weakly",
+   "Nothing was ever detected again from that spot",
+   "A reply was received",
+   "The source was identified as a satellite"
+  ],
+  "ok": 1,
+  "feed": "Nearly fifty years of searching with better instruments: silence."
+ },
+ {
+  "q": "Why was the comet explanation rejected?",
+  "opts": [
+   "Comets do not exist near Sagittarius",
+   "The comets were in the wrong positions, and a comet should have appeared in both horns",
+   "Comets emit no hydrogen",
+   "Ehman disliked comets"
+  ],
+  "ok": 1,
+  "feed": "The Big Ear team tested it against the record and it failed."
+ },
+ {
+  "q": "What is the leading natural explanation today?",
+  "opts": [
+   "A confirmed alien lighthouse",
+   "A cold hydrogen cloud briefly lit by a powerful burst, proposed in 2024 but not yet confirmed",
+   "A secret military transmitter, proven",
+   "A computer error, proven"
+  ],
+  "ok": 1,
+  "feed": "It fits the facts elegantly — and still awaits a second example."
+ }
+],
  "nature/bizarre-animal-facts": [
   {"q":"How does a wood frog survive freezing?","opts":["It grows fur","It loads its tissues with glucose and urea","It sleeps in warm water","It stops being an animal"],"ok":1,"feed":"Glucose and urea act as natural cryoprotectants that limit ice damage."},
   {"q":"What really anchors a sleeping sea otter in the wild?","opts":["Holding hands","A rock","Kelp","Its tail"],"ok":2,"feed":"Wild otters raft together and wrap themselves in kelp; hand-holding is mostly seen in aquariums."},
