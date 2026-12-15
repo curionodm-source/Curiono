@@ -560,10 +560,106 @@
  }
 ],
  "nature/bizarre-animal-facts": [
-  {"q":"How does a wood frog survive freezing?","opts":["It grows fur","It loads its tissues with glucose and urea","It sleeps in warm water","It stops being an animal"],"ok":1,"feed":"Glucose and urea act as natural cryoprotectants that limit ice damage."},
-  {"q":"What really anchors a sleeping sea otter in the wild?","opts":["Holding hands","A rock","Kelp","Its tail"],"ok":2,"feed":"Wild otters raft together and wrap themselves in kelp; hand-holding is mostly seen in aquariums."},
-  {"q":"Why is a flamingo pink?","opts":["It is born pink","Sunburn","Pigments from its food","Pink feathers grow only in summer"],"ok":2,"feed":"Carotenoids from algae and tiny shrimp color the growing feathers."}
- ],
+ {
+  "q": "How does the wood frog survive freezing?",
+  "opts": [
+   "It grows a shell of ice armor",
+   "It loads its tissues with glucose and urea, natural antifreeze, while ice forms between cells",
+   "It migrates underground to hot springs",
+   "It never actually freezes"
+  ],
+  "ok": 1,
+  "feed": "Heart and breathing stop; in spring it thaws and hops away."
+ },
+ {
+  "q": "How do wombats make cube-shaped droppings?",
+  "opts": [
+   "They stack round droppings and sit on them",
+   "Stiff and flexible regions of the intestine squeeze at different speeds as droppings dry",
+   "They eat cube-shaped plants",
+   "Bacteria carve the corners"
+  ],
+  "ok": 1,
+  "feed": "Thousands of contractions mold flat faces in the last part of the gut."
+ },
+ {
+  "q": "What did the cattle study actually show?",
+  "opts": [
+   "Every cow has one lifelong best friend",
+   "Heart rates were lower when a preferred partner was present during separation",
+   "Cows recognize human faces for years",
+   "Cows sleep standing in pairs"
+  ],
+  "ok": 1,
+  "feed": "Familiar companions provide measurable social support."
+ },
+ {
+  "q": "Why is octopus blood blue?",
+  "opts": [
+   "It contains copper-based hemocyanin instead of iron-based hemoglobin",
+   "It reflects the ocean",
+   "It has no oxygen",
+   "It is full of blue algae"
+  ],
+  "ok": 0,
+  "feed": "And three hearts compensate for less efficient oxygen carrying."
+ },
+ {
+  "q": "Which sloth claim should be treated with caution?",
+  "opts": [
+   "Sloths can swim",
+   "Sloths hold their breath for exactly 40 minutes, longer than dolphins",
+   "Sloths have a very low metabolism",
+   "Sloths live in trees"
+  ],
+  "ok": 1,
+  "feed": "The 40-minute number is repeated everywhere without a modern timed study."
+ },
+ {
+  "q": "What makes the pistol shrimp's bubble flash?",
+  "opts": [
+   "Electricity from its claw",
+   "A cavitation bubble collapsing so violently it heats to thousands of degrees",
+   "Bioluminescent bacteria",
+   "Sunlight focused by the claw"
+  ],
+  "ok": 1,
+  "feed": "At least 5,000 kelvin, estimated from the flash — for a fraction of a millisecond."
+ },
+ {
+  "q": "What did the crow mask experiment prove?",
+  "opts": [
+   "Crows fear all masks equally",
+   "Crows recognized a dangerous face for years and taught others",
+   "Crows cannot tell people apart",
+   "Crows only remember for a day"
+  ],
+  "ok": 1,
+  "feed": "The warning spread through the flock like a story."
+ },
+ {
+  "q": "What is the real sea otter survival trick?",
+  "opts": [
+   "Holding hands in the wild at all times",
+   "Rafting in groups and anchoring in kelp while sleeping",
+   "Sleeping on beaches",
+   "Building dams"
+  ],
+  "ok": 1,
+  "feed": "Hand-holding is mostly an aquarium behavior; kelp is the seat belt."
+ },
+ {
+  "q": "Why are flamingos pink?",
+  "opts": [
+   "They are born pink",
+   "Pigments from algae and tiny shrimp are deposited in growing feathers",
+   "Sunlight dyes their feathers",
+   "They rub against pink rocks"
+  ],
+  "ok": 1,
+  "feed": "Chicks hatch gray; the color is collected meal by meal."
+ }
+],
  "nature/immortal-jellyfish-turritopsis": [
   {"q":"What does the immortal jellyfish do when it is injured or starving?","opts":["It grows a shell","It turns back into a polyp and starts its cycle again","It swims to the deep ocean","It stops eating forever"],"ok":1,"feed":"The adult medusa shrinks into a cyst and reorganizes into a polyp colony."},
   {"q":"What does \"immortal\" really mean for this jellyfish?","opts":["Nothing can kill it","It has already lived for thousands of years","It can escape old age by restarting, but predators can still eat it","It never needs food"],"ok":2,"feed":"It has potential immortality, not invincibility."},
