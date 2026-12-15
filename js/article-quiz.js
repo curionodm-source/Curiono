@@ -485,40 +485,95 @@
   {"q":"What did the 2022 genome study find?","opts":["A single magic immortality gene","Differences in genes linked to DNA repair, telomeres, and stem cells","Human DNA inside the jellyfish","Proof of a cure for aging"],"ok":1,"feed":"It looks like a whole toolkit kept in good repair, not one magic gene, and no human treatment comes from it today."}
  ],
  "nature/tardigrades-nature-survivors": [
-  {
-   "q": "What happens when many tardigrades enter the tun state as their home dries out?",
-   "opts": [
-    "They pull in their legs, lose almost all their body water, and their metabolism slows to an extremely low level",
-    "Their metabolism speeds up to repair their bodies",
-    "They stay exactly the same as usual",
-    "They pause only during daylight"
-   ],
-   "ok": 0,
-   "feed": "Many species pull in their legs, lose almost all their body water, and curl into a tun, with metabolism slowed to an extremely low level."
-  },
-  {
-   "q": "What did laboratory tests find about Dsup, a protein some tardigrades produce?",
-   "opts": [
-    "It forms a hard shell around the body",
-    "It stores extra water in their legs",
-    "It associated with DNA and reduced X-ray-induced DNA damage in human cultured cells by about 40%",
-    "It lets them breathe in the vacuum of space"
-   ],
-   "ok": 2,
-   "feed": "Dsup is short for damage suppressor. In laboratory tests, it associated with DNA and reduced X-ray-induced DNA damage in human cultured cells by about 40%."
-  },
-  {
-   "q": "What does the article say about tardigrades' long history?",
-   "opts": [
-    "They appeared after the last ice age",
-    "They have existed for more than 500 million years, and the group has survived major extinction events, though not every species survived",
-    "They evolved about 10 million years ago",
-    "Individual tardigrades are immortal"
-   ],
-   "ok": 1,
-   "feed": "Tardigrades have existed for more than 500 million years. The group has survived major extinction events, but that does not mean individual tardigrades are immortal or that every species survived."
-  }
- ],
+ {
+  "q": "What is a tun?",
+  "opts": [
+   "A type of moss",
+   "The dried, barrel-shaped survival form a tardigrade curls into",
+   "A tardigrade egg",
+   "A space capsule"
+  ],
+  "ok": 1,
+  "feed": "Legs pulled in, over 95 percent of body water lost, metabolism nearly zero."
+ },
+ {
+  "q": "How do CAHS proteins protect the cells?",
+  "opts": [
+   "They make the animal grow armor",
+   "They form a glass-like solid inside cells as it dries, holding structures in place",
+   "They produce water from nothing",
+   "They speed up metabolism"
+  ],
+  "ok": 1,
+  "feed": "Floppy when wet, protective glass when dry — then they dissolve when water returns."
+ },
+ {
+  "q": "What does the Dsup protein do?",
+  "opts": [
+   "Lets tardigrades breathe in space",
+   "Shields DNA from radiation damage",
+   "Makes them invisible",
+   "Replaces their legs"
+  ],
+  "ok": 1,
+  "feed": "Human cells given Dsup in a lab suffered about 40 percent less DNA damage from X-rays."
+ },
+ {
+  "q": "In what state do tardigrades survive extremes?",
+  "opts": [
+   "Awake and active",
+   "Dried or frozen, with life nearly paused",
+   "Only as eggs",
+   "Only underwater"
+  ],
+  "ok": 1,
+  "feed": "Extremotolerant, not extremophile — they endure by shutting down and waiting."
+ },
+ {
+  "q": "What happened on the FOTON-M3 mission in 2007?",
+  "opts": [
+   "Tardigrades were found on the Moon",
+   "Dried tardigrades survived direct exposure to space and revived",
+   "Tardigrades piloted a spacecraft",
+   "The mission failed to launch"
+  ],
+  "ok": 1,
+  "feed": "Vacuum, cosmic radiation, and solar ultraviolet — the first animals known to survive that combination."
+ },
+ {
+  "q": "What is true about the tardigrades that crashed on the Moon in 2019?",
+  "opts": [
+   "They founded a colony",
+   "They almost certainly cannot wake, because the Moon has no liquid water or air",
+   "NASA rescued them",
+   "They were never aboard"
+  ],
+  "ok": 1,
+  "feed": "Beresheet carried thousands in a Lunar Library. Even survivors would stay paused."
+ },
+ {
+  "q": "Which statement about tardigrade limits is honest?",
+  "opts": [
+   "They are immortal",
+   "Heat kills them, especially when active; predators eat them",
+   "Nothing can kill a tun",
+   "They thrive in boiling water"
+  ],
+  "ok": 1,
+  "feed": "A day near human body temperature killed half the active animals in one study."
+ },
+ {
+  "q": "Why does medicine study tardigrades?",
+  "opts": [
+   "To make patients microscopic",
+   "Their proteins might protect vaccines, cells, and DNA during drying and radiation",
+   "They produce antibiotics naturally in pharmacies",
+   "They can replace doctors"
+  ],
+  "ok": 1,
+  "feed": "Promising research, not a finished product — partial protection in cells is not a therapy."
+ }
+],
  "nature/zombie-ants-fungus": [
  {
   "q": "Why does the fungus make the ant climb down and bite a leaf?",
