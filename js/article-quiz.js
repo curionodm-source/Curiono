@@ -9,10 +9,95 @@
 (function () {
     var QUIZZES = {
  "culture/gobekli-tepe-first-temple": [
-  {"q":"Who built Göbekli Tepe's oldest stone circles, and when?","opts":["Settled farmers, around 2500 BCE","Hunter-gatherers, around 9600 BCE, before settled farming","Medieval builders, as a cemetery","Metalworkers using iron tools"],"ok":1,"feed":"The oldest enclosures are about 11,600 years old and were built by hunter-gatherers in the Pre-Pottery Neolithic."},
-  {"q":"What newer discoveries changed the idea that nobody lived at Göbekli Tepe?","opts":["A palace and a written archive","Rows of farmhouses with stored grain","Smaller domestic-looking buildings, hearths, a floor burial, and possible rainwater collection","Iron workshops"],"ok":2,"feed":"Deep test trenches since 2015 found domestic contexts, so the site now looks like a settlement with special communal buildings."},
-  {"q":"What does recent research say about how the enclosures were filled and buried?","opts":["They were never buried at all","The burial is proven to have happened in one ceremony in 8000 BCE","Some fill may have slid down naturally from higher parts of the mound, and the debate continues","The pillars were buried by the 1963 survey team"],"ok":2,"feed":"Deliberate backfill was Schmidt's idea; newer work shows long use, repairs, and slope slides mixing material of different ages."}
- ],
+ {
+  "q": "Who built Göbekli Tepe?",
+  "opts": [
+   "Bronze Age kings",
+   "Hunter-gatherers, before settled farming",
+   "Roman engineers",
+   "A lost advanced civilization"
+  ],
+  "ok": 1,
+  "feed": "Ordinary Stone Age people, working together — no aliens needed."
+ },
+ {
+  "q": "How old are the oldest enclosures?",
+  "opts": [
+   "About 4,500 years, like the pyramids",
+   "About 11,600 years",
+   "About 2,000 years",
+   "About 100,000 years"
+  ],
+  "ok": 1,
+  "feed": "Built around 9600 BCE, some 7,000 years before Stonehenge."
+ },
+ {
+  "q": "What shape are the great pillars?",
+  "opts": [
+   "Pyramids",
+   "T-shaped, like abstract stone people",
+   "Perfect spheres",
+   "Obelisks with writing"
+  ],
+  "ok": 1,
+  "feed": "Some have carved arms, hands, belts, and loincloths."
+ },
+ {
+  "q": "What do the carvings mostly show?",
+  "opts": [
+   "Kings and battles",
+   "Wild animals — foxes, boars, cranes, snakes, vultures",
+   "Ships and maps",
+   "Letters of an alphabet"
+  ],
+  "ok": 1,
+  "feed": "Animals the builders hunted, feared, and knew intimately."
+ },
+ {
+  "q": "What do the 7,000 grinding tools suggest?",
+  "opts": [
+   "A pottery factory",
+   "Processing wild cereals for large work feasts",
+   "Grinding metal ore",
+   "Making flour for export"
+  ],
+  "ok": 1,
+  "feed": "Festival-kitchen scale, feeding the workforce."
+ },
+ {
+  "q": "What is the honest status of the beer idea?",
+  "opts": [
+   "Proven by labeled barrels",
+   "A preliminary test suggested it; porridge is the safer reading",
+   "Disproven completely",
+   "Confirmed by written recipes"
+  ],
+  "ok": 1,
+  "feed": "The troughs held about 160 liters; what filled them is debated."
+ },
+ {
+  "q": "Was Göbekli Tepe deliberately buried?",
+  "opts": [
+   "Certainly, in one great farewell",
+   "Debated; much fill may have slid in naturally over centuries",
+   "No, it stood open until 1963",
+   "It was buried by a volcano"
+  ],
+  "ok": 1,
+  "feed": "Either way, the fill protected the pillars for 11,000 years."
+ },
+ {
+  "q": "What did Göbekli Tepe change in the story of civilization?",
+  "opts": [
+   "It proved farming came first",
+   "Monument-building and shared belief did not wait for farms or kings",
+   "It showed writing is 12,000 years old",
+   "It proved Stonehenge is older"
+  ],
+  "ok": 1,
+  "feed": "The ladder was climbed in a different order — or was never a ladder."
+ }
+],
  "culture/the-code-that-changed-humanity": [
   {
    "q": "Why did the Sumerians originally develop cuneiform?",
