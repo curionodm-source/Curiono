@@ -254,40 +254,95 @@
   }
  ],
  "nature/zombie-ants-fungus": [
-  {
-   "q": "What did detailed imaging find inside infected ants?",
-   "opts": [
-    "The fungus destroys the ant's brain and replaces it",
-    "Fungal networks surrounded muscle fibers in the legs and jaws, while the brain itself was not invaded",
-    "It blocks the ant's eyes so it cannot find its colony",
-    "It grows inside the ant's jaw only"
-   ],
-   "ok": 1,
-   "feed": "Imaging found fungal networks surrounding muscle fibers in the legs and jaws, while the brain was not invaded. Control likely comes from chemicals and direct effects on muscles, but the full recipe is still unknown."
-  },
-  {
-   "q": "Where does the infected ant perform the \"death grip\" in studied Thai forests?",
-   "opts": [
-    "On the forest floor at dawn",
-    "At the top of the tallest tree at midnight",
-    "Inside its colony, whenever it returns",
-    "Biting a leaf vein, often about 25 centimeters above the ground"
-   ],
-   "ok": 3,
-   "feed": "The ant moves to lower vegetation and bites a leaf vein, often about 25 centimeters above the ground in studied Thai forests."
-  },
-  {
-   "q": "Should humans worry about this fungus, according to the article?",
-   "opts": [
-    "There is no evidence it can infect humans or control human behavior; it is highly specialized for particular insects",
-    "It has been shown to infect humans",
-    "It helps ants find food more efficiently",
-    "It protects colonies from other fungi"
-   ],
-   "ok": 0,
-   "feed": "These fungi are highly specialized for particular insects, and there is no evidence that Ophiocordyceps unilateralis can infect humans or control human behavior."
-  }
- ],
+ {
+  "q": "Why does the fungus make the ant climb down and bite a leaf?",
+  "opts": [
+   "To hide the ant from birds that eat fungi",
+   "To place the dead ant in damp shade where the fungus can grow and release spores",
+   "To feed the ant's colony one last time",
+   "To keep the ant warm in the sun"
+  ],
+  "ok": 1,
+  "feed": "About 25 cm above the ground, humidity is 94–95% — perfect for the stalk, and right above the paths of healthy ants."
+ },
+ {
+  "q": "What did scientists find inside the zombie ant's brain?",
+  "opts": [
+   "The brain was completely replaced by fungus",
+   "Fungal cells controlling every neuron",
+   "No fungal cells at all — the fungus wraps around the muscles instead",
+   "A second, smaller ant brain"
+  ],
+  "ok": 2,
+  "feed": "3D imaging in 2017 showed the brain intact. The fungus pulls the puppet strings: the muscles."
+ },
+ {
+  "q": "How specialized is the zombie-ant fungus?",
+  "opts": [
+   "It infects any insect it touches",
+   "Each species targets a particular kind of ant; in one forest 97% of victims were one species",
+   "It only infects ants that are already dead",
+   "It infects ants and humans equally"
+  ],
+  "ok": 1,
+  "feed": "It is a complex of many species, each built like a key for one lock."
+ },
+ {
+  "q": "When does the death grip usually happen?",
+  "opts": [
+   "At midnight",
+   "Around solar noon",
+   "Only during rain",
+   "At sunrise, when the colony wakes"
+  ],
+  "ok": 1,
+  "feed": "The final bite is synchronized around midday, possibly by clock genes in the fungus."
+ },
+ {
+  "q": "How do ant colonies defend themselves?",
+  "opts": [
+   "They build walls of leaves around the nest",
+   "They groom spores off each other and remove sick nestmates",
+   "They stop walking on the forest floor forever",
+   "They eat the fungus before it grows"
+  ],
+  "ok": 1,
+  "feed": "Social immunity — the colony acts like one big immune system."
+ },
+ {
+  "q": "What stops many zombie-ant fungi from spreading?",
+  "opts": [
+   "Rain washing the spores away",
+   "A second fungus that parasitizes the zombie fungus itself",
+   "Ants cutting down every leaf",
+   "The stalk growing too fast"
+  ],
+  "ok": 1,
+  "feed": "A hyperparasite covers the stalk and prevents spore release. The parasite has a parasite."
+ },
+ {
+  "q": "How long has this been happening in nature?",
+  "opts": [
+   "About 100 years, since forests were cut",
+   "About 10,000 years, since farming began",
+   "At least 48 million years, shown by fossil bite scars on a leaf",
+   "Only since scientists discovered it"
+  ],
+  "ok": 2,
+  "feed": "The Messel fossil leaf carries 29 death-grip scars from 48 million years ago."
+ },
+ {
+  "q": "Can this fungus infect humans?",
+  "opts": [
+   "Yes, but only in tropical forests",
+   "Yes, but it only makes people sleepy",
+   "There is no evidence it can — it is specialized for ants and cannot tolerate human body heat",
+   "Scientists have never checked"
+  ],
+  "ok": 2,
+  "feed": "Specialization, our 37°C body temperature, and our immune system all protect us."
+ }
+],
  "science/fish-with-no-red-blood": [
   {"q":"How much oxygen can icefish blood carry compared with the blood of comparable red-blooded Antarctic fish?","opts":["About half as much","Roughly the same amount","Less than 10% as much","Twice as much"],"ok":2,"feed":"With no hemoglobin, oxygen travels only dissolved in the plasma, so the fish compensates by moving far more blood."},
   {"q":"What do antifreeze glycoproteins do inside an icefish?","opts":["They make its blood red","They bind tiny ice crystals and stop them from growing","They replace its heart","They store oxygen for winter"],"ok":1,"feed":"They hold microscopic ice crystals small so the fish does not freeze in water below the freezing point of ordinary fish blood."},
